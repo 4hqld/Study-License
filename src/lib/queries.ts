@@ -77,6 +77,16 @@ export async function getQuestionSubjects(certId: number, type?: ExamType) {
     .orderBy(asc(questions.subject));
 }
 
+export async function getQuestionSources(certId: number, type: ExamType) {
+  const db = await getDb();
+  return db
+    .select({ source: questions.source, count: sql<number>`count(*)::int` })
+    .from(questions)
+    .where(and(eq(questions.certId, certId), eq(questions.type, type)))
+    .groupBy(questions.source)
+    .orderBy(asc(questions.source));
+}
+
 export async function getQuestionsByIds(ids: number[]) {
   if (!ids.length) return [];
   const db = await getDb();
@@ -162,30 +172,47 @@ export async function getWrongNotes(userId: number) {
   return qs.map(({ q, cert }) => ({ ...q, cert, ...latest.get(q.id)! }));
 }
 
-/** 필기/실기 진도율: 한 번 이상 풀어본 고유 문항 수 / 전체 문항 수 */
-export async function getProgress(userId: number) {
+/**
+ * 자격증별 필기/실기 진도율: 한 번 이상 풀어본 고유 문항 수 / 전체 문항 수
+ * (문항이 있는 자격증만, 풀이 이력이 있는 자격증 우선)
+ */
+export async function getProgressByCert(userId: number) {
   const db = await getDb();
   const latest = await latestAnswerStates(userId);
-  const totals = await db
-    .select({ type: questions.type, count: sql<number>`count(*)::int` })
-    .from(questions)
-    .groupBy(questions.type);
-
   const solvedIds = [...latest.keys()];
-  const solved = solvedIds.length
-    ? await db
-        .select({ type: questions.type, count: sql<number>`count(*)::int` })
-        .from(questions)
-        .where(inArray(questions.id, solvedIds))
-        .groupBy(questions.type)
-    : [];
 
-  const pick = (arr: { type: string; count: number }[], t: ExamType) => arr.find((x) => x.type === t)?.count ?? 0;
-  return (["written", "practical"] as const).map((t) => ({
-    type: t,
-    total: pick(totals, t),
-    solved: pick(solved, t),
-  }));
+  const rows = await db
+    .select({
+      certId: certifications.id,
+      slug: certifications.slug,
+      name: certifications.name,
+      type: questions.type,
+      total: sql<number>`count(*)::int`,
+      solved: solvedIds.length
+        ? sql<number>`count(*) filter (where ${inArray(questions.id, solvedIds)})::int`
+        : sql<number>`0`,
+      correct: solvedIds.length
+        ? sql<number>`count(*) filter (where ${inArray(
+            questions.id,
+            solvedIds.filter((id) => latest.get(id)!.correct),
+          )})::int`
+        : sql<number>`0`,
+    })
+    .from(questions)
+    .innerJoin(certifications, eq(questions.certId, certifications.id))
+    .groupBy(certifications.id, questions.type)
+    .orderBy(asc(certifications.id));
+
+  type TypeProgress = { total: number; solved: number; correct: number };
+  const map = new Map<number, { slug: string; name: string; written?: TypeProgress; practical?: TypeProgress }>();
+  for (const r of rows) {
+    const e = map.get(r.certId) ?? { slug: r.slug, name: r.name };
+    e[r.type] = { total: r.total, solved: r.solved, correct: r.correct };
+    map.set(r.certId, e);
+  }
+  const list = [...map.values()];
+  const solvedOf = (e: (typeof list)[number]) => (e.written?.solved ?? 0) + (e.practical?.solved ?? 0);
+  return list.sort((a, b) => Number(solvedOf(b) > 0) - Number(solvedOf(a) > 0));
 }
 
 export async function getStats(userId: number) {

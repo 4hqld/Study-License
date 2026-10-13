@@ -1,5 +1,6 @@
 import type { Question } from "@/db/schema";
 import { markPracticalAnswer } from "@/app/actions/exam";
+import { QuestionText } from "@/components/question-text";
 
 export function QuestionReview({
   no,
@@ -35,12 +36,11 @@ export function QuestionReview({
         <div className="flex-1">
           <p className="text-xs text-muted">
             {q.subject}
+            {q.source && <span className="ml-2">· {q.source}</span>}
             {selfMarked && <span className="ml-2 text-primary">직접 채점</span>}
             {extra}
           </p>
-          <p className="whitespace-pre-line font-semibold leading-relaxed">
-            {no}. {q.question}
-          </p>
+          <QuestionText text={`${no}. ${q.question}`} className="font-semibold leading-relaxed" />
         </div>
         <span className="text-muted transition group-open:rotate-180">⌄</span>
       </summary>
@@ -98,7 +98,7 @@ export function QuestionReview({
       {q.explanation && (
         <div className="mt-4 rounded-lg bg-primary-soft p-3 text-sm">
           <span className="font-semibold text-primary">해설 </span>
-          {q.explanation}
+          <span className="whitespace-pre-wrap">{q.explanation}</span>
         </div>
       )}
 

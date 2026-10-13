@@ -139,6 +139,7 @@ async function QuestionsTab({ certs, certId }: { certs: CertOpt[]; certId?: numb
               <div className="flex-1">
                 <p className="text-xs text-primary">
                   [{EXAM_TYPE_LABEL[q.type]}] {q.subject}
+                  {q.source && <span className="ml-1 text-muted">· {q.source}</span>}
                 </p>
                 <p className="font-medium">{q.question}</p>
                 <p className="mt-1 text-xs text-muted">

@@ -132,6 +132,9 @@ export function QuestionForm({ certs, defaultCertId }: { certs: CertOpt[]; defau
           ))}
         </datalist>
       </Field>
+      <Field label="출처 / 회차 (선택)">
+        <input name="source" placeholder="예: 2026년 2회, 자체 연습문제" className="input" />
+      </Field>
       <Field label="문제 *">
         <textarea name="question" required rows={3} className="input" />
       </Field>

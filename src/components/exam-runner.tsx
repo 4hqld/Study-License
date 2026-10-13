@@ -4,17 +4,19 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { startExam, submitExam, type ExamQuestion } from "@/app/actions/exam";
 import type { ExamType } from "@/db/schema";
+import { QuestionText } from "@/components/question-text";
 
 type Props = {
   slug: string;
   type: ExamType;
   subjects: { subject: string; count: number }[];
+  sources: { source: string | null; count: number }[];
   total: number;
   wrongIds: number[];
   initialMode: "random" | "wrong";
 };
 
-const COUNTS = { written: [5, 10, 20, 40], practical: [5, 10, 20] };
+const COUNTS = { written: [5, 10, 20, 50, 100], practical: [5, 10, 20] };
 // 문항당 제한 시간(초): 필기 1분 30초, 실기 5분
 const SEC_PER_Q = { written: 90, practical: 300 };
 
@@ -30,7 +32,7 @@ function isAnswered(a: Answer | undefined) {
   return typeof a === "number" || (typeof a === "string" && a.trim() !== "");
 }
 
-export function ExamRunner({ slug, type, subjects, total, wrongIds, initialMode }: Props) {
+export function ExamRunner({ slug, type, subjects, sources, total, wrongIds, initialMode }: Props) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
@@ -40,6 +42,7 @@ export function ExamRunner({ slug, type, subjects, total, wrongIds, initialMode 
   const [mode, setMode] = useState<"random" | "wrong">(initialMode);
   const [count, setCount] = useState(Math.min(10, total));
   const [subject, setSubject] = useState<string>("");
+  const [source, setSource] = useState<string>("");
   const [timed, setTimed] = useState(true);
 
   // 진행
@@ -51,7 +54,10 @@ export function ExamRunner({ slug, type, subjects, total, wrongIds, initialMode 
   const startedAt = useRef(0);
   const submitted = useRef(false);
 
-  const available = subject ? subjects.find((s) => s.subject === subject)?.count ?? 0 : total;
+  // 회차·과목 필터를 동시에 쓰면 정확한 교집합 수를 알 수 없으므로 더 작은 값을 상한으로 사용
+  const subjectMax = subject ? subjects.find((s) => s.subject === subject)?.count ?? 0 : total;
+  const sourceMax = source ? sources.find((s) => s.source === source)?.count ?? 0 : total;
+  const available = Math.min(subjectMax, sourceMax);
 
   useEffect(() => {
     if (!questions) return;
@@ -75,7 +81,7 @@ export function ExamRunner({ slug, type, subjects, total, wrongIds, initialMode 
       const res = await startExam(
         mode === "wrong"
           ? { slug, type, count: wrongIds.length, questionIds: wrongIds }
-          : { slug, type, count, subject: subject || null },
+          : { slug, type, count: Math.min(count, available), subject: subject || null, source: source || null },
       );
       if ("error" in res) {
         setError(res.error);
@@ -160,6 +166,21 @@ export function ExamRunner({ slug, type, subjects, total, wrongIds, initialMode 
 
         {mode === "random" ? (
           <>
+            {sources.length > 1 && (
+              <div>
+                <p className="label">기출 회차</p>
+                <div className="flex flex-wrap gap-2">
+                  <Chip active={!source} onClick={() => setSource("")}>
+                    전체 회차
+                  </Chip>
+                  {sources.map((s) => (
+                    <Chip key={s.source ?? "none"} active={source === (s.source ?? "")} onClick={() => setSource(s.source ?? "")}>
+                      {s.source ?? "미분류"} ({s.count})
+                    </Chip>
+                  ))}
+                </div>
+              </div>
+            )}
             <div>
               <p className="label">과목</p>
               <div className="flex flex-wrap gap-2">
@@ -233,9 +254,12 @@ export function ExamRunner({ slug, type, subjects, total, wrongIds, initialMode 
       </div>
 
       <div className="card p-6">
-        <p className="text-xs font-semibold text-primary">{q.subject}</p>
-        <h2 className="mt-2 whitespace-pre-line text-lg font-semibold leading-relaxed">
-          {idx + 1}. {q.question}
+        <p className="flex flex-wrap items-center gap-2 text-xs font-semibold text-primary">
+          {q.subject}
+          {q.source && <span className="rounded bg-primary-soft px-1.5 py-0.5 font-medium text-muted">{q.source}</span>}
+        </p>
+        <h2 className="mt-2 text-lg font-semibold leading-relaxed">
+          <QuestionText text={`${idx + 1}. ${q.question}`} />
         </h2>
         {q.code && (
           <pre className="mt-4 overflow-x-auto rounded-xl bg-zinc-900 p-4 text-[13px] leading-relaxed text-zinc-100">

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EXAM_TYPE_LABEL, type ExamType } from "@/db/schema";
-import { getProgress, getScoreTrend, getStats, getWrongNotes, listAttempts } from "@/lib/queries";
+import { getProgressByCert, getScoreTrend, getStats, getWrongNotes, listAttempts } from "@/lib/queries";
 import { requireUser } from "@/lib/auth";
 import { PageTitle } from "@/components/ui";
 import { ScoreTrend } from "@/components/score-trend";
@@ -18,50 +18,50 @@ export default async function DashboardPage(props: PageProps<"/history">) {
   const user = await requireUser("/history");
   const sp = await props.searchParams;
   const filter: ExamType | undefined = sp.type === "written" || sp.type === "practical" ? sp.type : undefined;
+  const showAll = sp.certs === "all";
 
   const [attempts, stats, wrong, progress, trend] = await Promise.all([
     listAttempts(user.id, filter),
     getStats(user.id),
     getWrongNotes(user.id),
-    getProgress(user.id),
+    getProgressByCert(user.id),
     getScoreTrend(user.id),
   ]);
 
   const totalCount = stats.reduce((a, s) => a + s.count, 0);
+  const totalSolved = stats.reduce((a, s) => a + s.solved, 0);
+  const avg = totalCount ? Math.round(stats.reduce((a, s) => a + s.avg * s.count, 0) / totalCount) : 0;
   const wrongByType = (t: ExamType) => wrong.filter((w) => w.type === t).length;
+
+  const started = progress.filter((p) => (p.written?.solved ?? 0) + (p.practical?.solved ?? 0) > 0);
+  const visible = showAll || started.length === 0 ? progress : started;
 
   return (
     <>
-      <PageTitle title={`${user.name} 님의 대시보드`} desc="필기·실기 진도율, 점수 추이, 응시 기록을 확인하세요.">
+      <PageTitle title={`${user.name} 님의 대시보드`} desc="자격증별 필기·실기 진도율, 점수 추이, 응시 기록을 확인하세요.">
         <Link href="/exams" className="btn-primary">
           모의고사 풀기
         </Link>
       </PageTitle>
 
-      <div className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {progress.map((p) => {
-          const pct = p.total ? Math.round((p.solved / p.total) * 100) : 0;
-          const st = stats.find((s) => s.type === p.type);
-          return (
-            <div key={p.type} className="card p-4">
-              <div className="flex items-baseline justify-between">
-                <p className="text-sm font-semibold">{EXAM_TYPE_LABEL[p.type]} 진도율</p>
-                <p className="text-lg font-bold text-primary">{pct}%</p>
-              </div>
-              <div className="mt-2 h-2 overflow-hidden rounded-full bg-primary-soft">
-                <div className="h-full rounded-full bg-primary" style={{ width: `${pct}%` }} />
-              </div>
-              <p className="mt-2 text-xs text-muted">
-                전 자격증 {p.total}문항 중 {p.solved}문항 풀이 · 평균 {st?.avg ?? 0}점
-              </p>
-            </div>
-          );
-        })}
+      <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
         <div className="card p-4">
           <p className="text-sm font-semibold">응시 횟수</p>
           <p className="mt-1 text-2xl font-bold">{totalCount}회</p>
           <p className="text-xs text-muted">
-            {stats.map((s) => `${EXAM_TYPE_LABEL[s.type]} ${s.count}회 (최고 ${s.best}점)`).join(" · ") || "기록 없음"}
+            {stats.map((s) => `${EXAM_TYPE_LABEL[s.type]} ${s.count}회`).join(" · ") || "기록 없음"}
+          </p>
+        </div>
+        <div className="card p-4">
+          <p className="text-sm font-semibold">푼 문항 (누적)</p>
+          <p className="mt-1 text-2xl font-bold">{totalSolved}문항</p>
+          <p className="text-xs text-muted">재응시 포함</p>
+        </div>
+        <div className="card p-4">
+          <p className="text-sm font-semibold">평균 점수</p>
+          <p className="mt-1 text-2xl font-bold">{avg}점</p>
+          <p className="text-xs text-muted">
+            {stats.map((s) => `${EXAM_TYPE_LABEL[s.type]} 최고 ${s.best}점`).join(" · ") || "-"}
           </p>
         </div>
         <Link href="/history/wrong" className="card p-4 transition hover:border-primary">
@@ -72,6 +72,50 @@ export default async function DashboardPage(props: PageProps<"/history">) {
           </p>
         </Link>
       </div>
+
+      <section className="card mb-6 p-5">
+        <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="font-bold">자격증별 진도율</h2>
+          {started.length > 0 && started.length < progress.length && (
+            <Link href={showAll ? "/history" : "/history?certs=all"} className="text-xs text-primary hover:underline">
+              {showAll ? "푼 자격증만 보기" : `전체 자격증 보기 (${progress.length})`}
+            </Link>
+          )}
+        </div>
+        {started.length === 0 && <p className="mb-4 text-sm text-muted">아직 푼 문항이 없습니다. 자격증을 골라 시작해 보세요.</p>}
+        <ul className="divide-y divide-border">
+          {visible.map((p) => (
+            <li key={p.slug} className="grid gap-3 py-4 first:pt-0 last:pb-0 sm:grid-cols-[200px_1fr_1fr] sm:items-center">
+              <Link href={`/certs/${p.slug}`} className="font-semibold hover:text-primary">
+                {p.name}
+              </Link>
+              {(["written", "practical"] as const).map((t) => {
+                const tp = p[t];
+                if (!tp) return <span key={t} className="hidden text-xs text-muted sm:block">{EXAM_TYPE_LABEL[t]} 문항 없음</span>;
+                const pct = Math.round((tp.solved / tp.total) * 100);
+                const acc = tp.solved ? Math.round((tp.correct / tp.solved) * 100) : 0;
+                return (
+                  <Link key={t} href={`/exams/${p.slug}?type=${t}`} className="group block">
+                    <div className="flex items-baseline justify-between text-xs">
+                      <span className="font-medium group-hover:text-primary">{EXAM_TYPE_LABEL[t]}</span>
+                      <span className="text-muted">
+                        {tp.solved}/{tp.total}문항 · <span className="font-semibold text-foreground">{pct}%</span>
+                      </span>
+                    </div>
+                    <div className="mt-1 h-2 overflow-hidden rounded-full bg-primary-soft">
+                      <div
+                        className={`h-full rounded-full ${t === "written" ? "bg-series-written" : "bg-series-practical"}`}
+                        style={{ width: `${pct}%` }}
+                      />
+                    </div>
+                    {tp.solved > 0 && <p className="mt-1 text-[11px] text-muted">최근 응답 기준 정답률 {acc}%</p>}
+                  </Link>
+                );
+              })}
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <section className="card mb-6 p-5">
         <h2 className="mb-4 font-bold">회차별 득점 추이</h2>

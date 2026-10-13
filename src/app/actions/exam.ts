@@ -13,6 +13,7 @@ export type ExamQuestion = {
   question: string;
   code: string | null;
   choices: string[];
+  source: string | null;
 };
 
 function asType(v: unknown): ExamType {
@@ -25,6 +26,7 @@ export async function startExam(input: {
   type: ExamType;
   count: number;
   subject?: string | null;
+  source?: string | null;
   questionIds?: number[];
 }): Promise<{ questions: ExamQuestion[] } | { error: string }> {
   if (!(await getCurrentUser())) return { error: "로그인이 필요합니다." };
@@ -38,6 +40,7 @@ export async function startExam(input: {
   const count = Math.max(1, Math.min(100, Math.floor(input.count) || 10));
   const conds = [eq(questions.certId, cert.id), eq(questions.type, asType(input.type))];
   if (input.subject) conds.push(eq(questions.subject, input.subject));
+  if (input.source) conds.push(eq(questions.source, input.source));
   if (input.questionIds?.length) conds.push(inArray(questions.id, input.questionIds.slice(0, 200)));
 
   const rows = await db
@@ -47,6 +50,7 @@ export async function startExam(input: {
       question: questions.question,
       code: questions.code,
       choices: questions.choices,
+      source: questions.source,
     })
     .from(questions)
     .where(and(...conds))

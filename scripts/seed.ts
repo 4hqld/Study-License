@@ -1,11 +1,28 @@
 import "dotenv/config";
 import { config } from "dotenv";
 config({ path: ".env.local" });
-import { and, eq, sql } from "drizzle-orm";
+import { readFileSync } from "node:fs";
+import { and, eq, inArray, isNotNull, isNull, sql } from "drizzle-orm";
 import { createDb } from "../src/db/client";
 import { certifications, questions, schedules } from "../src/db/schema";
 import { seedCerts } from "./seed-data";
 import { practicalSeeds } from "./seed-practical";
+
+/** 외부에서 가져온 기출 문항 (자격증 slug → JSON 파일). 자격증별로 한 번만 가져온다. */
+const IMPORTS: Record<string, string> = {
+  "engineer-information-processing": "scripts/data/<파일 이름>.json",
+};
+type ImportRow = {
+  externalId: string;
+  subject: string;
+  source: string;
+  question: string;
+  code: string | null;
+  choices: string[];
+  answer: number;
+  explanation: string;
+};
+const OWN_SOURCE = "자체 연습문제";
 import { missingDbOnVercel, MISSING_DB_MESSAGE } from "../src/db/env";
 
 /**
@@ -59,8 +76,8 @@ async function main() {
     // 필기/실기 각각 비어있으면 추가
     let addedQ = 0;
     const byType = {
-      written: qs.map((q) => ({ ...q, type: "written" as const })),
-      practical: practicalSeeds[info.slug] ?? [],
+      written: qs.map((q) => ({ ...q, type: "written" as const, source: OWN_SOURCE })),
+      practical: (practicalSeeds[info.slug] ?? []).map((q) => ({ ...q, source: OWN_SOURCE })),
     };
     for (const [type, list] of Object.entries(byType) as [keyof typeof byType, (typeof byType)[keyof typeof byType]][]) {
       if (!list.length) continue;
@@ -72,8 +89,40 @@ async function main() {
         await db.insert(questions).values(list.map((q) => ({ ...q, certId: row.id })));
         addedQ += list.length;
       }
+      // 이전 버전에서 출처 없이 들어간 시드 문항에 출처 표시
+      await db
+        .update(questions)
+        .set({ source: OWN_SOURCE })
+        .where(
+          and(
+            eq(questions.certId, row.id),
+            isNull(questions.source),
+            inArray(
+              questions.question,
+              list.map((q) => q.question),
+            ),
+          ),
+        );
     }
-    console.log(`✓ ${info.name} (일정 +${addedSch}, 문제 +${addedQ})`);
+
+    // 기출 문항 가져오기 (해당 자격증에 가져온 문항이 하나도 없을 때만 → 관리자가 삭제한 문항이 되살아나지 않음)
+    let imported = 0;
+    const importFile = IMPORTS[info.slug];
+    if (importFile) {
+      const [{ n }] = await db
+        .select({ n: sql<number>`count(*)::int` })
+        .from(questions)
+        .where(and(eq(questions.certId, row.id), isNotNull(questions.externalId)));
+      if (n === 0) {
+        const rowsToImport = JSON.parse(readFileSync(importFile, "utf8")) as ImportRow[];
+        for (let i = 0; i < rowsToImport.length; i += 100) {
+          const batch = rowsToImport.slice(i, i + 100).map((q) => ({ ...q, type: "written" as const, certId: row.id }));
+          const res = await db.insert(questions).values(batch).onConflictDoNothing().returning({ id: questions.id });
+          imported += res.length;
+        }
+      }
+    }
+    console.log(`✓ ${info.name} (일정 +${addedSch}, 문제 +${addedQ}, 기출 +${imported})`);
   }
   console.log("시드 완료");
   process.exit(0);

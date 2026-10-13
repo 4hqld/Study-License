@@ -62,6 +62,7 @@ export async function createQuestionAction(_prev: FormState, fd: FormData): Prom
   const subject = str(fd, "subject");
   const question = str(fd, "question");
   const code = optStr(fd, "code");
+  const source = optStr(fd, "source");
   const explanation = str(fd, "explanation");
   if (!certId || !subject || !question) return { error: "자격증, 과목, 문제는 필수입니다." };
 
@@ -73,7 +74,7 @@ export async function createQuestionAction(_prev: FormState, fd: FormData): Prom
     if (!answerNo || answerNo < 1 || answerNo > choices.length) {
       return { error: `정답 번호는 1 ~ ${choices.length} 사이여야 합니다.` };
     }
-    await db.insert(questions).values({ certId, type, subject, question, code, choices, answer: answerNo - 1, explanation });
+    await db.insert(questions).values({ certId, type, subject, question, code, source, choices, answer: answerNo - 1, explanation });
   } else {
     const answerText = str(fd, "answerText");
     if (!answerText) return { error: "실기 문제는 모범답안이 필수입니다." };
@@ -81,7 +82,7 @@ export async function createQuestionAction(_prev: FormState, fd: FormData): Prom
       .split(/\r?\n/)
       .map((s) => s.trim())
       .filter(Boolean);
-    await db.insert(questions).values({ certId, type, subject, question, code, answerText, acceptedAnswers, explanation });
+    await db.insert(questions).values({ certId, type, subject, question, code, source, answerText, acceptedAnswers, explanation });
   }
   revalidatePath("/", "layout");
   return { ok: true, message: "문제를 추가했습니다." };
