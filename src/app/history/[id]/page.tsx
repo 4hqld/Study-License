@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { EXAM_TYPE_LABEL } from "@/db/schema";
 import { getAttempt, getQuestionsByIds } from "@/lib/queries";
-import { getClientId } from "@/lib/session";
+import { requireUser } from "@/lib/auth";
+import { writtenPassJudgement } from "@/lib/grading";
 import { QuestionReview } from "@/components/question-review";
 
 export const dynamic = "force-dynamic";
@@ -10,16 +12,16 @@ export const metadata: Metadata = { title: "채점 결과" };
 
 export default async function AttemptPage(props: PageProps<"/history/[id]">) {
   const { id } = await props.params;
-  const clientId = await getClientId();
+  const user = await requireUser(`/history/${id}`);
   const attemptId = Number(id);
-  if (!clientId || !Number.isInteger(attemptId)) notFound();
-  const row = await getAttempt(attemptId, clientId);
+  if (!Number.isInteger(attemptId)) notFound();
+  const row = await getAttempt(attemptId, user.id);
   if (!row) notFound();
   const { attempt, cert } = row;
+  const isWritten = attempt.type === "written";
 
   const qs = await getQuestionsByIds(attempt.answers.map((a) => a.questionId));
   const qMap = new Map(qs.map((q) => [q.id, q]));
-  const pass = attempt.score >= 60;
 
   // 과목별 정답률
   const bySubject = new Map<string, { total: number; correct: number }>();
@@ -31,25 +33,38 @@ export default async function AttemptPage(props: PageProps<"/history/[id]">) {
     if (a.correct) s.correct++;
     bySubject.set(q.subject, s);
   }
+  const judgement = isWritten
+    ? writtenPassJudgement([...bySubject.values()], attempt.score)
+    : { pass: attempt.score >= 60, failedSubjects: 0 };
+
+  let verdict: string;
+  if (judgement.pass) verdict = "합격권입니다!";
+  else if (judgement.failedSubjects > 0) verdict = `과락 과목 ${judgement.failedSubjects}개 (과목별 40% 미만)`;
+  else verdict = "60점 미만입니다. 조금 더 힘내세요!";
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <Link href="/history" className="text-sm text-muted hover:text-foreground">
-        ← 내 기록
+        ← 대시보드
       </Link>
 
       <section className="card p-6 text-center">
-        <p className="text-sm text-muted">{cert.name} 모의고사</p>
-        <p className={`mt-2 text-5xl font-bold ${pass ? "text-emerald-500" : "text-rose-500"}`}>{attempt.score}점</p>
+        <p className="text-sm text-muted">
+          {cert.name} · {EXAM_TYPE_LABEL[attempt.type]} 모의고사
+        </p>
+        <p className={`mt-2 text-5xl font-bold ${judgement.pass ? "text-emerald-500" : "text-rose-500"}`}>{attempt.score}점</p>
         <p className="mt-2 text-sm text-muted">
-          {attempt.total}문항 중 {attempt.correct}문항 정답 · {pass ? "합격권 (60점 이상)" : "조금 더 힘내세요! (60점 미만)"}
+          {attempt.total}문항 중 {attempt.correct}문항 정답 · {verdict}
+        </p>
+        <p className="mt-1 text-xs text-muted">
+          {isWritten ? "판정 기준: 과목별 40% 이상, 전체 60점 이상" : "판정 기준: 60점 이상 · 서술형 답안은 아래에서 직접 채점할 수 있습니다"}
         </p>
         <div className="mt-5 flex flex-wrap justify-center gap-2">
-          <Link href={`/exams/${cert.slug}`} className="btn-primary">
+          <Link href={`/exams/${cert.slug}?type=${attempt.type}`} className="btn-primary">
             다시 풀기
           </Link>
           {attempt.correct < attempt.total && (
-            <Link href={`/exams/${cert.slug}?mode=wrong`} className="btn-ghost">
+            <Link href={`/exams/${cert.slug}?type=${attempt.type}&mode=wrong`} className="btn-ghost">
               오답만 다시 풀기
             </Link>
           )}
@@ -66,11 +81,14 @@ export default async function AttemptPage(props: PageProps<"/history/[id]">) {
                 <div className="mb-1 flex justify-between">
                   <span>{subject}</span>
                   <span className="text-muted">
-                    {s.correct}/{s.total} ({pct}%)
+                    {s.correct}/{s.total} ({pct}%){isWritten && pct < 40 && <span className="ml-1 font-semibold text-rose-500">과락</span>}
                   </span>
                 </div>
                 <div className="h-2 overflow-hidden rounded-full bg-primary-soft">
-                  <div className={`h-full ${pct >= 60 ? "bg-emerald-500" : pct >= 40 ? "bg-amber-500" : "bg-rose-500"}`} style={{ width: `${pct}%` }} />
+                  <div
+                    className={`h-full ${pct >= 60 ? "bg-emerald-500" : pct >= 40 ? "bg-amber-500" : "bg-rose-500"}`}
+                    style={{ width: `${pct}%` }}
+                  />
                 </div>
               </li>
             );
@@ -83,7 +101,18 @@ export default async function AttemptPage(props: PageProps<"/history/[id]">) {
         {attempt.answers.map((a, i) => {
           const q = qMap.get(a.questionId);
           if (!q) return null;
-          return <QuestionReview key={a.questionId} no={i + 1} q={q} selected={a.selected} correct={a.correct} />;
+          return (
+            <QuestionReview
+              key={a.questionId}
+              no={i + 1}
+              q={q}
+              selected={a.selected}
+              text={a.text}
+              correct={a.correct}
+              selfMarked={a.selfMarked}
+              markable={isWritten ? undefined : { attemptId: attempt.id }}
+            />
+          );
         })}
       </section>
     </div>

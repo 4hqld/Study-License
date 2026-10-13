@@ -5,7 +5,6 @@ import {
   createCertAction,
   createQuestionAction,
   createScheduleAction,
-  loginAction,
   type FormState,
 } from "./actions";
 
@@ -31,21 +30,6 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
       <span className="label">{label}</span>
       {children}
     </label>
-  );
-}
-
-export function LoginForm() {
-  const [state, action, pending] = useActionState(loginAction, undefined);
-  return (
-    <form action={action} className="card space-y-4 p-6">
-      <Field label="비밀번호">
-        <input name="password" type="password" required className="input" autoFocus />
-      </Field>
-      <Status state={state} />
-      <button disabled={pending} className="btn-primary w-full">
-        로그인
-      </button>
-    </form>
   );
 }
 
@@ -113,10 +97,24 @@ export function QuestionForm({ certs, defaultCertId }: { certs: CertOpt[]; defau
   const [state, action, pending] = useActionState(createQuestionAction, undefined);
   const ref = useResetOnSuccess(state);
   const [certId, setCertId] = useState(defaultCertId ?? certs[0]?.id);
+  const [type, setType] = useState<"written" | "practical">("written");
   const subjects = certs.find((c) => c.id === certId)?.subjects ?? [];
   return (
     <form ref={ref} action={action} className="card h-fit space-y-3 p-5">
       <h2 className="font-bold">문제 추가</h2>
+      <input type="hidden" name="type" value={type} />
+      <div className="grid grid-cols-2 rounded-xl border border-border p-1 text-sm">
+        {(["written", "practical"] as const).map((t) => (
+          <button
+            key={t}
+            type="button"
+            onClick={() => setType(t)}
+            className={`rounded-lg py-1.5 font-medium ${type === t ? "bg-primary-soft text-primary" : "text-muted"}`}
+          >
+            {t === "written" ? "필기 (객관식)" : "실기 (주관식)"}
+          </button>
+        ))}
+      </div>
       <Field label="자격증 *">
         <select name="certId" value={certId} onChange={(e) => setCertId(Number(e.target.value))} className="input">
           {certs.map((c) => (
@@ -137,14 +135,30 @@ export function QuestionForm({ certs, defaultCertId }: { certs: CertOpt[]; defau
       <Field label="문제 *">
         <textarea name="question" required rows={3} className="input" />
       </Field>
-      {[1, 2, 3, 4, 5].map((i) => (
-        <Field key={i} label={`보기 ${i}${i <= 2 ? " *" : ""}`}>
-          <input name={`choice${i}`} required={i <= 2} className="input" />
-        </Field>
-      ))}
-      <Field label="정답 번호 *">
-        <input name="answer" type="number" min={1} max={5} required className="input" />
+      <Field label="코드 / SQL (선택)">
+        <textarea name="code" rows={4} className="input font-mono text-xs" placeholder="문제에 딸린 코드가 있으면 입력" />
       </Field>
+      {type === "written" ? (
+        <>
+          {[1, 2, 3, 4, 5].map((i) => (
+            <Field key={i} label={`보기 ${i}${i <= 2 ? " *" : ""}`}>
+              <input name={`choice${i}`} required={i <= 2} className="input" />
+            </Field>
+          ))}
+          <Field label="정답 번호 *">
+            <input name="answer" type="number" min={1} max={5} required className="input" />
+          </Field>
+        </>
+      ) : (
+        <>
+          <Field label="모범답안 *">
+            <textarea name="answerText" required rows={2} className="input" />
+          </Field>
+          <Field label="자동 채점 인정 답안 (한 줄에 하나, 공백·대소문자 무시)">
+            <textarea name="acceptedAnswers" rows={3} className="input" placeholder={"예)\nCOCOMO\n코코모"} />
+          </Field>
+        </>
+      )}
       <Field label="해설">
         <textarea name="explanation" rows={3} className="input" />
       </Field>

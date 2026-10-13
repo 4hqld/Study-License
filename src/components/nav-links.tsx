@@ -7,14 +7,15 @@ const LINKS = [
   { href: "/certs", label: "자격증" },
   { href: "/schedule", label: "시험일정" },
   { href: "/exams", label: "모의고사" },
-  { href: "/history", label: "내 기록" },
+  { href: "/history", label: "대시보드" },
 ];
 
-export function NavLinks() {
+export function NavLinks({ isAdmin }: { isAdmin: boolean }) {
   const pathname = usePathname();
+  const links = isAdmin ? [...LINKS, { href: "/admin", label: "관리자" }] : LINKS;
   return (
     <nav className="flex flex-1 items-center gap-1 overflow-x-auto text-sm">
-      {LINKS.map((l) => {
+      {links.map((l) => {
         const active = pathname === l.href || pathname.startsWith(l.href + "/");
         return (
           <Link

@@ -1,21 +1,27 @@
 import "server-only";
 import { and, asc, desc, eq, inArray, sql } from "drizzle-orm";
 import { getDb } from "@/db";
-import { attempts, certifications, questions, schedules } from "@/db/schema";
+import { attempts, certifications, questions, schedules, type ExamType } from "@/db/schema";
 
 export async function listCerts(field?: string) {
   const db = await getDb();
   const rows = await db
     .select({
       cert: certifications,
-      questionCount: sql<number>`count(${questions.id})::int`,
+      writtenCount: sql<number>`count(${questions.id}) filter (where ${questions.type} = 'written')::int`,
+      practicalCount: sql<number>`count(${questions.id}) filter (where ${questions.type} = 'practical')::int`,
     })
     .from(certifications)
     .leftJoin(questions, eq(questions.certId, certifications.id))
     .where(field ? eq(certifications.field, field) : undefined)
     .groupBy(certifications.id)
     .orderBy(asc(certifications.id));
-  return rows.map((r) => ({ ...r.cert, questionCount: r.questionCount }));
+  return rows.map((r) => ({
+    ...r.cert,
+    writtenCount: r.writtenCount,
+    practicalCount: r.practicalCount,
+    questionCount: r.writtenCount + r.practicalCount,
+  }));
 }
 
 export async function listFields(): Promise<string[]> {
@@ -61,13 +67,13 @@ export async function listSchedulesWithCert(field?: string) {
     .orderBy(asc(sql`coalesce(${schedules.regStart}, ${schedules.examStart}, ${schedules.resultDate})`));
 }
 
-export async function getQuestionSubjects(certId: number) {
+export async function getQuestionSubjects(certId: number, type?: ExamType) {
   const db = await getDb();
   return db
-    .select({ subject: questions.subject, count: sql<number>`count(*)::int` })
+    .select({ subject: questions.subject, type: questions.type, count: sql<number>`count(*)::int` })
     .from(questions)
-    .where(eq(questions.certId, certId))
-    .groupBy(questions.subject)
+    .where(type ? and(eq(questions.certId, certId), eq(questions.type, type)) : eq(questions.certId, certId))
+    .groupBy(questions.subject, questions.type)
     .orderBy(asc(questions.subject));
 }
 
@@ -77,12 +83,13 @@ export async function getQuestionsByIds(ids: number[]) {
   return db.select().from(questions).where(inArray(questions.id, ids));
 }
 
-export async function listAttempts(clientId: string) {
+export async function listAttempts(userId: number, type?: ExamType) {
   const db = await getDb();
   return db
     .select({
       attempt: {
         id: attempts.id,
+        type: attempts.type,
         total: attempts.total,
         correct: attempts.correct,
         score: attempts.score,
@@ -93,65 +100,124 @@ export async function listAttempts(clientId: string) {
     })
     .from(attempts)
     .innerJoin(certifications, eq(attempts.certId, certifications.id))
-    .where(eq(attempts.clientId, clientId))
+    .where(type ? and(eq(attempts.userId, userId), eq(attempts.type, type)) : eq(attempts.userId, userId))
     .orderBy(desc(attempts.createdAt))
     .limit(100);
 }
 
-export async function getAttempt(id: number, clientId: string) {
+export async function getAttempt(id: number, userId: number) {
   const db = await getDb();
   const [row] = await db
     .select({ attempt: attempts, cert: certifications })
     .from(attempts)
     .innerJoin(certifications, eq(attempts.certId, certifications.id))
-    .where(and(eq(attempts.id, id), eq(attempts.clientId, clientId)));
+    .where(and(eq(attempts.id, id), eq(attempts.userId, userId)));
   return row ?? null;
 }
 
-/**
- * 오답노트: 사용자가 푼 문제 중 "가장 최근 응답이 오답"인 문제 목록
- */
-export async function getWrongNotes(clientId: string) {
+/** 사용자가 푼 모든 응답을 시간순으로 모아 문제별 최신 상태 계산 */
+async function latestAnswerStates(userId: number) {
   const db = await getDb();
   const rows = await db
-    .select({ answers: attempts.answers, certId: attempts.certId, createdAt: attempts.createdAt })
+    .select({ answers: attempts.answers })
     .from(attempts)
-    .where(eq(attempts.clientId, clientId))
+    .where(eq(attempts.userId, userId))
     .orderBy(asc(attempts.createdAt));
 
-  const latest = new Map<number, { correct: boolean; selected: number | null; wrongCount: number }>();
+  const latest = new Map<
+    number,
+    { correct: boolean; selected: number | null; text: string | null; wrongCount: number }
+  >();
   for (const r of rows) {
     for (const a of r.answers) {
       const prev = latest.get(a.questionId);
       latest.set(a.questionId, {
         correct: a.correct,
-        selected: a.selected,
+        selected: a.selected ?? null,
+        text: a.text ?? null,
         wrongCount: (prev?.wrongCount ?? 0) + (a.correct ? 0 : 1),
       });
     }
   }
+  return latest;
+}
+
+/** 오답노트: 가장 최근 응답이 오답인 문제 목록 */
+export async function getWrongNotes(userId: number) {
+  const latest = await latestAnswerStates(userId);
   const wrongIds = [...latest.entries()].filter(([, v]) => !v.correct).map(([id]) => id);
   if (!wrongIds.length) return [];
 
+  const db = await getDb();
   const qs = await db
-    .select({ q: questions, cert: { slug: certifications.slug, name: certifications.name, shortName: certifications.shortName } })
+    .select({
+      q: questions,
+      cert: { slug: certifications.slug, name: certifications.name, shortName: certifications.shortName },
+    })
     .from(questions)
     .innerJoin(certifications, eq(questions.certId, certifications.id))
-    .where(inArray(questions.id, wrongIds));
+    .where(inArray(questions.id, wrongIds))
+    .orderBy(asc(questions.certId), asc(questions.type), asc(questions.id));
 
   return qs.map(({ q, cert }) => ({ ...q, cert, ...latest.get(q.id)! }));
 }
 
-export async function getStats(clientId: string) {
+/** 필기/실기 진도율: 한 번 이상 풀어본 고유 문항 수 / 전체 문항 수 */
+export async function getProgress(userId: number) {
   const db = await getDb();
-  const [row] = await db
+  const latest = await latestAnswerStates(userId);
+  const totals = await db
+    .select({ type: questions.type, count: sql<number>`count(*)::int` })
+    .from(questions)
+    .groupBy(questions.type);
+
+  const solvedIds = [...latest.keys()];
+  const solved = solvedIds.length
+    ? await db
+        .select({ type: questions.type, count: sql<number>`count(*)::int` })
+        .from(questions)
+        .where(inArray(questions.id, solvedIds))
+        .groupBy(questions.type)
+    : [];
+
+  const pick = (arr: { type: string; count: number }[], t: ExamType) => arr.find((x) => x.type === t)?.count ?? 0;
+  return (["written", "practical"] as const).map((t) => ({
+    type: t,
+    total: pick(totals, t),
+    solved: pick(solved, t),
+  }));
+}
+
+export async function getStats(userId: number) {
+  const db = await getDb();
+  return db
     .select({
+      type: attempts.type,
       count: sql<number>`count(*)::int`,
       avg: sql<number>`coalesce(round(avg(${attempts.score})), 0)::int`,
       best: sql<number>`coalesce(max(${attempts.score}), 0)::int`,
       solved: sql<number>`coalesce(sum(${attempts.total}), 0)::int`,
     })
     .from(attempts)
-    .where(eq(attempts.clientId, clientId));
-  return row;
+    .where(eq(attempts.userId, userId))
+    .groupBy(attempts.type);
+}
+
+/** 최근 응시 점수 추이 (오래된 순) */
+export async function getScoreTrend(userId: number, limit = 15) {
+  const db = await getDb();
+  const rows = await db
+    .select({
+      id: attempts.id,
+      type: attempts.type,
+      score: attempts.score,
+      createdAt: attempts.createdAt,
+      certName: sql<string>`coalesce(${certifications.shortName}, ${certifications.name})`,
+    })
+    .from(attempts)
+    .innerJoin(certifications, eq(attempts.certId, certifications.id))
+    .where(eq(attempts.userId, userId))
+    .orderBy(desc(attempts.createdAt))
+    .limit(limit);
+  return rows.reverse();
 }

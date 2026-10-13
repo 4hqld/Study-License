@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { NavLinks } from "@/components/nav-links";
 import { missingDbOnVercel } from "@/db/env";
+import { getCurrentUser } from "@/lib/auth";
+import { logoutAction } from "@/app/login/actions";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -12,7 +14,9 @@ export const metadata: Metadata = {
   description: "IT 자격증 정보, 시험 일정 확인, 모의고사와 오답노트로 공부하는 사이트",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const dbMissing = missingDbOnVercel();
+  const user = dbMissing ? null : await getCurrentUser();
   return (
     <html lang="ko" className="h-full antialiased">
       <body className="flex min-h-full flex-col">
@@ -24,11 +28,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </span>
               <span className="hidden sm:inline">Study License</span>
             </Link>
-            <NavLinks />
+            <NavLinks isAdmin={!!user?.isAdmin} />
+            <UserMenu user={user} />
           </div>
         </header>
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
-          {missingDbOnVercel() ? <SetupNotice /> : children}
+          {dbMissing ? <SetupNotice /> : children}
         </main>
         <footer className="border-t border-border py-6 text-center text-xs text-muted">
           <p>시험 일정은 참고용입니다. 접수 전 반드시 각 시행기관 공식 공고를 확인하세요.</p>
@@ -46,9 +51,35 @@ function SetupNotice() {
       <ol className="list-decimal space-y-1.5 pl-5 text-muted">
         <li>Vercel 프로젝트의 Storage 탭에서 Neon (Postgres) 데이터베이스를 만들고 이 프로젝트에 연결하세요.</li>
         <li>연결 시 Production·Preview 환경을 모두 선택하세요. DATABASE_URL 환경변수가 자동으로 추가됩니다.</li>
-        <li>Settings → Environment Variables 에 ADMIN_PASSWORD 를 추가하세요.</li>
+        <li>Settings → Environment Variables 에 관리자 아이디를 ADMIN_USERNAMES 로 추가하세요. (쉼표로 구분)</li>
         <li>Deployments 탭에서 Redeploy 하면 테이블 생성과 초기 데이터 입력이 자동으로 진행됩니다.</li>
       </ol>
+    </div>
+  );
+}
+
+function UserMenu({ user }: { user: Awaited<ReturnType<typeof getCurrentUser>> }) {
+  if (!user) {
+    return (
+      <Link href="/login" className="btn-primary shrink-0 px-3 py-1.5">
+        로그인
+      </Link>
+    );
+  }
+  return (
+    <div className="flex shrink-0 items-center gap-2 text-sm">
+      <span className="hidden text-right leading-tight sm:block">
+        <span className="block font-semibold">{user.name} 님</span>
+        <span className="block text-[11px] text-muted">
+          @{user.username}
+          {user.isAdmin && " · 관리자"}
+        </span>
+      </span>
+      <form action={logoutAction}>
+        <button className="btn-ghost px-3 py-1.5 text-xs" title="로그아웃">
+          로그아웃
+        </button>
+      </form>
     </div>
   );
 }

@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { asc, desc, eq } from "drizzle-orm";
 import { getDb } from "@/db";
-import { certifications, questions } from "@/db/schema";
+import { certifications, questions, users, EXAM_TYPE_LABEL } from "@/db/schema";
 import { listCerts, listSchedulesWithCert } from "@/lib/queries";
-import { adminConfigured, isAdmin } from "@/lib/session";
+import { requireUser } from "@/lib/auth";
+import { logoutAction } from "@/app/login/actions";
 import { fmtRange, fmtDate } from "@/lib/dates";
 import { PageTitle } from "@/components/ui";
-import { CertForm, LoginForm, QuestionForm, ScheduleForm } from "./forms";
-import { deleteCertAction, deleteQuestionAction, deleteScheduleAction, logoutAction } from "./actions";
+import { CertForm, QuestionForm, ScheduleForm } from "./forms";
+import { deleteCertAction, deleteQuestionAction, deleteScheduleAction } from "./actions";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "관리자", robots: { index: false } };
@@ -17,24 +18,19 @@ const TABS = [
   { key: "schedules", label: "시험 일정" },
   { key: "questions", label: "모의고사 문제" },
   { key: "certs", label: "자격증" },
+  { key: "users", label: "회원" },
 ] as const;
 
 export default async function AdminPage(props: PageProps<"/admin">) {
-  if (!adminConfigured()) {
+  const user = await requireUser("/admin");
+  if (!user.isAdmin) {
     return (
       <div className="card mx-auto max-w-md p-6 text-sm">
-        <h1 className="mb-2 text-lg font-bold">관리자 페이지 비활성화</h1>
+        <h1 className="mb-2 text-lg font-bold">관리자 권한이 없습니다</h1>
         <p className="text-muted">
-          환경변수 <code className="rounded bg-primary-soft px-1">ADMIN_PASSWORD</code> 를 설정하면 관리자 페이지를 사용할 수 있습니다.
+          관리자 아이디는 환경변수 <code className="rounded bg-primary-soft px-1">ADMIN_USERNAMES</code> 에 쉼표로 구분해 등록합니다.
+          등록 후 다시 로그인하세요.
         </p>
-      </div>
-    );
-  }
-  if (!(await isAdmin())) {
-    return (
-      <div className="mx-auto max-w-sm">
-        <PageTitle title="관리자 로그인" />
-        <LoginForm />
       </div>
     );
   }
@@ -68,6 +64,7 @@ export default async function AdminPage(props: PageProps<"/admin">) {
       {tab === "schedules" && <SchedulesTab certs={certOptions} />}
       {tab === "questions" && <QuestionsTab certs={certOptions} certId={Number(sp.cert) || certs[0]?.id} />}
       {tab === "certs" && <CertsTab />}
+      {tab === "users" && <UsersTab />}
     </>
   );
 }
@@ -140,10 +137,12 @@ async function QuestionsTab({ certs, certId }: { certs: CertOpt[]; certId?: numb
           {qs.map((q) => (
             <li key={q.id} className="flex gap-3 px-4 py-3 text-sm">
               <div className="flex-1">
-                <p className="text-xs text-primary">{q.subject}</p>
+                <p className="text-xs text-primary">
+                  [{EXAM_TYPE_LABEL[q.type]}] {q.subject}
+                </p>
                 <p className="font-medium">{q.question}</p>
                 <p className="mt-1 text-xs text-muted">
-                  정답 {q.answer + 1}번: {q.choices[q.answer]}
+                  {q.type === "written" ? `정답 ${q.answer + 1}번: ${q.choices[q.answer]}` : `모범답안: ${q.answerText ?? "-"}`}
                 </p>
               </div>
               <DeleteButton action={deleteQuestionAction} id={q.id} />
@@ -175,6 +174,40 @@ async function CertsTab() {
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+async function UsersTab() {
+  const db = await getDb();
+  const rows = await db
+    .select({ id: users.id, username: users.username, name: users.name, role: users.role, createdAt: users.createdAt })
+    .from(users)
+    .orderBy(desc(users.createdAt))
+    .limit(200);
+  return (
+    <div className="card overflow-x-auto">
+      <table className="w-full min-w-[520px] text-sm">
+        <thead className="border-b border-border text-left text-xs text-muted">
+          <tr>
+            <th className="px-4 py-2">아이디</th>
+            <th className="px-4 py-2">이름</th>
+            <th className="px-4 py-2">권한</th>
+            <th className="px-4 py-2">가입일</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((u) => (
+            <tr key={u.id} className="border-b border-border last:border-0">
+              <td className="px-4 py-2 font-mono">{u.username}</td>
+              <td className="px-4 py-2">{u.name}</td>
+              <td className="px-4 py-2">{u.role === "admin" ? "관리자" : "회원"}</td>
+              <td className="px-4 py-2 text-muted">{new Date(u.createdAt).toLocaleDateString("ko-KR", { timeZone: "Asia/Seoul" })}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="border-t border-border px-4 py-2 text-xs text-muted">총 {rows.length}명 (최근 200명까지 표시)</p>
     </div>
   );
 }

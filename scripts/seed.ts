@@ -1,15 +1,17 @@
 import "dotenv/config";
 import { config } from "dotenv";
 config({ path: ".env.local" });
-import { eq, sql } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { createDb } from "../src/db/client";
 import { certifications, questions, schedules } from "../src/db/schema";
 import { seedCerts } from "./seed-data";
+import { practicalSeeds } from "./seed-practical";
 import { missingDbOnVercel, MISSING_DB_MESSAGE } from "../src/db/env";
 
 /**
  * 사용법
- *   npm run db:seed             없는 자격증만 추가, 일정/문제는 비어있는 자격증에만 추가
+ *   npm run db:seed             없는 자격증만 추가, 일정은 비어있는 자격증에만,
+ *                               문제는 필기/실기 각각 비어있는 경우에만 추가
  *                               (Vercel 배포 시 자동 실행 · 관리자 페이지에서 수정한 내용 보존)
  *   npm run db:seed -- --update 시드 파일의 자격증 정보로 기존 자격증 정보를 덮어씀
  *   npm run db:seed -- --reset  --update + 일정/문제를 모두 지우고 다시 채움 (응시기록은 유지)
@@ -54,14 +56,22 @@ async function main() {
       addedSch = sch.length;
     }
 
-    const [{ n: qCount }] = await db
-      .select({ n: sql<number>`count(*)::int` })
-      .from(questions)
-      .where(eq(questions.certId, row.id));
+    // 필기/실기 각각 비어있으면 추가
     let addedQ = 0;
-    if (qCount === 0 && qs.length) {
-      await db.insert(questions).values(qs.map((q) => ({ ...q, certId: row.id })));
-      addedQ = qs.length;
+    const byType = {
+      written: qs.map((q) => ({ ...q, type: "written" as const })),
+      practical: practicalSeeds[info.slug] ?? [],
+    };
+    for (const [type, list] of Object.entries(byType) as [keyof typeof byType, (typeof byType)[keyof typeof byType]][]) {
+      if (!list.length) continue;
+      const [{ n }] = await db
+        .select({ n: sql<number>`count(*)::int` })
+        .from(questions)
+        .where(and(eq(questions.certId, row.id), eq(questions.type, type)));
+      if (n === 0) {
+        await db.insert(questions).values(list.map((q) => ({ ...q, certId: row.id })));
+        addedQ += list.length;
+      }
     }
     console.log(`✓ ${info.name} (일정 +${addedSch}, 문제 +${addedQ})`);
   }

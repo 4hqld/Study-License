@@ -2,10 +2,9 @@
 
 import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
 import { getDb } from "@/db";
 import { certifications, questions, schedules } from "@/db/schema";
-import { adminLogin, adminLogout, requireAdmin } from "@/lib/session";
+import { requireAdmin } from "@/lib/auth";
 
 export type FormState = { ok?: boolean; error?: string; message?: string } | undefined;
 
@@ -18,17 +17,6 @@ function optStr(fd: FormData, key: string): string | null {
 function optDate(fd: FormData, key: string): string | null {
   const v = str(fd, key);
   return /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null;
-}
-
-export async function loginAction(_prev: FormState, fd: FormData): Promise<FormState> {
-  const ok = await adminLogin(str(fd, "password"));
-  if (!ok) return { error: "비밀번호가 올바르지 않습니다." };
-  redirect("/admin");
-}
-
-export async function logoutAction() {
-  await adminLogout();
-  redirect("/admin");
 }
 
 export async function createScheduleAction(_prev: FormState, fd: FormData): Promise<FormState> {
@@ -70,18 +58,31 @@ export async function deleteScheduleAction(fd: FormData) {
 export async function createQuestionAction(_prev: FormState, fd: FormData): Promise<FormState> {
   await requireAdmin();
   const certId = Number(str(fd, "certId"));
+  const type = str(fd, "type") === "practical" ? "practical" : "written";
   const subject = str(fd, "subject");
   const question = str(fd, "question");
-  const choices = [1, 2, 3, 4, 5].map((i) => str(fd, `choice${i}`)).filter(Boolean);
-  const answerNo = Number(str(fd, "answer"));
+  const code = optStr(fd, "code");
   const explanation = str(fd, "explanation");
   if (!certId || !subject || !question) return { error: "자격증, 과목, 문제는 필수입니다." };
-  if (choices.length < 2) return { error: "보기를 2개 이상 입력하세요." };
-  if (!answerNo || answerNo < 1 || answerNo > choices.length) {
-    return { error: `정답 번호는 1 ~ ${choices.length} 사이여야 합니다.` };
-  }
+
   const db = await getDb();
-  await db.insert(questions).values({ certId, subject, question, choices, answer: answerNo - 1, explanation });
+  if (type === "written") {
+    const choices = [1, 2, 3, 4, 5].map((i) => str(fd, `choice${i}`)).filter(Boolean);
+    const answerNo = Number(str(fd, "answer"));
+    if (choices.length < 2) return { error: "보기를 2개 이상 입력하세요." };
+    if (!answerNo || answerNo < 1 || answerNo > choices.length) {
+      return { error: `정답 번호는 1 ~ ${choices.length} 사이여야 합니다.` };
+    }
+    await db.insert(questions).values({ certId, type, subject, question, code, choices, answer: answerNo - 1, explanation });
+  } else {
+    const answerText = str(fd, "answerText");
+    if (!answerText) return { error: "실기 문제는 모범답안이 필수입니다." };
+    const acceptedAnswers = str(fd, "acceptedAnswers")
+      .split(/\r?\n/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    await db.insert(questions).values({ certId, type, subject, question, code, answerText, acceptedAnswers, explanation });
+  }
   revalidatePath("/", "layout");
   return { ok: true, message: "문제를 추가했습니다." };
 }

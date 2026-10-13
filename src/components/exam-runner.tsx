@@ -3,16 +3,20 @@
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { startExam, submitExam, type ExamQuestion } from "@/app/actions/exam";
+import type { ExamType } from "@/db/schema";
 
 type Props = {
   slug: string;
+  type: ExamType;
   subjects: { subject: string; count: number }[];
   total: number;
   wrongIds: number[];
   initialMode: "random" | "wrong";
 };
 
-const COUNTS = [5, 10, 20, 40];
+const COUNTS = { written: [5, 10, 20, 40], practical: [5, 10, 20] };
+// 문항당 제한 시간(초): 필기 1분 30초, 실기 5분
+const SEC_PER_Q = { written: 90, practical: 300 };
 
 function fmtTime(sec: number) {
   const m = Math.floor(sec / 60);
@@ -20,10 +24,17 @@ function fmtTime(sec: number) {
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
-export function ExamRunner({ slug, subjects, total, wrongIds, initialMode }: Props) {
+type Answer = number | string;
+
+function isAnswered(a: Answer | undefined) {
+  return typeof a === "number" || (typeof a === "string" && a.trim() !== "");
+}
+
+export function ExamRunner({ slug, type, subjects, total, wrongIds, initialMode }: Props) {
   const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
+  const isWritten = type === "written";
 
   // 설정
   const [mode, setMode] = useState<"random" | "wrong">(initialMode);
@@ -33,7 +44,7 @@ export function ExamRunner({ slug, subjects, total, wrongIds, initialMode }: Pro
 
   // 진행
   const [questions, setQuestions] = useState<ExamQuestion[] | null>(null);
-  const [answers, setAnswers] = useState<Record<number, number>>({});
+  const [answers, setAnswers] = useState<Record<number, Answer>>({});
   const [idx, setIdx] = useState(0);
   const [elapsed, setElapsed] = useState(0);
   const [limit, setLimit] = useState(0);
@@ -63,8 +74,8 @@ export function ExamRunner({ slug, subjects, total, wrongIds, initialMode }: Pro
     startTransition(async () => {
       const res = await startExam(
         mode === "wrong"
-          ? { slug, count: wrongIds.length, questionIds: wrongIds }
-          : { slug, count, subject: subject || null },
+          ? { slug, type, count: wrongIds.length, questionIds: wrongIds }
+          : { slug, type, count, subject: subject || null },
       );
       if ("error" in res) {
         setError(res.error);
@@ -74,8 +85,7 @@ export function ExamRunner({ slug, subjects, total, wrongIds, initialMode }: Pro
       setAnswers({});
       setIdx(0);
       setElapsed(0);
-      // 문항당 1분 30초
-      setLimit(timed ? res.questions.length * 90 : 0);
+      setLimit(timed ? res.questions.length * SEC_PER_Q[type] : 0);
       startedAt.current = Date.now();
       submitted.current = false;
     });
@@ -83,14 +93,20 @@ export function ExamRunner({ slug, subjects, total, wrongIds, initialMode }: Pro
 
   function submit(force = false) {
     if (!questions || submitted.current) return;
-    const unanswered = questions.length - Object.keys(answers).length;
+    const unanswered = questions.filter((q) => !isAnswered(answers[q.id])).length;
     if (!force && unanswered > 0 && !confirm(`아직 풀지 않은 문제가 ${unanswered}개 있습니다. 제출할까요?`)) return;
     submitted.current = true;
     startTransition(async () => {
       const res = await submitExam({
         slug,
+        type,
         durationSec: Math.floor((Date.now() - startedAt.current) / 1000),
-        answers: questions.map((q) => ({ questionId: q.id, selected: answers[q.id] ?? null })),
+        answers: questions.map((q) => {
+          const a = answers[q.id];
+          return isWritten
+            ? { questionId: q.id, selected: typeof a === "number" ? a : null }
+            : { questionId: q.id, text: typeof a === "string" ? a : null };
+        }),
       });
       if ("error" in res) {
         submitted.current = false;
@@ -108,12 +124,14 @@ export function ExamRunner({ slug, subjects, total, wrongIds, initialMode }: Pro
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [remaining]);
 
-  // 키보드: 1~5 선택, ←/→ 이동
+  // 키보드: (필기) 1~5 선택, ←/→ 이동. 입력창에 포커스가 있으면 무시
   useEffect(() => {
     if (!questions) return;
     const h = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement;
+      if (target.tagName === "TEXTAREA" || target.tagName === "INPUT") return;
       const q = questions[idx];
-      if (/^[1-5]$/.test(e.key)) {
+      if (isWritten && /^[1-5]$/.test(e.key)) {
         const n = Number(e.key) - 1;
         if (n < q.choices.length) setAnswers((a) => ({ ...a, [q.id]: n }));
       } else if (e.key === "ArrowRight") setIdx((i) => Math.min(questions.length - 1, i + 1));
@@ -121,7 +139,7 @@ export function ExamRunner({ slug, subjects, total, wrongIds, initialMode }: Pro
     };
     window.addEventListener("keydown", h);
     return () => window.removeEventListener("keydown", h);
-  }, [questions, idx]);
+  }, [questions, idx, isWritten]);
 
   if (!questions) {
     return (
@@ -134,7 +152,7 @@ export function ExamRunner({ slug, subjects, total, wrongIds, initialMode }: Pro
                 onClick={() => setMode(m)}
                 className={`flex-1 rounded-lg px-3 py-2 font-medium ${mode === m ? "bg-primary-soft text-primary" : "text-muted"}`}
               >
-                {m === "random" ? "랜덤 모의고사" : `오답 다시 풀기 (${wrongIds.length})`}
+                {m === "random" ? "랜덤 출제" : `오답 다시 풀기 (${wrongIds.length})`}
               </button>
             ))}
           </div>
@@ -158,11 +176,13 @@ export function ExamRunner({ slug, subjects, total, wrongIds, initialMode }: Pro
             <div>
               <p className="label">문항 수</p>
               <div className="flex flex-wrap gap-2">
-                {COUNTS.filter((c) => c < available).map((c) => (
-                  <Chip key={c} active={count === c} onClick={() => setCount(c)}>
-                    {c}문항
-                  </Chip>
-                ))}
+                {COUNTS[type]
+                  .filter((c) => c < available)
+                  .map((c) => (
+                    <Chip key={c} active={count === c} onClick={() => setCount(c)}>
+                      {c}문항
+                    </Chip>
+                  ))}
                 <Chip active={count >= available} onClick={() => setCount(available)}>
                   전체 {available}문항
                 </Chip>
@@ -173,21 +193,28 @@ export function ExamRunner({ slug, subjects, total, wrongIds, initialMode }: Pro
           <p className="text-sm text-muted">최근에 틀린 문제 {wrongIds.length}개를 다시 풉니다. 맞히면 오답노트에서 사라집니다.</p>
         )}
 
+        {!isWritten && (
+          <div className="rounded-xl bg-primary-soft p-3 text-xs leading-relaxed">
+            실기는 답안을 직접 입력합니다. 제출하면 모범답안과 비교해 자동 채점하며, 표현이 달라 오답 처리된 서술형 답안은 결과
+            화면에서 직접 정답으로 변경할 수 있습니다.
+          </div>
+        )}
+
         <label className="flex items-center gap-2 text-sm">
           <input type="checkbox" checked={timed} onChange={(e) => setTimed(e.target.checked)} className="h-4 w-4 accent-[var(--primary)]" />
-          제한 시간 사용 (문항당 1분 30초, 시간 종료 시 자동 제출)
+          제한 시간 사용 (문항당 {isWritten ? "1분 30초" : "5분"}, 시간 종료 시 자동 제출)
         </label>
 
         {error && <p className="text-sm text-rose-500">{error}</p>}
         <button onClick={begin} disabled={pending} className="btn-primary w-full py-3">
-          {pending ? "문제 불러오는 중…" : "시험 시작"}
+          {pending ? "문제 불러오는 중…" : `${isWritten ? "필기" : "실기"} 시험 시작`}
         </button>
       </div>
     );
   }
 
   const q = questions[idx];
-  const answeredCount = Object.keys(answers).length;
+  const answeredCount = questions.filter((qq) => isAnswered(answers[qq.id])).length;
 
   return (
     <div className="space-y-4">
@@ -207,33 +234,55 @@ export function ExamRunner({ slug, subjects, total, wrongIds, initialMode }: Pro
 
       <div className="card p-6">
         <p className="text-xs font-semibold text-primary">{q.subject}</p>
-        <h2 className="mt-2 text-lg font-semibold leading-relaxed">
+        <h2 className="mt-2 whitespace-pre-line text-lg font-semibold leading-relaxed">
           {idx + 1}. {q.question}
         </h2>
-        <ol className="mt-5 space-y-2">
-          {q.choices.map((c, i) => {
-            const selected = answers[q.id] === i;
-            return (
-              <li key={i}>
-                <button
-                  onClick={() => setAnswers((a) => ({ ...a, [q.id]: i }))}
-                  className={`flex w-full items-start gap-3 rounded-xl border px-4 py-3 text-left text-sm transition ${
-                    selected ? "border-primary bg-primary-soft font-semibold" : "border-border hover:border-primary"
-                  }`}
-                >
-                  <span
-                    className={`grid h-6 w-6 shrink-0 place-items-center rounded-full border text-xs ${
-                      selected ? "border-primary bg-primary text-white dark:text-zinc-950" : "border-border"
+        {q.code && (
+          <pre className="mt-4 overflow-x-auto rounded-xl bg-zinc-900 p-4 text-[13px] leading-relaxed text-zinc-100">
+            <code>{q.code}</code>
+          </pre>
+        )}
+
+        {isWritten ? (
+          <ol className="mt-5 space-y-2">
+            {q.choices.map((c, i) => {
+              const selected = answers[q.id] === i;
+              return (
+                <li key={i}>
+                  <button
+                    onClick={() => setAnswers((a) => ({ ...a, [q.id]: i }))}
+                    className={`flex w-full items-start gap-3 rounded-xl border px-4 py-3 text-left text-sm transition ${
+                      selected ? "border-primary bg-primary-soft font-semibold" : "border-border hover:border-primary"
                     }`}
                   >
-                    {i + 1}
-                  </span>
-                  <span className="pt-0.5">{c}</span>
-                </button>
-              </li>
-            );
-          })}
-        </ol>
+                    <span
+                      className={`grid h-6 w-6 shrink-0 place-items-center rounded-full border text-xs ${
+                        selected ? "border-primary bg-primary text-white dark:text-zinc-950" : "border-border"
+                      }`}
+                    >
+                      {i + 1}
+                    </span>
+                    <span className="pt-0.5">{c}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        ) : (
+          <label className="mt-5 block">
+            <span className="label">답안 작성</span>
+            <textarea
+              key={q.id}
+              value={typeof answers[q.id] === "string" ? (answers[q.id] as string) : ""}
+              onChange={(e) => setAnswers((a) => ({ ...a, [q.id]: e.target.value }))}
+              rows={4}
+              maxLength={4000}
+              placeholder="답을 입력하세요"
+              className="input resize-y py-3 font-mono leading-relaxed"
+              autoFocus
+            />
+          </label>
+        )}
       </div>
 
       <div className="flex items-center justify-between gap-2">
@@ -252,7 +301,7 @@ export function ExamRunner({ slug, subjects, total, wrongIds, initialMode }: Pro
       </div>
 
       <div className="card p-4">
-        <p className="label">문항 이동 (키보드 1~5 선택, ←/→ 이동)</p>
+        <p className="label">문항 이동 {isWritten ? "(키보드 1~5 선택, ←/→ 이동)" : "(←/→ 이동, 입력창 밖에서)"}</p>
         <div className="flex flex-wrap gap-1.5">
           {questions.map((qq, i) => (
             <button
@@ -261,7 +310,7 @@ export function ExamRunner({ slug, subjects, total, wrongIds, initialMode }: Pro
               className={`h-9 w-9 rounded-lg border text-xs font-semibold ${
                 i === idx
                   ? "border-primary text-primary"
-                  : answers[qq.id] !== undefined
+                  : isAnswered(answers[qq.id])
                     ? "border-transparent bg-primary text-white dark:text-zinc-950"
                     : "border-border text-muted"
               }`}

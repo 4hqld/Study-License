@@ -17,7 +17,8 @@ export default async function CertDetailPage(props: PageProps<"/certs/[slug]">) 
   const cert = await getCertBySlug(slug);
   if (!cert) notFound();
   const [schedules, subjects] = await Promise.all([getSchedulesForCert(cert.id), getQuestionSubjects(cert.id)]);
-  const qTotal = subjects.reduce((a, s) => a + s.count, 0);
+  const writtenTotal = subjects.filter((s) => s.type === "written").reduce((a, s) => a + s.count, 0);
+  const practicalTotal = subjects.filter((s) => s.type === "practical").reduce((a, s) => a + s.count, 0);
 
   const info: [string, string | null][] = [
     ["시행기관", cert.issuer],
@@ -40,9 +41,14 @@ export default async function CertDetailPage(props: PageProps<"/certs/[slug]">) 
         <h1 className="mt-2 text-3xl font-bold">{cert.name}</h1>
         <p className="mt-2 max-w-3xl text-muted">{cert.description}</p>
         <div className="mt-5 flex flex-wrap gap-2">
-          {qTotal > 0 && (
-            <Link href={`/exams/${cert.slug}`} className="btn-primary">
-              모의고사 풀기 ({qTotal}문항)
+          {writtenTotal > 0 && (
+            <Link href={`/exams/${cert.slug}?type=written`} className="btn-primary">
+              필기 모의고사 ({writtenTotal}문항)
+            </Link>
+          )}
+          {practicalTotal > 0 && (
+            <Link href={`/exams/${cert.slug}?type=practical`} className="btn-primary">
+              실기 연습 ({practicalTotal}문항)
             </Link>
           )}
           {cert.officialUrl && (
@@ -69,7 +75,7 @@ export default async function CertDetailPage(props: PageProps<"/certs/[slug]">) 
           <h2 className="mb-4 font-bold">시험 과목</h2>
           <ol className="space-y-2 text-sm">
             {cert.subjects.map((s, i) => {
-              const c = subjects.find((x) => x.subject === s)?.count ?? 0;
+              const c = subjects.filter((x) => x.subject === s && x.type === "written").reduce((a, x) => a + x.count, 0);
               return (
                 <li key={s} className="flex items-center gap-3">
                   <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-primary-soft text-xs font-bold text-primary">

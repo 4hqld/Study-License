@@ -9,6 +9,9 @@
   --muted: #667085;
   --primary: #4f46e5;
   --primary-soft: #eef2ff;
+  /* 차트 시리즈 (dataviz 팔레트 검증 통과) */
+  --series-written: #2a78d6;
+  --series-practical: #eb6834;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -20,6 +23,8 @@
     --muted: #98a2b3;
     --primary: #818cf8;
     --primary-soft: #1e1b4b;
+    --series-written: #3987e5;
+    --series-practical: #d95926;
   }
 }
 
@@ -31,6 +36,8 @@
   --color-muted: var(--muted);
   --color-primary: var(--primary);
   --color-primary-soft: var(--primary-soft);
+  --color-series-written: var(--series-written);
+  --color-series-practical: var(--series-practical);
   --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
 

@@ -5,8 +5,10 @@ IT 자격증 정보 · 시험 일정 확인 · 모의고사로 공부하는 사�
 - **자격증 정보**: 분야별 IT 자격증의 시행기관, 과목, 합격기준, 응시료
 - **시험 일정**: 원서접수·시험·발표 일정 목록/달력, 상태(접수중·시험예정 등)와 D-day
 - **모의고사**: 과목·문항 수 선택, 제한 시간, 서버 채점, 문항별 해설, 과목별 정답률
-- **내 기록 / 오답노트**: 로그인 없이 브라우저 쿠키로 응시 기록 저장, 최근 오답만 다시 풀기
-- **관리자(/admin)**: 일정·문제·자격증 추가/삭제 (`ADMIN_PASSWORD`)
+- **회원가입 / 로그인**: 아이디·비밀번호 계정, 응시 기록·오답노트를 계정별로 저장 (비밀번호 scrypt 해시, DB 세션)
+- **모의고사 필기 / 실기**: 필기는 4지선다 자동 채점과 과락 판정, 실기는 주관식 답안 입력 후 모범답안 비교 (자동 채점 + 직접 채점)
+- **대시보드 / 오답노트**: 필기·실기 진도율, 득점 추이 차트, 응시 기록, 최근 오답만 다시 풀기
+- **관리자(/admin)**: 일정·문제(필기/실기)·자격증 관리, 회원 목록 (`ADMIN_USERNAMES` 에 등록된 아이디)
 
 ## 기술 스택
 
@@ -24,14 +26,14 @@ npm run db:setup     # 마이그레이션 + 시드 데이터
 npm run dev          # http://localhost:3000
 ```
 
-관리자 페이지를 쓰려면 `.env.local` 에 `ADMIN_PASSWORD=원하는비밀번호` 를 추가하세요.
+관리자 페이지를 쓰려면 `.env.local` 에 `ADMIN_USERNAMES=내아이디` 를 추가한 뒤 그 아이디로 회원가입하세요.
 
 ## Vercel 배포
 
 1. Vercel 대시보드 → **Add New → Project** → GitHub `Study-License` 저장소 Import
 2. 프로젝트 **Storage** 탭 → **Create Database → Neon (Postgres)** 생성 후 프로젝트에 연결
    (`DATABASE_URL` 환경변수가 자동으로 추가됨)
-3. **Settings → Environment Variables** 에 `ADMIN_PASSWORD` 추가
+3. **Settings → Environment Variables** 에 `ADMIN_USERNAMES` 추가 (관리자로 쓸 아이디, 쉼표 구분)
 4. **Deployments → Redeploy**
 
 빌드 시 `vercel-build` 스크립트가 실행되어 **마이그레이션 → 시드(비어 있는 데이터만 추가) → next build** 순으로 진행됩니다.
@@ -75,12 +77,13 @@ src/
     certs/                 자격증 목록·상세
     schedule/              시험 일정 (목록/달력)
     exams/                 모의고사 선택·응시
-    history/               응시 기록, 결과 상세, 오답노트
+    login/                 로그인·회원가입 (actions.ts)
+    history/               대시보드, 결과 상세, 오답노트
     admin/                 관리자 (actions.ts, forms.tsx)
     actions/exam.ts        출제·채점 Server Actions
   components/              UI 컴포넌트, 시험 진행(exam-runner)
   db/                      Drizzle 스키마, DB 클라이언트
-  lib/                     쿼리, 날짜/일정 상태, 세션(쿠키)
-scripts/                   migrate / seed / seed-data
+  lib/                     쿼리, 날짜/일정 상태, 인증(auth.ts), 채점(grading.ts)
+scripts/                   migrate / seed / seed-data(필기) / seed-practical(실기)
 drizzle/                   마이그레이션 SQL
 ```

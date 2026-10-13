@@ -9,6 +9,29 @@ import {
   index,
 } from "drizzle-orm/pg-core";
 
+export const users = pgTable("users", {
+  id: serial("id").primaryKey(),
+  username: text("username").notNull().unique(),
+  passwordHash: text("password_hash").notNull(),
+  name: text("name").notNull(),
+  role: text("role").notNull().default("user"), // user | admin
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const sessions = pgTable(
+  "sessions",
+  {
+    // 쿠키에 담긴 토큰의 SHA-256 해시 (토큰 원문은 DB에 저장하지 않음)
+    id: text("id").primaryKey(),
+    userId: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("sessions_user_idx").on(t.userId)],
+);
+
 export const certifications = pgTable("certifications", {
   id: serial("id").primaryKey(),
   slug: text("slug").notNull().unique(),
@@ -48,6 +71,9 @@ export const schedules = pgTable(
   (t) => [index("schedules_cert_idx").on(t.certId)],
 );
 
+export type ExamType = "written" | "practical";
+export const EXAM_TYPE_LABEL: Record<ExamType, string> = { written: "필기", practical: "실기" };
+
 export const questions = pgTable(
   "questions",
   {
@@ -55,10 +81,20 @@ export const questions = pgTable(
     certId: integer("cert_id")
       .notNull()
       .references(() => certifications.id, { onDelete: "cascade" }),
+    // written: 객관식(보기 선택) | practical: 주관식(단답·서술·코드 결과)
+    type: text("type").$type<ExamType>().notNull().default("written"),
     subject: text("subject").notNull(),
     question: text("question").notNull(),
-    choices: jsonb("choices").$type<string[]>().notNull(),
-    answer: integer("answer").notNull(), // 0-based index
+    // 문제에 딸린 코드/SQL (선택)
+    code: text("code"),
+    // 필기: 보기 목록 / 실기: 빈 배열
+    choices: jsonb("choices").$type<string[]>().notNull().default([]),
+    // 필기: 정답 보기 index (0-based) / 실기: 사용 안 함
+    answer: integer("answer").notNull().default(0),
+    // 실기: 모범답안(화면 표시용)
+    answerText: text("answer_text"),
+    // 실기: 자동 채점 시 정답으로 인정할 답 목록 (공백·대소문자 무시 비교)
+    acceptedAnswers: jsonb("accepted_answers").$type<string[]>().notNull().default([]),
     explanation: text("explanation").notNull().default(""),
   },
   (t) => [index("questions_cert_idx").on(t.certId)],
@@ -66,8 +102,10 @@ export const questions = pgTable(
 
 export type AttemptAnswer = {
   questionId: number;
-  selected: number | null;
+  selected?: number | null; // 필기
+  text?: string | null; // 실기
   correct: boolean;
+  selfMarked?: boolean; // 실기: 사용자가 직접 채점을 변경함
 };
 
 export const attempts = pgTable(
@@ -77,19 +115,21 @@ export const attempts = pgTable(
     certId: integer("cert_id")
       .notNull()
       .references(() => certifications.id, { onDelete: "cascade" }),
-    clientId: text("client_id").notNull(),
+    userId: integer("user_id").references(() => users.id, { onDelete: "cascade" }),
+    // 로그인 도입 이전의 익명 기록 (로그인 시 계정으로 이전)
+    clientId: text("client_id"),
+    type: text("type").$type<ExamType>().notNull().default("written"),
     total: integer("total").notNull(),
     correct: integer("correct").notNull(),
     score: integer("score").notNull(), // 100점 환산
     durationSec: integer("duration_sec").notNull().default(0),
     answers: jsonb("answers").$type<AttemptAnswer[]>().notNull(),
-    createdAt: timestamp("created_at", { withTimezone: true })
-      .notNull()
-      .defaultNow(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (t) => [index("attempts_client_idx").on(t.clientId)],
+  (t) => [index("attempts_client_idx").on(t.clientId), index("attempts_user_idx").on(t.userId)],
 );
 
+export type User = typeof users.$inferSelect;
 export type Certification = typeof certifications.$inferSelect;
 export type Schedule = typeof schedules.$inferSelect;
 export type Question = typeof questions.$inferSelect;
