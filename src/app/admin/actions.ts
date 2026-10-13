@@ -1,0 +1,134 @@
+"use server";
+
+import { eq } from "drizzle-orm";
+import { revalidatePath } from "next/cache";
+import { redirect } from "next/navigation";
+import { getDb } from "@/db";
+import { certifications, questions, schedules } from "@/db/schema";
+import { adminLogin, adminLogout, requireAdmin } from "@/lib/session";
+
+export type FormState = { ok?: boolean; error?: string; message?: string } | undefined;
+
+function str(fd: FormData, key: string): string {
+  return String(fd.get(key) ?? "").trim();
+}
+function optStr(fd: FormData, key: string): string | null {
+  return str(fd, key) || null;
+}
+function optDate(fd: FormData, key: string): string | null {
+  const v = str(fd, key);
+  return /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : null;
+}
+
+export async function loginAction(_prev: FormState, fd: FormData): Promise<FormState> {
+  const ok = await adminLogin(str(fd, "password"));
+  if (!ok) return { error: "비밀번호가 올바르지 않습니다." };
+  redirect("/admin");
+}
+
+export async function logoutAction() {
+  await adminLogout();
+  redirect("/admin");
+}
+
+export async function createScheduleAction(_prev: FormState, fd: FormData): Promise<FormState> {
+  await requireAdmin();
+  const certId = Number(str(fd, "certId"));
+  const year = Number(str(fd, "year"));
+  const round = str(fd, "round");
+  const stage = str(fd, "stage") || "단일";
+  if (!certId || !year || !round) return { error: "자격증, 연도, 회차는 필수입니다." };
+  const values = {
+    certId,
+    year,
+    round,
+    stage,
+    regStart: optDate(fd, "regStart"),
+    regEnd: optDate(fd, "regEnd"),
+    examStart: optDate(fd, "examStart"),
+    examEnd: optDate(fd, "examEnd"),
+    resultDate: optDate(fd, "resultDate"),
+    note: optStr(fd, "note"),
+  };
+  if (!values.regStart && !values.examStart && !values.resultDate) {
+    return { error: "접수·시험·발표 중 하나 이상의 날짜를 입력하세요." };
+  }
+  const db = await getDb();
+  await db.insert(schedules).values(values);
+  revalidatePath("/", "layout");
+  return { ok: true, message: "일정을 추가했습니다." };
+}
+
+export async function deleteScheduleAction(fd: FormData) {
+  await requireAdmin();
+  const id = Number(fd.get("id"));
+  const db = await getDb();
+  await db.delete(schedules).where(eq(schedules.id, id));
+  revalidatePath("/", "layout");
+}
+
+export async function createQuestionAction(_prev: FormState, fd: FormData): Promise<FormState> {
+  await requireAdmin();
+  const certId = Number(str(fd, "certId"));
+  const subject = str(fd, "subject");
+  const question = str(fd, "question");
+  const choices = [1, 2, 3, 4, 5].map((i) => str(fd, `choice${i}`)).filter(Boolean);
+  const answerNo = Number(str(fd, "answer"));
+  const explanation = str(fd, "explanation");
+  if (!certId || !subject || !question) return { error: "자격증, 과목, 문제는 필수입니다." };
+  if (choices.length < 2) return { error: "보기를 2개 이상 입력하세요." };
+  if (!answerNo || answerNo < 1 || answerNo > choices.length) {
+    return { error: `정답 번호는 1 ~ ${choices.length} 사이여야 합니다.` };
+  }
+  const db = await getDb();
+  await db.insert(questions).values({ certId, subject, question, choices, answer: answerNo - 1, explanation });
+  revalidatePath("/", "layout");
+  return { ok: true, message: "문제를 추가했습니다." };
+}
+
+export async function deleteQuestionAction(fd: FormData) {
+  await requireAdmin();
+  const id = Number(fd.get("id"));
+  const db = await getDb();
+  await db.delete(questions).where(eq(questions.id, id));
+  revalidatePath("/", "layout");
+}
+
+export async function createCertAction(_prev: FormState, fd: FormData): Promise<FormState> {
+  await requireAdmin();
+  const slug = str(fd, "slug").toLowerCase();
+  const name = str(fd, "name");
+  if (!/^[a-z0-9-]+$/.test(slug)) return { error: "슬러그는 영문 소문자, 숫자, 하이픈만 사용할 수 있습니다." };
+  if (!name) return { error: "자격증 이름은 필수입니다." };
+  const db = await getDb();
+  const [dup] = await db.select({ id: certifications.id }).from(certifications).where(eq(certifications.slug, slug));
+  if (dup) return { error: "이미 존재하는 슬러그입니다." };
+  await db.insert(certifications).values({
+    slug,
+    name,
+    shortName: optStr(fd, "shortName"),
+    category: str(fd, "category") || "민간",
+    field: str(fd, "field") || "개발",
+    issuer: str(fd, "issuer") || "-",
+    description: str(fd, "description") || "",
+    subjects: str(fd, "subjects")
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean),
+    eligibility: optStr(fd, "eligibility"),
+    passCriteria: optStr(fd, "passCriteria"),
+    fee: optStr(fd, "fee"),
+    officialUrl: optStr(fd, "officialUrl"),
+    difficulty: Math.min(5, Math.max(1, Number(str(fd, "difficulty")) || 3)),
+  });
+  revalidatePath("/", "layout");
+  return { ok: true, message: "자격증을 추가했습니다." };
+}
+
+export async function deleteCertAction(fd: FormData) {
+  await requireAdmin();
+  const id = Number(fd.get("id"));
+  const db = await getDb();
+  await db.delete(certifications).where(eq(certifications.id, id));
+  revalidatePath("/", "layout");
+}

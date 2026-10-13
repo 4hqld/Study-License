@@ -1,0 +1,63 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+@import "tailwindcss";
+
+:root {
+  --background: #f7f8fa;
+  --foreground: #16181d;
+  --card: #ffffff;
+  --border: #e4e7ec;
+  --muted: #667085;
+  --primary: #4f46e5;
+  --primary-soft: #eef2ff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0d0f14;
+    --foreground: #e8eaee;
+    --card: #161a22;
+    --border: #262c38;
+    --muted: #98a2b3;
+    --primary: #818cf8;
+    --primary-soft: #1e1b4b;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-primary: var(--primary);
+  --color-primary-soft: var(--primary-soft);
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  word-break: keep-all;
+}
+
+@utility card {
+  @apply rounded-2xl border border-border bg-card;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-primary text-white hover:opacity-90 dark:text-zinc-950;
+}
+@utility btn-ghost {
+  @apply btn border border-border bg-card hover:bg-primary-soft;
+}
+
+@utility input {
+  @apply w-full rounded-lg border border-border bg-card px-3 py-2 text-sm outline-none focus:border-primary;
+}
+@utility label {
+  @apply mb-1 block text-xs font-medium text-muted;
+}
