@@ -5,6 +5,7 @@ import { eq, sql } from "drizzle-orm";
 import { createDb } from "../src/db/client";
 import { certifications, questions, schedules } from "../src/db/schema";
 import { seedCerts } from "./seed-data";
+import { missingDbOnVercel, MISSING_DB_MESSAGE } from "../src/db/env";
 
 /**
  * 사용법
@@ -14,6 +15,10 @@ import { seedCerts } from "./seed-data";
  *   npm run db:seed -- --reset  --update + 일정/문제를 모두 지우고 다시 채움 (응시기록은 유지)
  */
 async function main() {
+  if (missingDbOnVercel()) {
+    console.warn(`⚠ 시드 건너뜀: ${MISSING_DB_MESSAGE}`);
+    process.exit(0);
+  }
   const reset = process.argv.includes("--reset");
   const update = reset || process.argv.includes("--update");
   const db = await createDb();

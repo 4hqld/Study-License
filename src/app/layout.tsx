@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { NavLinks } from "@/components/nav-links";
+import { missingDbOnVercel } from "@/db/env";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -26,12 +27,28 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <NavLinks />
           </div>
         </header>
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">{children}</main>
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
+          {missingDbOnVercel() ? <SetupNotice /> : children}
+        </main>
         <footer className="border-t border-border py-6 text-center text-xs text-muted">
           <p>시험 일정은 참고용입니다. 접수 전 반드시 각 시행기관 공식 공고를 확인하세요.</p>
           <p className="mt-1">모의고사 문항은 학습용으로 새로 작성한 연습 문제이며 실제 기출문제가 아닙니다.</p>
         </footer>
       </body>
     </html>
+  );
+}
+
+function SetupNotice() {
+  return (
+    <div className="card mx-auto max-w-xl p-6 text-sm">
+      <h1 className="mb-3 text-lg font-bold">데이터베이스 연결이 필요합니다</h1>
+      <ol className="list-decimal space-y-1.5 pl-5 text-muted">
+        <li>Vercel 프로젝트의 Storage 탭에서 Neon (Postgres) 데이터베이스를 만들고 이 프로젝트에 연결하세요.</li>
+        <li>연결 시 Production·Preview 환경을 모두 선택하세요. DATABASE_URL 환경변수가 자동으로 추가됩니다.</li>
+        <li>Settings → Environment Variables 에 ADMIN_PASSWORD 를 추가하세요.</li>
+        <li>Deployments 탭에서 Redeploy 하면 테이블 생성과 초기 데이터 입력이 자동으로 진행됩니다.</li>
+      </ol>
+    </div>
   );
 }

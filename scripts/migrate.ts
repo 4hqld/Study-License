@@ -2,8 +2,14 @@ import "dotenv/config";
 import { config } from "dotenv";
 config({ path: ".env.local" });
 
+import { databaseUrl, missingDbOnVercel, MISSING_DB_MESSAGE } from "../src/db/env";
+
 async function main() {
-  const url = process.env.DATABASE_URL;
+  if (missingDbOnVercel()) {
+    console.warn(`⚠ 마이그레이션 건너뜀: ${MISSING_DB_MESSAGE}`);
+    return;
+  }
+  const url = databaseUrl();
   if (url) {
     const { neon } = await import("@neondatabase/serverless");
     const { drizzle } = await import("drizzle-orm/neon-http");
