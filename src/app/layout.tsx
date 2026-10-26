@@ -4,14 +4,19 @@ import { NavLinks } from "@/components/nav-links";
 import { missingDbOnVercel } from "@/db/env";
 import { getCurrentUser } from "@/lib/auth";
 import { logoutAction } from "@/app/login/actions";
+import { SITE_DESCRIPTION, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl()),
   title: {
     default: "Study License · IT 자격증 일정과 모의고사",
     template: "%s · Study License",
   },
-  description: "IT 자격증 정보, 시험 일정 확인, 모의고사와 오답노트로 공부하는 사이트",
+  description: SITE_DESCRIPTION,
+  alternates: {
+    types: { "application/rss+xml": [{ url: "/rss.xml", title: "Study License 시험 일정" }] },
+  },
   verification: {
     other: { "naver-site-verification": "d3f906bc278907de6399b5c179bb86f3ef6a63c4" },
   },
