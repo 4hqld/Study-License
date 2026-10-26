@@ -4,7 +4,7 @@ import { NavLinks } from "@/components/nav-links";
 import { missingDbOnVercel } from "@/db/env";
 import { getCurrentUser } from "@/lib/auth";
 import { logoutAction } from "@/app/login/actions";
-import { SITE_DESCRIPTION, siteUrl } from "@/lib/site";
+import { SITE_DESCRIPTION, SITE_NAME, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -44,8 +44,23 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           {dbMissing ? <SetupNotice /> : children}
         </main>
         <footer className="border-t border-border py-6 text-center text-xs text-muted">
+          <nav className="mb-3 flex flex-wrap justify-center gap-x-4 gap-y-1">
+            <Link href="/privacy" className="font-bold text-foreground hover:underline">
+              개인정보처리방침
+            </Link>
+            <Link href="/schedule" className="hover:underline">
+              시험 일정
+            </Link>
+            <Link href="/certs" className="hover:underline">
+              자격증
+            </Link>
+            <a href="/rss.xml" className="hover:underline">
+              RSS
+            </a>
+          </nav>
           <p>시험 일정은 참고용입니다. 접수 전 반드시 각 시행기관 공식 공고를 확인하세요.</p>
           <p className="mt-1">기출·복원 문항은 학습 목적으로 제공되며 저작권은 원저작자에게 있습니다. ‘자체 연습문제’는 이 사이트에서 작성한 문항입니다.</p>
+          <p className="mt-3">© {new Date().getFullYear()} {SITE_NAME}</p>
         </footer>
       </body>
     </html>
