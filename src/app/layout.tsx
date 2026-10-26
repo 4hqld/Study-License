@@ -12,6 +12,9 @@ export const metadata: Metadata = {
     template: "%s · Study License",
   },
   description: "IT 자격증 정보, 시험 일정 확인, 모의고사와 오답노트로 공부하는 사이트",
+  verification: {
+    other: { "naver-site-verification": "d3f906bc278907de6399b5c179bb86f3ef6a63c4" },
+  },
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
