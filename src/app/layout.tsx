@@ -57,9 +57,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             <Link href="/certs" className="hover:underline">
               자격증
             </Link>
-            <a href="/rss.xml" className="hover:underline">
-              RSS
-            </a>
           </nav>
           <p>시험 일정은 참고용입니다. 접수 전 반드시 각 시행기관 공식 공고를 확인하세요.</p>
           <p className="mt-1">기출·복원 문항은 학습 목적으로 제공되며 저작권은 원저작자에게 있습니다. ‘자체 연습문제’는 이 사이트에서 작성한 문항입니다.</p>
