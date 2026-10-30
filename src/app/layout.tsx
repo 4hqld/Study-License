@@ -45,8 +45,11 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <footer className="border-t border-border py-6 text-center text-xs text-muted">
           <nav className="mb-3 flex flex-wrap justify-center gap-x-4 gap-y-1">
-            <Link href="/privacy" className="font-bold text-foreground hover:underline">
-              개인정보처리방침
+            <Link href="/privacy" className="font-bold text-primary hover:underline">
+              개인정보 처리방침
+            </Link>
+            <Link href="/cookies" className="hover:underline">
+              쿠키 이용 안내
             </Link>
             <Link href="/schedule" className="hover:underline">
               시험 일정

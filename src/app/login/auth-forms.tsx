@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useState } from "react";
 import { loginAction, signupAction } from "./actions";
 
@@ -70,6 +71,17 @@ function SignupForm({ next }: { next: string }) {
       <Field label="비밀번호" name="password" type="password" autoComplete="new-password" required minLength={8} hint="8자 이상" />
       <Field label="비밀번호 확인" name="passwordConfirm" type="password" autoComplete="new-password" required minLength={8} />
       <Field label="이름 (닉네임)" name="name" required maxLength={30} defaultValue={state?.fields?.name} key={`n-${k}`} />
+      <label className="flex items-start gap-2 text-sm">
+        <input type="checkbox" name="age14" required className="mt-0.5" />
+        <span>만 14세 이상입니다.</span>
+      </label>
+      <p className="text-[11px] leading-relaxed text-muted">
+        입력한 정보는 회원 관리와 학습 기록 제공에만 쓰이며 탈퇴 시 파기됩니다. 자세한 내용은{" "}
+        <Link href="/privacy" target="_blank" className="text-primary underline">
+          개인정보 처리방침
+        </Link>
+        을 확인하세요.
+      </p>
       {state?.error && <p className="text-sm text-rose-500">{state.error}</p>}
       <button disabled={pending} className="btn-primary w-full py-3">
         {pending ? "가입 중…" : "회원가입"}

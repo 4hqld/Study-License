@@ -1,16 +1,26 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageTitle } from "@/components/ui";
 import { CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
 
-export const metadata: Metadata = { title: "개인정보처리방침" };
+export const metadata: Metadata = {
+  title: "개인정보 처리방침 (2026.10.26. ~ 2026.10.29. 적용)",
+  robots: { index: false },
+};
 
 const EFFECTIVE_DATE = "2026년 10월 26일";
 
-export default function PrivacyPage() {
+export default function PrivacyPolicyV1Page() {
   return (
     <>
+      <p className="mb-4 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200">
+        이전 버전의 개인정보 처리방침입니다(2026.10.26. ~ 2026.10.29. 적용).{" "}
+        <Link href="/privacy" className="font-semibold underline">
+          현재 개인정보 처리방침 보기
+        </Link>
+      </p>
       <PageTitle
-        title="개인정보처리방침"
+        title="개인정보처리방침 (이전 버전)"
         desc={`${SITE_NAME}(이하 ‘사이트’)는 「개인정보 보호법」에 따라 이용자의 개인정보를 보호하고 관련 고충을 원활하게 처리하기 위해 다음과 같이 개인정보처리방침을 둡니다.`}
       />
       <div className="card space-y-8 p-6 text-sm leading-relaxed sm:p-8">

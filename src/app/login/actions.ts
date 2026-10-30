@@ -56,6 +56,8 @@ export async function signupAction(_prev: AuthState, fd: FormData): Promise<Auth
   if (password.length < 8 || password.length > 72) return { error: "비밀번호는 8~72자로 입력하세요.", fields };
   if (password !== passwordConfirm) return { error: "비밀번호 확인이 일치하지 않습니다.", fields };
   if (!name || name.length > 30) return { error: "이름(닉네임)을 1~30자로 입력하세요.", fields };
+  // 법정대리인 동의 절차가 없으므로 만 14세 미만은 가입 불가 (개인정보 처리방침 3항)
+  if (fd.get("age14") !== "on") return { error: "만 14세 이상만 가입할 수 있습니다.", fields };
 
   const db = await getDb();
   const [dup] = await db.select({ id: users.id }).from(users).where(eq(users.username, username));
