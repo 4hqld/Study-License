@@ -147,7 +147,7 @@ function CalendarView({ rows, month, field, today }: { rows: Rows; month: string
         {["일", "월", "화", "수", "목", "금", "토"].map((d, i) => (
           <div
             key={d}
-            className={`bg-card py-2 text-center font-semibold ${i === 0 ? "text-rose-500" : i === 6 ? "text-sky-500" : "text-muted"}`}
+            className={`bg-card py-2 text-center font-semibold ${i === 0 ? "text-rose-700 dark:text-rose-400" : i === 6 ? "text-sky-700 dark:text-sky-400" : "text-muted"}`}
           >
             {d}
           </div>

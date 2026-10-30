@@ -40,9 +40,10 @@ export function Difficulty({ level }: { level: number }) {
   return (
     <span className="text-xs text-muted" aria-label={`난이도 ${level}/5`}>
       난이도{" "}
-      <span className="tracking-tight text-amber-500">
+      {/* 색이 아닌 모양(●/○)으로 구분해 대비가 낮은 화면에서도 읽히도록 */}
+      <span className="tracking-tight text-amber-700 dark:text-amber-400" aria-hidden>
         {"●".repeat(level)}
-        <span className="text-border">{"●".repeat(5 - level)}</span>
+        {"○".repeat(5 - level)}
       </span>
     </span>
   );

@@ -11,7 +11,7 @@ const SERIES_BG: Record<ExamType, string> = {
 /**
  * 최근 응시 점수 막대 차트 (오래된 순 → 최신)
  * - 색은 시험 구분(필기/실기)을 나타내며 범례로 항상 함께 표시
- * - 합격선 60점 기준선, 막대 hover 시 상세 툴팁, 클릭 시 결과 상세로 이동
+ * - 60점 참고선(실제 합격 기준은 자격증마다 다름), 막대 hover 시 상세 툴팁, 클릭 시 결과 상세로 이동
  */
 export function ScoreTrend({ points }: { points: Point[] }) {
   if (!points.length) {
@@ -41,7 +41,7 @@ export function ScoreTrend({ points }: { points: Point[] }) {
           ))}
         <span className="ml-auto flex items-center gap-1.5">
           <span className="w-4 border-t border-dashed border-muted" />
-          합격선 60점
+          60점 참고선
         </span>
       </div>
 
@@ -56,7 +56,7 @@ export function ScoreTrend({ points }: { points: Point[] }) {
         </div>
 
         <div className="relative flex-1" style={{ height: H }}>
-          {/* 그리드 & 합격선 */}
+          {/* 그리드 & 60점 참고선 */}
           <div className="absolute inset-x-0 top-0 border-t border-border" />
           <div className="absolute inset-x-0 border-t border-dashed border-muted/70" style={{ top: H * 0.4 }} />
           <div className="absolute inset-x-0 bottom-0 border-t border-border" />

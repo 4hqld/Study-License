@@ -5,7 +5,8 @@ import { CertCard, StatusBadge } from "@/components/ui";
 
 export const dynamic = "force-dynamic";
 
-export default async function Home() {
+export default async function Home(props: PageProps<"/">) {
+  const { withdrawn } = await props.searchParams;
   const [certs, rows] = await Promise.all([listCerts(), listSchedulesWithCert()]);
   const today = todayKST();
 
@@ -19,6 +20,11 @@ export default async function Home() {
 
   return (
     <div className="space-y-12">
+      {withdrawn === "1" && (
+        <p role="status" className="card p-4 text-sm">
+          회원 탈퇴가 완료되었습니다. 회원정보와 응시 기록은 모두 삭제되었습니다.
+        </p>
+      )}
       <section className="card relative overflow-hidden p-8 sm:p-10">
         <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-primary-soft" aria-hidden />
         <div className="relative max-w-2xl">

@@ -10,8 +10,8 @@ import {
 
 function Status({ state }: { state: FormState }) {
   if (!state) return null;
-  if (state.error) return <p className="text-sm text-rose-500">{state.error}</p>;
-  if (state.message) return <p className="text-sm text-emerald-600">{state.message}</p>;
+  if (state.error) return <p className="text-sm text-rose-700 dark:text-rose-400">{state.error}</p>;
+  if (state.message) return <p className="text-sm text-emerald-700 dark:text-emerald-400">{state.message}</p>;
   return null;
 }
 

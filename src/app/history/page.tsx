@@ -5,6 +5,7 @@ import { getProgressByCert, getScoreTrend, getStats, getWrongNotes, listAttempts
 import { requireUser } from "@/lib/auth";
 import { PageTitle } from "@/components/ui";
 import { ScoreTrend } from "@/components/score-trend";
+import { DeleteAccount } from "./delete-account";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "대시보드" };
@@ -66,7 +67,7 @@ export default async function DashboardPage(props: PageProps<"/history">) {
         </div>
         <Link href="/history/wrong" className="card p-4 transition hover:border-primary">
           <p className="text-sm font-semibold">오답노트</p>
-          <p className="mt-1 text-2xl font-bold text-rose-500">{wrong.length}문항</p>
+          <p className="mt-1 text-2xl font-bold text-rose-700 dark:text-rose-400">{wrong.length}문항</p>
           <p className="text-xs text-muted">
             필기 {wrongByType("written")} · 실기 {wrongByType("practical")} · 복습하기 →
           </p>
@@ -156,7 +157,7 @@ export default async function DashboardPage(props: PageProps<"/history">) {
                   <div className="min-w-0 flex-1">
                     <p className="flex items-center gap-2 truncate font-semibold">
                       <span
-                        className={`rounded px-1.5 py-0.5 text-[11px] font-semibold text-white ${
+                        className={`rounded px-1.5 py-0.5 text-[11px] font-semibold text-zinc-950 ${
                           a.type === "written" ? "bg-series-written" : "bg-series-practical"
                         }`}
                       >
@@ -176,6 +177,8 @@ export default async function DashboardPage(props: PageProps<"/history">) {
           </ul>
         )}
       </section>
+
+      <DeleteAccount username={user.username} />
     </>
   );
 }

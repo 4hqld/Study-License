@@ -5,6 +5,7 @@ import { missingDbOnVercel } from "@/db/env";
 import { getCurrentUser } from "@/lib/auth";
 import { logoutAction } from "@/app/login/actions";
 import { SITE_DESCRIPTION, SITE_NAME, siteUrl } from "@/lib/site";
+import "./pretendard.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -47,6 +48,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <nav className="mb-3 flex flex-wrap justify-center gap-x-4 gap-y-1">
             <Link href="/privacy" className="font-bold text-primary hover:underline">
               개인정보 처리방침
+            </Link>
+            <Link href="/terms" className="hover:underline">
+              이용약관
             </Link>
             <Link href="/cookies" className="hover:underline">
               쿠키 이용 안내

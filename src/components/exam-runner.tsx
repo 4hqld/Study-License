@@ -226,7 +226,7 @@ export function ExamRunner({ slug, type, subjects, sources, total, wrongIds, ini
           제한 시간 사용 (문항당 {isWritten ? "1분 30초" : "5분"}, 시간 종료 시 자동 제출)
         </label>
 
-        {error && <p className="text-sm text-rose-500">{error}</p>}
+        {error && <p className="text-sm text-rose-700 dark:text-rose-400">{error}</p>}
         <button onClick={begin} disabled={pending} className="btn-primary w-full py-3">
           {pending ? "문제 불러오는 중…" : `${isWritten ? "필기" : "실기"} 시험 시작`}
         </button>
@@ -247,7 +247,7 @@ export function ExamRunner({ slug, type, subjects, sources, total, wrongIds, ini
           <div className="h-full bg-primary transition-all" style={{ width: `${(answeredCount / questions.length) * 100}%` }} />
         </div>
         <span
-          className={`font-mono tabular-nums ${remaining !== null && remaining <= 60 ? "font-bold text-rose-500" : "text-muted"}`}
+          className={`font-mono tabular-nums ${remaining !== null && remaining <= 60 ? "font-bold text-rose-700 dark:text-rose-400" : "text-muted"}`}
         >
           {remaining !== null ? `남은 시간 ${fmtTime(Math.max(0, remaining))}` : fmtTime(elapsed)}
         </span>
@@ -346,7 +346,7 @@ export function ExamRunner({ slug, type, subjects, sources, total, wrongIds, ini
         <button onClick={() => submit()} disabled={pending} className="btn-ghost mt-4 w-full">
           {pending ? "채점 중…" : `제출하기 (${answeredCount}/${questions.length} 답변)`}
         </button>
-        {error && <p className="mt-2 text-sm text-rose-500">{error}</p>}
+        {error && <p className="mt-2 text-sm text-rose-700 dark:text-rose-400">{error}</p>}
       </div>
     </div>
   );

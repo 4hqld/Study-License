@@ -44,7 +44,7 @@ function LoginForm({ next }: { next: string }) {
       <input type="hidden" name="next" value={next} />
       <Field label="아이디" name="username" autoComplete="username" required autoFocus defaultValue={state?.fields?.username} key={`u-${state?.fields?.username}`} />
       <Field label="비밀번호" name="password" type="password" autoComplete="current-password" required />
-      {state?.error && <p className="text-sm text-rose-500">{state.error}</p>}
+      {state?.error && <p className="text-sm text-rose-700 dark:text-rose-400">{state.error}</p>}
       <button disabled={pending} className="btn-primary w-full py-3">
         {pending ? "로그인 중…" : "로그인"}
       </button>
@@ -76,13 +76,17 @@ function SignupForm({ next }: { next: string }) {
         <span>만 14세 이상입니다.</span>
       </label>
       <p className="text-[11px] leading-relaxed text-muted">
-        입력한 정보는 회원 관리와 학습 기록 제공에만 쓰이며 탈퇴 시 파기됩니다. 자세한 내용은{" "}
+        입력한 정보는 회원 관리와 학습 기록 제공에만 쓰이며 탈퇴 시 파기됩니다. 가입하면{" "}
+        <Link href="/terms" target="_blank" className="text-primary underline">
+          이용약관
+        </Link>
+        이 적용되며, 개인정보 처리에 관한 자세한 내용은{" "}
         <Link href="/privacy" target="_blank" className="text-primary underline">
           개인정보 처리방침
         </Link>
         을 확인하세요.
       </p>
-      {state?.error && <p className="text-sm text-rose-500">{state.error}</p>}
+      {state?.error && <p className="text-sm text-rose-700 dark:text-rose-400">{state.error}</p>}
       <button disabled={pending} className="btn-primary w-full py-3">
         {pending ? "가입 중…" : "회원가입"}
       </button>

@@ -27,7 +27,7 @@ export function QuestionReview({
       <summary className="flex cursor-pointer list-none items-start gap-3">
         <span
           className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-bold text-white ${
-            correct ? "bg-emerald-500" : "bg-rose-500"
+            correct ? "bg-emerald-700" : "bg-rose-700"
           }`}
           aria-label={correct ? "정답" : "오답"}
         >
@@ -76,7 +76,7 @@ export function QuestionReview({
               );
             })}
           </ol>
-          {selected == null && <p className="mt-2 text-xs text-rose-500">답을 선택하지 않았습니다.</p>}
+          {selected == null && <p className="mt-2 text-xs text-rose-700 dark:text-rose-400">답을 선택하지 않았습니다.</p>}
         </>
       ) : (
         <div className="mt-4 grid gap-3 text-sm sm:grid-cols-2">
@@ -86,7 +86,7 @@ export function QuestionReview({
             }`}
           >
             <p className="label">내 답안</p>
-            <p className="whitespace-pre-wrap font-mono">{text || <span className="text-rose-500">(미작성)</span>}</p>
+            <p className="whitespace-pre-wrap font-mono">{text || <span className="text-rose-700 dark:text-rose-400">(미작성)</span>}</p>
           </div>
           <div className="rounded-lg border border-emerald-300 bg-emerald-50 p-3 dark:border-emerald-900 dark:bg-emerald-950/40">
             <p className="label">모범답안</p>

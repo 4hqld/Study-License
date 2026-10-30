@@ -37,10 +37,11 @@ export default async function AttemptPage(props: PageProps<"/history/[id]">) {
     ? writtenPassJudgement([...bySubject.values()], attempt.score)
     : { pass: attempt.score >= 60, failedSubjects: 0 };
 
+  // 실제 합격 기준은 자격증마다 다르므로 '합격' 대신 참고 기준 충족 여부만 표시
   let verdict: string;
-  if (judgement.pass) verdict = "합격권입니다!";
-  else if (judgement.failedSubjects > 0) verdict = `과락 과목 ${judgement.failedSubjects}개 (과목별 40% 미만)`;
-  else verdict = "60점 미만입니다. 조금 더 힘내세요!";
+  if (judgement.pass) verdict = isWritten ? "60점 이상 · 40% 미만 과목 없음" : "60점 이상";
+  else if (judgement.failedSubjects > 0) verdict = `정답률 40% 미만 과목 ${judgement.failedSubjects}개`;
+  else verdict = "60점 미만";
 
   return (
     <div className="mx-auto max-w-3xl space-y-6">
@@ -52,12 +53,16 @@ export default async function AttemptPage(props: PageProps<"/history/[id]">) {
         <p className="text-sm text-muted">
           {cert.name} · {EXAM_TYPE_LABEL[attempt.type]} 모의고사
         </p>
-        <p className={`mt-2 text-5xl font-bold ${judgement.pass ? "text-emerald-500" : "text-rose-500"}`}>{attempt.score}점</p>
+        <p className={`mt-2 text-5xl font-bold ${judgement.pass ? "text-emerald-700 dark:text-emerald-400" : "text-rose-700 dark:text-rose-400"}`}>{attempt.score}점</p>
         <p className="mt-2 text-sm text-muted">
           {attempt.total}문항 중 {attempt.correct}문항 정답 · {verdict}
         </p>
         <p className="mt-1 text-xs text-muted">
-          {isWritten ? "판정 기준: 과목별 40% 이상, 전체 60점 이상" : "판정 기준: 60점 이상 · 서술형 답안은 아래에서 직접 채점할 수 있습니다"}
+          {isWritten ? "참고 기준: 과목별 40% 이상, 전체 60점 이상" : "참고 기준: 60점 이상 · 서술형 답안은 아래에서 직접 채점할 수 있습니다"}
+        </p>
+        <p className="mt-1 text-xs text-muted">
+          연습 문항 기준의 참고 결과이며 실제 시험 합격 여부와 관계없습니다.
+          {cert.passCriteria && ` 이 자격증의 실제 합격 기준: ${cert.passCriteria}`}
         </p>
         <div className="mt-5 flex flex-wrap justify-center gap-2">
           <Link href={`/exams/${cert.slug}?type=${attempt.type}`} className="btn-primary">
@@ -81,7 +86,7 @@ export default async function AttemptPage(props: PageProps<"/history/[id]">) {
                 <div className="mb-1 flex justify-between">
                   <span>{subject}</span>
                   <span className="text-muted">
-                    {s.correct}/{s.total} ({pct}%){isWritten && pct < 40 && <span className="ml-1 font-semibold text-rose-500">과락</span>}
+                    {s.correct}/{s.total} ({pct}%){isWritten && pct < 40 && <span className="ml-1 font-semibold text-rose-700 dark:text-rose-400">40% 미만</span>}
                   </span>
                 </div>
                 <div className="h-2 overflow-hidden rounded-full bg-primary-soft">

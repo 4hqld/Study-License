@@ -8,6 +8,7 @@ import {
   claimAnonymousAttempts,
   createSession,
   destroySession,
+  getCurrentUser,
   hashPassword,
   roleFor,
   verifyPassword,
@@ -76,4 +77,24 @@ export async function signupAction(_prev: AuthState, fd: FormData): Promise<Auth
 export async function logoutAction() {
   await destroySession();
   redirect("/");
+}
+
+/**
+ * 회원 탈퇴: 비밀번호 확인 후 회원정보 삭제.
+ * 응시 기록·로그인 세션은 FK(onDelete: cascade)로 함께 삭제된다 (개인정보 처리방침 5·10항).
+ */
+export async function deleteAccountAction(_prev: AuthState, fd: FormData): Promise<AuthState> {
+  const user = await getCurrentUser();
+  if (!user) redirect("/login?next=/history");
+  if (fd.get("confirm") !== "on") return { error: "삭제 내용을 확인했다는 항목에 체크하세요." };
+
+  const db = await getDb();
+  const [row] = await db.select({ passwordHash: users.passwordHash }).from(users).where(eq(users.id, user.id));
+  if (!row || !(await verifyPassword(String(fd.get("password") ?? ""), row.passwordHash))) {
+    return { error: "비밀번호가 올바르지 않습니다." };
+  }
+
+  await destroySession();
+  await db.delete(users).where(eq(users.id, user.id));
+  redirect("/?withdrawn=1");
 }

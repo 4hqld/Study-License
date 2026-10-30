@@ -155,8 +155,9 @@ export default function PrivacyPage() {
               되면 지체 없이 파기합니다.
             </li>
             <li>
-              <strong>파기 절차</strong>: 개인정보 보호책임자가 파기 대상을 확인한 후 파기합니다. 회원정보를 삭제하면 해당
-              회원의 응시 기록과 로그인 세션 정보도 함께 삭제됩니다.
+              <strong>파기 절차</strong>: 회원이 대시보드에서 직접 탈퇴하면 즉시 자동으로 파기되며, 그 밖의 경우에는
+              개인정보 보호책임자가 파기 대상을 확인한 후 파기합니다. 회원정보를 삭제하면 해당 회원의 응시 기록과 로그인
+              세션 정보도 함께 삭제됩니다.
             </li>
             <li>
               <strong>파기 방법</strong>: 전자적 파일 형태의 개인정보는 데이터베이스에서 기록을 재생할 수 없도록 삭제합니다.
@@ -206,10 +207,10 @@ export default function PrivacyPage() {
             <li>
               <strong>국외 이전을 거부하는 방법·절차 및 거부의 효과</strong>: 국외 서버 없이는 서비스를 제공할 수 없으므로
               이전을 거부하면 회원 서비스를 이용할 수 없습니다. 이전을 원하지 않으면 회원 가입을 하지 않거나,{" "}
-              <a href="#officer" className="text-primary hover:underline">
-                개인정보 보호책임자
-              </a>
-              에게 회원 탈퇴를 요청할 수 있습니다. 로그인하지 않고도 자격증 정보와 시험 일정은 이용할 수 있습니다.
+              <Link href="/history#account" className="text-primary hover:underline">
+                대시보드
+              </Link>
+              에서 직접 회원 탈퇴할 수 있습니다. 로그인하지 않고도 자격증 정보와 시험 일정은 이용할 수 있습니다.
             </li>
           </ul>
           <p>
@@ -267,7 +268,12 @@ export default function PrivacyPage() {
               <Link href="/history" className="text-primary hover:underline">
                 대시보드
               </Link>{" "}
-              메뉴에서 직접 열람할 수 있습니다. 그 밖의 권리 행사는 가입한 아이디를 적어{" "}
+              메뉴에서 직접 열람할 수 있고, 같은 화면 아래의{" "}
+              <Link href="/history#account" className="text-primary hover:underline">
+                계정 관리 → 회원 탈퇴
+              </Link>
+              에서 비밀번호를 확인한 뒤 회원정보와 응시 기록을 즉시 삭제할 수 있습니다. 그 밖의 권리 행사는 가입한 아이디를
+              적어{" "}
               <a href={`mailto:${CONTACT_EMAIL}`} className="text-primary hover:underline">
                 {CONTACT_EMAIL}
               </a>
@@ -343,7 +349,8 @@ export default function PrivacyPage() {
             <li>이 개인정보 처리방침은 {EFFECTIVE_DATE}부터 적용됩니다.</li>
             <li>
               이번 개정의 주요 내용: 처리 항목별 법적 근거 명시, 국외 이전 세부 사항(법적 근거·시기·방법·거부 방법) 추가,
-              14세 미만 아동·안전성 확보조치·권익침해 구제방법 조항 신설, 쿠키 이용 안내 별도 제공
+              14세 미만 아동·안전성 확보조치·권익침해 구제방법 조항 신설, 쿠키 이용 안내 별도 제공, 대시보드에서 직접
+              회원 탈퇴(개인정보 삭제) 기능 제공
             </li>
             <li>
               이전의 개인정보 처리방침은 아래에서 확인할 수 있습니다.
@@ -381,7 +388,7 @@ function Summary() {
   const cards: { label: string; body: React.ReactNode; href: string }[] = [
     { label: "수집하는 개인정보", body: "아이디, 이름(닉네임), 비밀번호, 응시 기록", href: "#items" },
     { label: "처리 목적", body: "회원 관리, 모의고사·오답노트 제공", href: "#purpose" },
-    { label: "보유 기간", body: "회원 탈퇴 시 지체 없이 파기", href: "#retention" },
+    { label: "보유 기간", body: "회원 탈퇴 시 즉시 파기 (대시보드에서 직접 탈퇴)", href: "#retention" },
     { label: "제3자 제공", body: "제공하지 않음", href: "#provision" },
     { label: "처리 위탁·국외 이전", body: "Vercel, Neon (미국) 2개 업체", href: "#outsourcing" },
     { label: "쿠키", body: "로그인 유지용 필수 쿠키 1개, 광고 쿠키 없음", href: "#cookies" },

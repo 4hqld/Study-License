@@ -20,7 +20,7 @@ export function gradePractical(text: string | null, q: Pick<Question, "acceptedA
 }
 
 /**
- * 필기 합격 판정: 과목별 40% 이상 + 전체 60% 이상 (국가기술자격 필기 기준)
+ * 필기 기준 충족 여부: 과목별 40% 이상 + 전체 60% 이상 (국가기술자격 필기 기준을 참고용으로 적용)
  */
 export function writtenPassJudgement(bySubject: { total: number; correct: number }[], score: number) {
   const failedSubjects = bySubject.filter((s) => s.total > 0 && s.correct / s.total < 0.4).length;

@@ -68,7 +68,7 @@ export default async function WrongNotesPage(props: PageProps<"/history/wrong">)
                   selected={n.selected}
                   text={n.text}
                   correct={false}
-                  extra={n.wrongCount > 1 ? <span className="ml-2 font-semibold text-rose-500">{n.wrongCount}회 오답</span> : null}
+                  extra={n.wrongCount > 1 ? <span className="ml-2 font-semibold text-rose-700 dark:text-rose-400">{n.wrongCount}회 오답</span> : null}
                 />
               ))}
             </section>

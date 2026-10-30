@@ -217,7 +217,7 @@ function DeleteButton({ action, id, label = "삭제" }: { action: (fd: FormData)
   return (
     <form action={action}>
       <input type="hidden" name="id" value={id} />
-      <button className="whitespace-nowrap rounded-lg px-2 py-1 text-xs text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950">
+      <button className="whitespace-nowrap rounded-lg px-2 py-1 text-xs text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950">
         {label}
       </button>
     </form>
