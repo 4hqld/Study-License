@@ -74,18 +74,14 @@ export default async function CertDetailPage(props: PageProps<"/certs/[slug]">) 
         <section className="card p-6">
           <h2 className="mb-4 font-bold">시험 과목</h2>
           <ol className="space-y-2 text-sm">
-            {cert.subjects.map((s, i) => {
-              const c = subjects.filter((x) => x.subject === s && x.type === "written").reduce((a, x) => a + x.count, 0);
-              return (
-                <li key={s} className="flex items-center gap-3">
-                  <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-primary-soft text-xs font-bold text-primary">
-                    {i + 1}
-                  </span>
-                  <span className="flex-1">{s}</span>
-                  {c > 0 && <span className="text-xs text-muted">{c}문항</span>}
-                </li>
-              );
-            })}
+            {cert.subjects.map((s, i) => (
+              <li key={s} className="flex items-center gap-3">
+                <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-primary-soft text-xs font-bold text-primary">
+                  {i + 1}
+                </span>
+                <span className="flex-1">{s}</span>
+              </li>
+            ))}
           </ol>
         </section>
       </div>
