@@ -28,6 +28,13 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const user = dbMissing ? null : await getCurrentUser();
   return (
     <html lang="ko" className="h-full antialiased">
+      <head>
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9958039650368551"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="flex min-h-full flex-col">
         <header className="sticky top-0 z-20 border-b border-border bg-card/85 backdrop-blur">
           <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
