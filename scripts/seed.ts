@@ -22,7 +22,9 @@ type ImportRow = {
   answer: number;
   explanation: string;
 };
-const OWN_SOURCE = "자체 연습문제";
+const OWN_SOURCE = "AI 작성 문제";
+/** 이전 버전에서 쓰던 AI 작성 문항의 출처 표시 */
+const LEGACY_OWN_SOURCES = ["자체 연습문제"];
 import { missingDbOnVercel, MISSING_DB_MESSAGE } from "../src/db/env";
 
 /**
@@ -104,6 +106,12 @@ async function main() {
           ),
         );
     }
+
+    // 이전 이름으로 표시된 AI 작성 문항의 출처 이름 변경
+    await db
+      .update(questions)
+      .set({ source: OWN_SOURCE })
+      .where(and(eq(questions.certId, row.id), inArray(questions.source, LEGACY_OWN_SOURCES)));
 
     // 기출 문항 가져오기 (해당 자격증에 가져온 문항이 하나도 없을 때만 → 관리자가 삭제한 문항이 되살아나지 않음)
     let imported = 0;

@@ -70,8 +70,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
               자격증
             </Link>
           </nav>
-          <p>시험 일정은 참고용입니다. 접수 전 반드시 각 시행기관 공식 공고를 확인하세요.</p>
-          <p className="mt-1">기출·복원 문항은 학습 목적으로 제공되며 저작권은 원저작자에게 있습니다. ‘자체 연습문제’는 이 사이트에서 작성한 문항입니다.</p>
+          <p>시험 일정은 참고용이니 접수 전 시행기관 공고를 확인하세요.</p>
+          <p className="mt-1">기출 문항의 저작권은 원저작자에게 있으며, ‘AI 작성 문제’는 AI가 만든 연습 문항입니다.</p>
           <p className="mt-3">© {new Date().getFullYear()} {SITE_NAME}</p>
         </footer>
       </body>

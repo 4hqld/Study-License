@@ -96,7 +96,7 @@ export const questions = pgTable(
     // 실기: 자동 채점 시 정답으로 인정할 답 목록 (공백·대소문자 무시 비교)
     acceptedAnswers: jsonb("accepted_answers").$type<string[]>().notNull().default([]),
     explanation: text("explanation").notNull().default(""),
-    // 출처/회차 (예: "2025년 1회", "자체 연습문제")
+    // 출처/회차 (예: "2025년 1회", "AI 작성 문제")
     source: text("source"),
     // 외부에서 가져온 문항 식별자 (중복 가져오기 방지)
     externalId: text("external_id").unique(),

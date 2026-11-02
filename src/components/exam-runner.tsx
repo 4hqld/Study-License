@@ -168,10 +168,10 @@ export function ExamRunner({ slug, type, subjects, sources, total, wrongIds, ini
           <>
             {sources.length > 1 && (
               <div>
-                <p className="label">기출 회차</p>
+                <p className="label">출처</p>
                 <div className="flex flex-wrap gap-2">
                   <Chip active={!source} onClick={() => setSource("")}>
-                    전체 회차
+                    전체
                   </Chip>
                   {sources.map((s) => (
                     <Chip key={s.source ?? "none"} active={source === (s.source ?? "")} onClick={() => setSource(s.source ?? "")}>

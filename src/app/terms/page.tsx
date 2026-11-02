@@ -150,7 +150,7 @@ export default function TermsPage() {
 
         <PolicySection id="copyright" title="제10조 (저작권)">
           <ol className="list-decimal space-y-1 pl-5">
-            <li>‘자체 연습문제’로 표시된 문항과 해설, 사이트의 디자인과 구성에 대한 저작권은 사이트 운영자에게 있습니다.</li>
+            <li>‘AI 작성 문제’로 표시된 문항과 해설, 사이트의 디자인과 구성에 대한 저작권은 사이트 운영자에게 있습니다.</li>
             <li>
               기출·복원 문항은 학습 목적으로 제공하며 그 저작권은 원저작자(시행기관 등)에게 있습니다. 권리자가 게시 중단을
               요청하면 확인 후 지체 없이 삭제합니다.
