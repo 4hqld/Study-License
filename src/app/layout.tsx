@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LogoMark } from "@/components/logo";
 import { NavLinks } from "@/components/nav-links";
 import { missingDbOnVercel } from "@/db/env";
 import { getCurrentUser } from "@/lib/auth";
@@ -38,11 +39,11 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         <header className="sticky top-0 z-20 border-b border-border bg-card/85 backdrop-blur">
           <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
-            <Link href="/" className="flex items-center gap-2 font-bold">
-              <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary text-sm text-white dark:text-zinc-950">
-                SL
+            <Link href="/" className="flex items-center gap-2 font-bold" aria-label={SITE_NAME}>
+              <LogoMark className="h-8 w-8 shrink-0" />
+              <span className="hidden sm:inline">
+                Study <span className="text-primary">License</span>
               </span>
-              <span className="hidden sm:inline">Study License</span>
             </Link>
             <NavLinks isAdmin={!!user?.isAdmin} />
             <UserMenu user={user} />
