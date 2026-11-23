@@ -26,7 +26,7 @@ export default function CookiesPage() {
             쿠키(cookie)는 웹사이트를 운영하는 서버가 이용자의 브라우저에 보내는 작은 정보로, 이용자의 컴퓨터나 모바일
             기기에 저장되었다가 같은 사이트에 다시 접속할 때 서버로 자동 전송됩니다. {SITE_NAME}는 쿠키로 로그인한 회원을
             알아보고, 페이지를 이동해도 로그인 상태가 유지되도록 합니다. 또한 사이트에 게재되는 Google 광고를 위해 Google이
-            광고 쿠키를 설치할 수 있습니다.
+            광고 쿠키를 설치할 수 있으며, 사이트는 Google 애널리틱스로 방문 기록을 모읍니다.
           </p>
         </PolicySection>
 
@@ -103,8 +103,7 @@ export default function CookiesPage() {
 
         <PolicySection id="not-used" title="사용하지 않는 쿠키">
           <ul className="list-disc space-y-1 pl-5">
-            <li>방문 통계·행태 분석을 위한 쿠키 (Google Analytics 등)</li>
-            <li>위 Google 광고 쿠키 외에 다른 사업자가 사이트를 통해 정보를 수집하는 제3자 쿠키</li>
+            <li>Google 광고 쿠키와 Google 애널리틱스 외에 다른 사업자가 사이트를 통해 정보를 수집하는 쿠키</li>
           </ul>
           <p className="text-muted">이러한 쿠키를 도입하게 되면 개인정보 처리방침과 이 안내를 먼저 변경하여 알립니다.</p>
         </PolicySection>

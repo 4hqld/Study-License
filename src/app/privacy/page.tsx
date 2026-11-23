@@ -261,6 +261,18 @@ export default function PrivacyPage() {
             ).
           </p>
           <p>
+            <strong>사이트는 Google 애널리틱스로 방문 기록을 모읍니다.</strong> Google이 이 정보를 수집·처리하는 방식은{" "}
+            <a
+              href="https://policies.google.com/technologies/partner-sites?hl=ko"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary hover:underline"
+            >
+              파트너 사이트에서 Google이 데이터를 사용하는 방식
+            </a>
+            에서 확인할 수 있습니다.
+          </p>
+          <p>
             이용자는 브라우저 설정에서 쿠키 저장을 거부할 수 있습니다. 다만 쿠키를 모두 거부하면 로그인이 필요한 모의고사
             응시 기록·오답노트 기능을 이용할 수 없습니다. 제3자 쿠키만 차단하면 로그인 기능은 그대로 이용하면서 광고 쿠키를
             거부할 수 있습니다.
@@ -430,7 +442,8 @@ export default function PrivacyPage() {
           <ol className="list-decimal space-y-1 pl-5">
             <li>이 개인정보 처리방침은 {EFFECTIVE_DATE}부터 적용됩니다.</li>
             <li>
-              이번 개정의 주요 내용: Google AdSense 광고 게재에 따라 처리 목적에 ‘광고 게재’ 추가, ‘10. 광고 게재와
+              이번 개정의 주요 내용: Google 애널리틱스를 이용한 방문 기록 수집 안내 추가, Google AdSense 광고 게재에 따라
+              처리 목적에 ‘광고 게재’ 추가, ‘10. 광고 게재와
               행태정보의 수집·이용 및 거부에 관한 사항’ 신설, 쿠키 조항에 광고 쿠키(제3자 쿠키) 안내 추가, ‘처리하지 않는
               사항’에서 제3자의 행태정보 수집 허용 항목 삭제
             </li>
@@ -473,7 +486,7 @@ function Summary() {
     { label: "보유 기간", body: "회원 탈퇴 시 즉시 파기 (대시보드에서 직접 탈퇴)", href: "#retention" },
     { label: "제3자 제공", body: "제공하지 않음", href: "#provision" },
     { label: "처리 위탁·국외 이전", body: "Vercel, Neon (미국) 2개 업체", href: "#outsourcing" },
-    { label: "쿠키·광고", body: "로그인 유지용 필수 쿠키, Google 광고 쿠키(거부 가능)", href: "#ads" },
+    { label: "쿠키·광고", body: "로그인 유지용 필수 쿠키, Google 광고·애널리틱스 쿠키(거부 가능)", href: "#cookies" },
     { label: "민감정보·고유식별정보", body: "수집하지 않음", href: "#items" },
     { label: "고충 처리", body: CONTACT_EMAIL, href: "#officer" },
   ];
