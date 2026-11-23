@@ -8,9 +8,12 @@ import { certifications, questions, schedules } from "../src/db/schema";
 import { seedCerts } from "./seed-data";
 import { practicalSeeds } from "./seed-practical";
 
-/** 외부에서 가져온 기출 문항 (자격증 slug → JSON 파일). 자격증별로 한 번만 가져온다. */
+/**
+ * 외부에서 가져온 기출 문항 (자격증 slug → JSON 파일). 자격증별로 한 번만 가져온다.
+ * 현재 제외 중: 다시 쓰려면 아래 주석을 풀고 src/lib/question-filter.ts 의 SHOW_IMPORTED_QUESTIONS 를 true 로 바꾼다.
+ */
 const IMPORTS: Record<string, string> = {
-  "engineer-information-processing": "scripts/data/<파일 이름>.json",
+  // "engineer-information-processing": "scripts/data/<파일 이름>.json",
 };
 type ImportRow = {
   externalId: string;

@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { missingDbOnVercel } from "@/db/env";
 import { listCerts } from "@/lib/queries";
 import { siteUrl } from "@/lib/site";
+import { listGuides } from "@/lib/guides";
 
 export const dynamic = "force-dynamic";
 
@@ -15,6 +16,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${base}/schedule`, lastModified: now, changeFrequency: "daily", priority: 0.9 },
     { url: `${base}/certs`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
     { url: `${base}/exams`, lastModified: now, changeFrequency: "weekly", priority: 0.7 },
+    { url: `${base}/guides`, lastModified: now, changeFrequency: "weekly", priority: 0.8 },
+    ...listGuides().map((g) => ({
+      url: `${base}/guides/${g.slug}`,
+      lastModified: new Date(g.updated),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
+    { url: `${base}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.5 },
+    { url: `${base}/contact`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
     { url: `${base}/privacy`, lastModified: now, changeFrequency: "yearly", priority: 0.1 },
     { url: `${base}/terms`, lastModified: now, changeFrequency: "yearly", priority: 0.1 },
     { url: `${base}/cookies`, lastModified: now, changeFrequency: "yearly", priority: 0.1 },

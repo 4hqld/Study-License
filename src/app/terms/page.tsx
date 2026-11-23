@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: `${SITE_NAME} 서비스 이용 조건, 회원의 권리·의무, 콘텐츠 저작권과 면책 사항 안내`,
 };
 
-const EFFECTIVE_DATE = "2026년 10월 30일";
+const EFFECTIVE_DATE = "2026년 11월 23일";
 
 const TOC = [
   { id: "purpose", title: "제1조 목적" },
@@ -119,7 +119,15 @@ export default function TermsPage() {
               기록·오답노트.
             </li>
             <li>자격증 정보와 시험 일정은 회원 가입 없이 이용할 수 있으며, 모의고사와 기록 기능은 회원만 이용할 수 있습니다.</li>
-            <li>사이트는 유료 서비스와 광고를 운영하지 않습니다.</li>
+            <li>사이트는 유료 서비스를 운영하지 않습니다.</li>
+            <li>
+              사이트는 운영비 충당을 위해 서비스 화면에 Google AdSense 광고를 게재할 수 있습니다. 광고와 관련하여 수집되는
+              정보와 거부 방법은{" "}
+              <Link href="/privacy#ads" className="text-primary hover:underline">
+                개인정보 처리방침
+              </Link>
+              에 따릅니다. 광고 내용과 광고주가 제공하는 상품·서비스에 대한 책임은 해당 광고주에게 있습니다.
+            </li>
           </ol>
         </PolicySection>
 
@@ -223,6 +231,10 @@ export default function TermsPage() {
 
         <PolicySection id="addenda" title="부칙">
           <p>이 약관은 {EFFECTIVE_DATE}부터 시행합니다.</p>
+          <p className="text-muted">
+            개정 내용(2026. 11. 23.): 제7조에 광고 게재 조항 추가. 종전 약관은 2026년 10월 30일부터 2026년 11월 22일까지
+            적용되었습니다.
+          </p>
         </PolicySection>
       </div>
     </article>

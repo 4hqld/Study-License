@@ -32,9 +32,13 @@ export default async function ExamsPage() {
               <h3 className="mt-2 font-bold">{c.name}</h3>
               <p className="text-xs text-muted">{c.subjects.length}과목</p>
             </div>
-            <div className="mt-auto grid grid-cols-2 gap-2">
-              <TypeButton href={`/exams/${c.slug}?type=written`} label="필기" sub="객관식" count={c.writtenCount} />
-              <TypeButton href={`/exams/${c.slug}?type=practical`} label="실기" sub="주관식" count={c.practicalCount} />
+            <div className={`mt-auto grid gap-2 ${c.writtenCount && c.practicalCount ? "grid-cols-2" : "grid-cols-1"}`}>
+              {c.writtenCount > 0 && (
+                <TypeButton href={`/exams/${c.slug}?type=written`} label="필기" sub="객관식" count={c.writtenCount} />
+              )}
+              {c.practicalCount > 0 && (
+                <TypeButton href={`/exams/${c.slug}?type=practical`} label="실기" sub="주관식" count={c.practicalCount} />
+              )}
             </div>
           </div>
         ))}
@@ -44,13 +48,6 @@ export default async function ExamsPage() {
 }
 
 function TypeButton({ href, label, sub, count }: { href: string; label: string; sub: string; count: number }) {
-  if (!count) {
-    return (
-      <span className="rounded-xl border border-dashed border-border px-3 py-2.5 text-center text-xs text-muted">
-        {label} 준비 중
-      </span>
-    );
-  }
   return (
     <Link href={href} className="rounded-xl border border-border px-3 py-2.5 text-center transition hover:border-primary hover:bg-primary-soft">
       <span className="block text-sm font-bold">{label}</span>

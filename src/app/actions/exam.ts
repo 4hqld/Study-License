@@ -6,6 +6,7 @@ import { getDb } from "@/db";
 import { attempts, certifications, questions, type AttemptAnswer, type ExamType } from "@/db/schema";
 import { getCurrentUser } from "@/lib/auth";
 import { gradePractical } from "@/lib/grading";
+import { activeQuestion } from "@/lib/question-filter";
 
 export type ExamQuestion = {
   id: number;
@@ -39,6 +40,7 @@ export async function startExam(input: {
 
   const count = Math.max(1, Math.min(100, Math.floor(input.count) || 10));
   const conds = [eq(questions.certId, cert.id), eq(questions.type, asType(input.type))];
+  if (activeQuestion) conds.push(activeQuestion);
   if (input.subject) conds.push(eq(questions.subject, input.subject));
   if (input.source) conds.push(eq(questions.source, input.source));
   if (input.questionIds?.length) conds.push(inArray(questions.id, input.questionIds.slice(0, 200)));

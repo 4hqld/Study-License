@@ -7,6 +7,7 @@ const LINKS = [
   { href: "/certs", label: "자격증" },
   { href: "/schedule", label: "시험일정" },
   { href: "/exams", label: "모의고사" },
+  { href: "/guides", label: "가이드" },
   { href: "/history", label: "대시보드" },
 ];
 

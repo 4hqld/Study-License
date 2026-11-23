@@ -2,6 +2,7 @@ import Link from "next/link";
 import { listCerts, listSchedulesWithCert } from "@/lib/queries";
 import { dday, fmtRange, nextMilestone, scheduleStatus, todayKST, diffDays } from "@/lib/dates";
 import { CertCard, StatusBadge } from "@/components/ui";
+import { listGuides } from "@/lib/guides";
 
 export const dynamic = "force-dynamic";
 
@@ -17,6 +18,7 @@ export default async function Home(props: PageProps<"/">) {
     .slice(0, 6);
 
   const openNow = rows.filter((r) => scheduleStatus(r.schedule, today) === "접수중");
+  const guides = listGuides().slice(0, 4);
 
   return (
     <div className="space-y-12">
@@ -115,6 +117,48 @@ export default async function Home(props: PageProps<"/">) {
             <CertCard key={c.id} cert={c} />
           ))}
         </div>
+      </section>
+
+      <section>
+        <div className="mb-4 flex items-end justify-between">
+          <h2 className="text-xl font-bold">학습 가이드</h2>
+          <Link href="/guides" className="text-sm text-primary hover:underline">
+            전체 보기 →
+          </Link>
+        </div>
+        <ul className="grid gap-3 sm:grid-cols-2">
+          {guides.map((g) => (
+            <li key={g.slug}>
+              <Link href={`/guides/${g.slug}`} className="card block h-full p-4 transition hover:border-primary">
+                <span className="text-xs font-semibold text-primary">{g.category}</span>
+                <span className="mt-1 block font-semibold">{g.title}</span>
+                <span className="mt-1 line-clamp-2 block text-sm text-muted">{g.description}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="card grid gap-6 p-6 sm:grid-cols-3 sm:p-8">
+        <div className="sm:col-span-3">
+          <h2 className="text-xl font-bold">Study License는 이렇게 공부를 돕습니다</h2>
+          <p className="mt-1 text-sm text-muted">
+            흩어진 자격증 정보를 한 형식으로 모으고, 푼 문제를 기록해 약한 과목을 찾아 줍니다.{" "}
+            <Link href="/about" className="text-primary hover:underline">
+              사이트 소개 →
+            </Link>
+          </p>
+        </div>
+        {[
+          ["한눈에 비교하는 일정", "시행기관마다 다른 공고를 같은 형식으로 정리해, 접수 상태와 D-day를 함께 보여 줍니다."],
+          ["과목별로 기록되는 모의고사", "필기는 과목별 정답률과 40% 미만 과목을, 실기는 모범답안과의 비교 결과를 남깁니다."],
+          ["틀린 문제만 다시", "오답은 자동으로 모이고, 다시 풀어 맞히면 오답노트에서 빠집니다."],
+        ].map(([t, d]) => (
+          <div key={t}>
+            <h3 className="font-semibold">{t}</h3>
+            <p className="mt-1 text-sm text-muted">{d}</p>
+          </div>
+        ))}
       </section>
     </div>
   );

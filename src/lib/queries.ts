@@ -2,6 +2,7 @@ import "server-only";
 import { and, asc, desc, eq, inArray, sql } from "drizzle-orm";
 import { getDb } from "@/db";
 import { attempts, certifications, questions, schedules, type ExamType } from "@/db/schema";
+import { activeQuestion } from "@/lib/question-filter";
 
 export async function listCerts(field?: string) {
   const db = await getDb();
@@ -12,7 +13,7 @@ export async function listCerts(field?: string) {
       practicalCount: sql<number>`count(${questions.id}) filter (where ${questions.type} = 'practical')::int`,
     })
     .from(certifications)
-    .leftJoin(questions, eq(questions.certId, certifications.id))
+    .leftJoin(questions, and(eq(questions.certId, certifications.id), activeQuestion))
     .where(field ? eq(certifications.field, field) : undefined)
     .groupBy(certifications.id)
     .orderBy(asc(certifications.id));
@@ -37,6 +38,37 @@ export async function getCertBySlug(slug: string) {
   const db = await getDb();
   const [cert] = await db.select().from(certifications).where(eq(certifications.slug, slug));
   return cert ?? null;
+}
+
+/** 로그인 없이 공개하는 예제 문항 (자체 작성 필기 문항만, 과목별로 고르게) */
+export const OWN_QUESTION_SOURCE = "AI 작성 문제";
+export async function getSampleQuestions(certId: number, limit = 5) {
+  const db = await getDb();
+  const rows = await db
+    .select({
+      id: questions.id,
+      subject: questions.subject,
+      question: questions.question,
+      code: questions.code,
+      choices: questions.choices,
+      answer: questions.answer,
+      explanation: questions.explanation,
+    })
+    .from(questions)
+    .where(
+      and(eq(questions.certId, certId), eq(questions.type, "written"), eq(questions.source, OWN_QUESTION_SOURCE)),
+    )
+    .orderBy(asc(questions.id));
+  // 과목마다 한 문항씩 돌아가며 뽑아 특정 과목에 치우치지 않게 한다.
+  const bySubject = new Map<string, typeof rows>();
+  for (const r of rows) bySubject.set(r.subject, [...(bySubject.get(r.subject) ?? []), r]);
+  const picked: typeof rows = [];
+  for (let i = 0; picked.length < limit && picked.length < rows.length; i++) {
+    for (const list of bySubject.values()) {
+      if (list[i] && picked.length < limit) picked.push(list[i]);
+    }
+  }
+  return picked;
 }
 
 export async function getSchedulesForCert(certId: number) {
@@ -72,7 +104,7 @@ export async function getQuestionSubjects(certId: number, type?: ExamType) {
   return db
     .select({ subject: questions.subject, type: questions.type, count: sql<number>`count(*)::int` })
     .from(questions)
-    .where(type ? and(eq(questions.certId, certId), eq(questions.type, type)) : eq(questions.certId, certId))
+    .where(and(eq(questions.certId, certId), type ? eq(questions.type, type) : undefined, activeQuestion))
     .groupBy(questions.subject, questions.type)
     .orderBy(asc(questions.subject));
 }
@@ -82,7 +114,7 @@ export async function getQuestionSources(certId: number, type: ExamType) {
   return db
     .select({ source: questions.source, count: sql<number>`count(*)::int` })
     .from(questions)
-    .where(and(eq(questions.certId, certId), eq(questions.type, type)))
+    .where(and(eq(questions.certId, certId), eq(questions.type, type), activeQuestion))
     .groupBy(questions.source)
     .orderBy(asc(questions.source));
 }
@@ -166,7 +198,7 @@ export async function getWrongNotes(userId: number) {
     })
     .from(questions)
     .innerJoin(certifications, eq(questions.certId, certifications.id))
-    .where(inArray(questions.id, wrongIds))
+    .where(and(inArray(questions.id, wrongIds), activeQuestion))
     .orderBy(asc(questions.certId), asc(questions.type), asc(questions.id));
 
   return qs.map(({ q, cert }) => ({ ...q, cert, ...latest.get(q.id)! }));
@@ -200,6 +232,7 @@ export async function getProgressByCert(userId: number) {
     })
     .from(questions)
     .innerJoin(certifications, eq(questions.certId, certifications.id))
+    .where(activeQuestion)
     .groupBy(certifications.id, questions.type)
     .orderBy(asc(certifications.id));
 
