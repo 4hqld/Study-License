@@ -91,6 +91,7 @@ export async function listSchedulesWithCert(field?: string) {
         name: certifications.name,
         shortName: certifications.shortName,
         field: certifications.field,
+        officialUrl: certifications.officialUrl,
       },
     })
     .from(schedules)

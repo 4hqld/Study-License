@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { listCerts, listSchedulesWithCert } from "@/lib/queries";
-import { dday, fmtRange, nextMilestone, scheduleStatus, todayKST, diffDays } from "@/lib/dates";
+import { dday, fmtRange, nextMilestone, scheduleAction, scheduleStatus, todayKST, diffDays } from "@/lib/dates";
 import { CertCard, StatusBadge } from "@/components/ui";
 import { listGuides } from "@/lib/guides";
 
@@ -12,7 +12,13 @@ export default async function Home(props: PageProps<"/">) {
   const today = todayKST();
 
   const upcoming = rows
-    .map((r) => ({ ...r, ms: nextMilestone(r.schedule, today), st: scheduleStatus(r.schedule, today) }))
+    .map((r) => {
+      const action = scheduleAction(r.schedule, today);
+      // 발표 후 합격자 조회 기간에는 지난 일정이어도 ‘발표 D+n’으로 계속 보여 준다
+      const ms =
+        action === "합격자 조회" ? { label: "발표", date: r.schedule.resultDate! } : nextMilestone(r.schedule, today);
+      return { ...r, ms, action };
+    })
     .filter((r) => r.ms && diffDays(r.ms.date, today) <= 90)
     .sort((a, b) => a.ms!.date.localeCompare(b.ms!.date))
     .slice(0, 6);
@@ -79,27 +85,40 @@ export default async function Home(props: PageProps<"/">) {
           <p className="card p-6 text-center text-sm text-muted">90일 이내 예정된 일정이 없습니다.</p>
         ) : (
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {upcoming.map(({ schedule: s, cert, ms }) => (
-              <Link
+            {upcoming.map(({ schedule: s, cert, ms, action }) => (
+              <div
                 key={s.id}
-                href={`/certs/${cert.slug}`}
-                className="card flex items-center gap-4 p-4 transition hover:border-primary"
+                className="card relative flex items-center gap-4 p-4 transition hover:border-primary"
               >
                 <div className="grid h-16 w-16 shrink-0 place-items-center rounded-xl bg-primary-soft text-center">
                   <span className="text-lg font-bold text-primary">{dday(ms!.date, today)}</span>
                 </div>
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
                     <StatusBadge schedule={s} />
                   </div>
                   <p className="mt-1 truncate font-semibold">
-                    {cert.shortName ?? cert.name} {s.round} {s.stage !== "단일" && s.stage}
+                    {/* 카드 전체를 덮는 링크 (아래 공식 사이트 버튼은 z-10 으로 그 위에 올림) */}
+                    <Link href={`/certs/${cert.slug}`} className="after:absolute after:inset-0 after:rounded-2xl">
+                      {cert.shortName ?? cert.name} {s.round} {s.stage !== "단일" && s.stage}
+                    </Link>
                   </p>
                   <p className="text-xs text-muted">
                     {ms!.label} · {fmtRange(ms!.date, null)}
                   </p>
                 </div>
-              </Link>
+                {action && cert.officialUrl && (
+                  <a
+                    href={cert.officialUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${cert.shortName ?? cert.name} ${action} (공식 사이트, 새 창)`}
+                    className="btn-primary relative z-10 shrink-0 whitespace-nowrap px-3 py-1.5 text-xs"
+                  >
+                    {action} ↗
+                  </a>
+                )}
+              </div>
             ))}
           </div>
         )}

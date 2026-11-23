@@ -83,6 +83,23 @@ export function nextMilestone(
   return null;
 }
 
+/** 합격자 조회 버튼을 보여 주는 기간 (발표 첫날 포함 일수) */
+export const RESULT_ACTION_DAYS = 7;
+
+/**
+ * 일정 카드에 띄울 공식 사이트 바로가기 버튼
+ * - 접수: 원서접수 기간 중 (마감일 당일 포함)
+ * - 합격자 조회: 발표 첫날부터 RESULT_ACTION_DAYS 일 동안
+ */
+export function scheduleAction(s: Schedule, today = todayKST()): "접수" | "합격자 조회" | null {
+  if (scheduleStatus(s, today) === "접수중") return "접수";
+  if (s.resultDate) {
+    const sinceResult = diffDays(today, s.resultDate);
+    if (sinceResult >= 0 && sinceResult < RESULT_ACTION_DAYS) return "합격자 조회";
+  }
+  return null;
+}
+
 export type CalendarEvent = {
   date: string;
   kind: "접수" | "시험" | "발표";
