@@ -1,6 +1,6 @@
 "use server";
 
-import { eq } from "drizzle-orm";
+import { and, eq, ne } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { getDb } from "@/db";
 import { certifications, questions, schedules } from "@/db/schema";
@@ -96,16 +96,13 @@ export async function deleteQuestionAction(fd: FormData) {
   revalidatePath("/", "layout");
 }
 
-export async function createCertAction(_prev: FormState, fd: FormData): Promise<FormState> {
-  await requireAdmin();
+/** 자격증 추가·수정 폼 값 검증 및 변환 */
+function parseCert(fd: FormData) {
   const slug = str(fd, "slug").toLowerCase();
   const name = str(fd, "name");
-  if (!/^[a-z0-9-]+$/.test(slug)) return { error: "슬러그는 영문 소문자, 숫자, 하이픈만 사용할 수 있습니다." };
-  if (!name) return { error: "자격증 이름은 필수입니다." };
-  const db = await getDb();
-  const [dup] = await db.select({ id: certifications.id }).from(certifications).where(eq(certifications.slug, slug));
-  if (dup) return { error: "이미 존재하는 슬러그입니다." };
-  await db.insert(certifications).values({
+  if (!/^[a-z0-9-]+$/.test(slug)) return { error: "슬러그는 영문 소문자, 숫자, 하이픈만 사용할 수 있습니다." } as const;
+  if (!name) return { error: "자격증 이름은 필수입니다." } as const;
+  const values = {
     slug,
     name,
     shortName: optStr(fd, "shortName"),
@@ -122,9 +119,45 @@ export async function createCertAction(_prev: FormState, fd: FormData): Promise<
     fee: optStr(fd, "fee"),
     officialUrl: optStr(fd, "officialUrl"),
     difficulty: Math.min(5, Math.max(1, Number(str(fd, "difficulty")) || 3)),
-  });
+  };
+  return { values } as const;
+}
+
+export async function createCertAction(_prev: FormState, fd: FormData): Promise<FormState> {
+  await requireAdmin();
+  const parsed = parseCert(fd);
+  if ("error" in parsed) return { error: parsed.error };
+  const db = await getDb();
+  const [dup] = await db
+    .select({ id: certifications.id })
+    .from(certifications)
+    .where(eq(certifications.slug, parsed.values.slug));
+  if (dup) return { error: "이미 존재하는 슬러그입니다." };
+  await db.insert(certifications).values(parsed.values);
   revalidatePath("/", "layout");
   return { ok: true, message: "자격증을 추가했습니다." };
+}
+
+export async function updateCertAction(_prev: FormState, fd: FormData): Promise<FormState> {
+  await requireAdmin();
+  const id = Number(str(fd, "id"));
+  if (!id) return { error: "수정할 자격증이 없습니다." };
+  const parsed = parseCert(fd);
+  if ("error" in parsed) return { error: parsed.error };
+  const db = await getDb();
+  const [dup] = await db
+    .select({ id: certifications.id })
+    .from(certifications)
+    .where(and(eq(certifications.slug, parsed.values.slug), ne(certifications.id, id)));
+  if (dup) return { error: "다른 자격증이 이미 쓰고 있는 슬러그입니다." };
+  const res = await db
+    .update(certifications)
+    .set(parsed.values)
+    .where(eq(certifications.id, id))
+    .returning({ id: certifications.id });
+  if (!res.length) return { error: "자격증을 찾을 수 없습니다. 이미 삭제되었을 수 있습니다." };
+  revalidatePath("/", "layout");
+  return { ok: true, message: "자격증 정보를 저장했습니다." };
 }
 
 export async function deleteCertAction(fd: FormData) {

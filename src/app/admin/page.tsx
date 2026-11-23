@@ -63,7 +63,7 @@ export default async function AdminPage(props: PageProps<"/admin">) {
 
       {tab === "schedules" && <SchedulesTab certs={certOptions} />}
       {tab === "questions" && <QuestionsTab certs={certOptions} certId={Number(sp.cert) || certs[0]?.id} />}
-      {tab === "certs" && <CertsTab />}
+      {tab === "certs" && <CertsTab editId={Number(sp.edit) || undefined} />}
       {tab === "users" && <UsersTab />}
     </>
   );
@@ -156,21 +156,32 @@ async function QuestionsTab({ certs, certId }: { certs: CertOpt[]; certId?: numb
   );
 }
 
-async function CertsTab() {
+async function CertsTab({ editId }: { editId?: number }) {
   const db = await getDb();
   const certs = await db.select().from(certifications).orderBy(asc(certifications.id));
+  const editing = editId ? certs.find((c) => c.id === editId) : undefined;
   return (
     <div className="grid gap-6 lg:grid-cols-[420px_1fr]">
-      <CertForm />
-      <ul className="card divide-y divide-border">
+      {/* key 로 대상이 바뀔 때마다 폼을 새로 만들어 기본값을 다시 채운다 */}
+      <CertForm key={editing?.id ?? "new"} cert={editing} />
+      <ul className="card h-fit divide-y divide-border">
         {certs.map((c) => (
-          <li key={c.id} className="flex items-center gap-3 px-4 py-3 text-sm">
-            <div className="flex-1">
+          <li
+            key={c.id}
+            className={`flex items-center gap-3 px-4 py-3 text-sm ${c.id === editing?.id ? "bg-primary-soft" : ""}`}
+          >
+            <div className="min-w-0 flex-1">
               <p className="font-semibold">{c.name}</p>
               <p className="text-xs text-muted">
                 /{c.slug} · {c.field} · {c.issuer}
               </p>
             </div>
+            <Link
+              href={`/admin?tab=certs&edit=${c.id}`}
+              className="whitespace-nowrap rounded-lg px-2 py-1 text-xs text-primary hover:bg-primary-soft"
+            >
+              수정
+            </Link>
             <DeleteButton action={deleteCertAction} id={c.id} label="삭제 (일정·문제·기록 포함)" />
           </li>
         ))}

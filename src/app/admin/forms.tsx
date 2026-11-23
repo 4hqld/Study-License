@@ -1,8 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState, useEffect, useRef, useState } from "react";
+import type { Certification } from "@/db/schema";
 import {
   createCertAction,
+  updateCertAction,
   createQuestionAction,
   createScheduleAction,
   type FormState,
@@ -173,33 +176,46 @@ export function QuestionForm({ certs, defaultCertId }: { certs: CertOpt[]; defau
   );
 }
 
-export function CertForm() {
-  const [state, action, pending] = useActionState(createCertAction, undefined);
-  const ref = useResetOnSuccess(state);
+/** 자격증 추가 폼. cert 를 넘기면 해당 자격증의 수정 폼이 된다. */
+export function CertForm({ cert }: { cert?: Certification }) {
+  const editing = !!cert;
+  const [state, action, pending] = useActionState(editing ? updateCertAction : createCertAction, undefined);
+  const resetRef = useResetOnSuccess(state);
   return (
-    <form ref={ref} action={action} className="card h-fit space-y-3 p-5">
-      <h2 className="font-bold">자격증 추가</h2>
+    <form ref={editing ? undefined : resetRef} action={action} className="card h-fit space-y-3 p-5">
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="font-bold">{editing ? "자격증 수정" : "자격증 추가"}</h2>
+        {editing && (
+          <Link href="/admin?tab=certs" className="text-xs text-muted hover:text-foreground">
+            취소 · 새로 추가
+          </Link>
+        )}
+      </div>
+      {editing && <input type="hidden" name="id" value={cert.id} />}
       <div className="grid grid-cols-2 gap-2">
         <Field label="이름 *">
-          <input name="name" required className="input" />
+          <input name="name" required defaultValue={cert?.name} className="input" />
         </Field>
         <Field label="약칭">
-          <input name="shortName" className="input" />
+          <input name="shortName" defaultValue={cert?.shortName ?? ""} className="input" />
         </Field>
       </div>
       <Field label="슬러그 (URL) *">
-        <input name="slug" required placeholder="engineer-xxx" className="input" />
+        <input name="slug" required placeholder="engineer-xxx" defaultValue={cert?.slug} className="input" />
       </Field>
+      {editing && (
+        <p className="-mt-2 text-xs text-muted">슬러그를 바꾸면 자격증 페이지 주소가 바뀌어 기존 링크·검색 결과가 끊깁니다.</p>
+      )}
       <div className="grid grid-cols-2 gap-2">
         <Field label="구분">
-          <select name="category" className="input">
+          <select name="category" defaultValue={cert?.category} className="input">
             {["국가기술", "국가공인 민간", "민간", "국제"].map((s) => (
               <option key={s}>{s}</option>
             ))}
           </select>
         </Field>
         <Field label="분야">
-          <select name="field" className="input">
+          <select name="field" defaultValue={cert?.field} className="input">
             {["개발", "데이터", "보안", "네트워크", "시스템", "클라우드", "사무"].map((s) => (
               <option key={s}>{s}</option>
             ))}
@@ -207,34 +223,34 @@ export function CertForm() {
         </Field>
       </div>
       <Field label="시행기관">
-        <input name="issuer" className="input" />
+        <input name="issuer" defaultValue={cert?.issuer} className="input" />
       </Field>
       <Field label="설명">
-        <textarea name="description" rows={3} className="input" />
+        <textarea name="description" rows={editing ? 5 : 3} defaultValue={cert?.description} className="input" />
       </Field>
       <Field label="시험 과목 (쉼표로 구분)">
-        <input name="subjects" className="input" />
+        <input name="subjects" defaultValue={cert?.subjects.join(", ")} className="input" />
       </Field>
       <Field label="응시자격">
-        <input name="eligibility" className="input" />
+        <input name="eligibility" defaultValue={cert?.eligibility ?? ""} className="input" />
       </Field>
       <Field label="합격기준">
-        <input name="passCriteria" className="input" />
+        <input name="passCriteria" defaultValue={cert?.passCriteria ?? ""} className="input" />
       </Field>
       <div className="grid grid-cols-2 gap-2">
         <Field label="응시료">
-          <input name="fee" className="input" />
+          <input name="fee" defaultValue={cert?.fee ?? ""} className="input" />
         </Field>
         <Field label="난이도 (1~5)">
-          <input name="difficulty" type="number" min={1} max={5} defaultValue={3} className="input" />
+          <input name="difficulty" type="number" min={1} max={5} defaultValue={cert?.difficulty ?? 3} className="input" />
         </Field>
       </div>
       <Field label="공식 사이트 URL">
-        <input name="officialUrl" type="url" className="input" />
+        <input name="officialUrl" type="url" defaultValue={cert?.officialUrl ?? ""} className="input" />
       </Field>
       <Status state={state} />
       <button disabled={pending} className="btn-primary w-full">
-        추가
+        {editing ? "저장" : "추가"}
       </button>
     </form>
   );
