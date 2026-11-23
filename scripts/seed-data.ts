@@ -57,6 +57,7 @@ const UNOFFICIAL = "커뮤니티 정리 자료 기준 · 공식 공고 확인 �
 /** 시행기관 공식 일정표에서 확인한 일정 (2026-11-23 확인) */
 const DATAQ = "데이터자격검정 공식 일정 기준";
 const IHD = "AI·디지털기술자격검정 공식 일정 기준";
+const ICQA = "한국정보통신자격협회 공식 일정 기준";
 
 export const seedCerts: SeedCert[] = [
   {
@@ -245,10 +246,14 @@ export const seedCerts: SeedCert[] = [
     officialUrl: "https://www.icqa.or.kr",
     difficulty: 2,
     schedules: [
-      { year: 2026, round: "3회", stage: "필기", examStart: "2026-08-02", examEnd: "2026-08-02", note: UNOFFICIAL },
-      { year: 2026, round: "3회", stage: "실기", examStart: "2026-09-13", examEnd: "2026-09-13", note: UNOFFICIAL },
-      { year: 2026, round: "4회", stage: "필기", examStart: "2026-11-01", examEnd: "2026-11-01", note: UNOFFICIAL },
-      { year: 2026, round: "4회", stage: "실기", examStart: "2026-12-06", examEnd: "2026-12-06", note: UNOFFICIAL },
+      { year: 2026, round: "1회", stage: "필기", regStart: "2026-01-06", regEnd: "2026-01-09", examStart: "2026-02-01", examEnd: "2026-02-01", resultDate: "2026-02-03", note: ICQA },
+      { year: 2026, round: "1회", stage: "실기", regStart: "2026-02-03", regEnd: "2026-02-06", examStart: "2026-03-08", examEnd: "2026-03-08", resultDate: "2026-03-17", note: ICQA },
+      { year: 2026, round: "2회", stage: "필기", regStart: "2026-04-07", regEnd: "2026-04-10", examStart: "2026-05-17", examEnd: "2026-05-17", resultDate: "2026-05-19", note: ICQA },
+      { year: 2026, round: "2회", stage: "실기", regStart: "2026-05-19", regEnd: "2026-05-22", examStart: "2026-06-21", examEnd: "2026-06-21", resultDate: "2026-06-30", note: ICQA },
+      { year: 2026, round: "3회", stage: "필기", regStart: "2026-06-30", regEnd: "2026-07-03", examStart: "2026-08-02", examEnd: "2026-08-02", resultDate: "2026-08-04", note: ICQA },
+      { year: 2026, round: "3회", stage: "실기", regStart: "2026-08-04", regEnd: "2026-08-07", examStart: "2026-09-13", examEnd: "2026-09-13", resultDate: "2026-09-22", note: ICQA },
+      { year: 2026, round: "4회", stage: "필기", regStart: "2026-09-29", regEnd: "2026-10-02", examStart: "2026-11-01", examEnd: "2026-11-01", resultDate: "2026-11-03", note: ICQA },
+      { year: 2026, round: "4회", stage: "실기", regStart: "2026-11-03", regEnd: "2026-11-06", examStart: "2026-12-06", examEnd: "2026-12-06", resultDate: "2026-12-15", note: ICQA },
     ],
     questions: [
       q("TCP/IP", "IPv4 주소 192.168.10.0/26 네트워크에서 사용 가능한 호스트 수는?", ["30개", "62개", "64개", "126개"], 2, "/26 은 호스트 비트가 6개이므로 2^6 - 2(네트워크·브로드캐스트) = 62개입니다."),
