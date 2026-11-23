@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCertBySlug, getQuestionSubjects, getSampleQuestions, getSchedulesForCert } from "@/lib/queries";
 import { guidesForCert } from "@/lib/guides";
+import { ALWAYS_OPEN_CERTS } from "@/lib/site";
 import { Difficulty, FieldBadge, ScheduleTable } from "@/components/ui";
 import { SampleQuestions } from "@/components/sample-questions";
 
@@ -28,6 +29,7 @@ export default async function CertDetailPage(props: PageProps<"/certs/[slug]">) 
     getSampleQuestions(cert.id, 5),
   ]);
   const guides = guidesForCert(cert.slug);
+  const alwaysOpen = ALWAYS_OPEN_CERTS[cert.slug];
   const writtenTotal = subjects.filter((s) => s.type === "written").reduce((a, s) => a + s.count, 0);
   const practicalTotal = subjects.filter((s) => s.type === "practical").reduce((a, s) => a + s.count, 0);
 
@@ -99,8 +101,25 @@ export default async function CertDetailPage(props: PageProps<"/certs/[slug]">) 
 
       <section>
         <h2 className="mb-3 text-xl font-bold">시험 일정</h2>
-        <ScheduleTable rows={schedules.map((s) => ({ schedule: s }))} />
-        {schedules.length === 0 && cert.officialUrl && (
+        {schedules.length === 0 && alwaysOpen ? (
+          <div className="card p-6">
+            <p className="font-semibold">상시 응시(CBT) · 원하는 날짜에 예약</p>
+            <p className="mt-1 text-sm text-muted">{alwaysOpen}</p>
+            {cert.officialUrl && (
+              <a
+                href={cert.officialUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-block text-sm text-primary hover:underline"
+              >
+                공식 사이트에서 시험 예약하기 ↗
+              </a>
+            )}
+          </div>
+        ) : (
+          <ScheduleTable rows={schedules.map((s) => ({ schedule: s }))} />
+        )}
+        {schedules.length === 0 && !alwaysOpen && cert.officialUrl && (
           <p className="mt-2 text-sm text-muted">
             일정은{" "}
             <a href={cert.officialUrl} target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">
