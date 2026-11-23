@@ -276,7 +276,7 @@ export const seedCerts: SeedCert[] = [
     name: "VMware Certified Professional – VMware vSphere Foundation Administrator",
     shortName: "VCP-VVF Admin",
     category: "국제",
-    field: "네트워크",
+    field: "클라우드",
     issuer: "Broadcom (VMware)",
     description:
       "VMware vSphere Foundation(VVF) 기반 사설 클라우드 환경의 설치·구성·운영·문제 해결 능력을 검증하는 VMware 국제 자격입니다. ESXi·vCenter, 가상 네트워크(vSphere 표준·분산 스위치), 스토리지, HA·DRS 등 가용성 기능을 다루며 Pearson VUE 를 통해 상시 응시(CBT)합니다.",
