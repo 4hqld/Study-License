@@ -32,7 +32,7 @@ import { missingDbOnVercel, MISSING_DB_MESSAGE } from "../src/db/env";
 
 /**
  * 사용법
- *   npm run db:seed             없는 자격증만 추가, 일정은 비어있는 자격증에만,
+ *   npm run db:seed             없는 자격증만 추가, 일정은 (연도·회차·구분) 기준으로 없는 것만 추가하고 기존 일정의 날짜는 시드 값으로 갱신,
  *                               문제는 필기/실기 각각 비어있는 경우에만 추가
  *                               (Vercel 배포 시 자동 실행 · 관리자 페이지에서 수정한 내용 보존)
  *   npm run db:seed -- --update 시드 파일의 자격증 정보로 기존 자격증 정보를 덮어씀
@@ -68,14 +68,27 @@ async function main() {
       await db.delete(questions).where(eq(questions.certId, row.id));
     }
 
-    const [{ n: schCount }] = await db
-      .select({ n: sql<number>`count(*)::int` })
-      .from(schedules)
-      .where(eq(schedules.certId, row.id));
+    // 일정 동기화: (연도, 회차, 구분)이 같은 일정이 없으면 추가하고,
+    // 있으면 시드에 값이 있는 필드만 시드 값으로 갱신한다 (발표일 추가·날짜 정정 반영).
     let addedSch = 0;
-    if (schCount === 0 && sch.length) {
-      await db.insert(schedules).values(sch.map((s) => ({ ...s, certId: row.id })));
-      addedSch = sch.length;
+    let updatedSch = 0;
+    const existing = await db.select().from(schedules).where(eq(schedules.certId, row.id));
+    for (const sd of sch) {
+      const match = existing.find((e) => e.year === sd.year && e.round === sd.round && e.stage === sd.stage);
+      if (!match) {
+        await db.insert(schedules).values({ ...sd, certId: row.id });
+        addedSch++;
+        continue;
+      }
+      const patch = Object.fromEntries(
+        (["regStart", "regEnd", "examStart", "examEnd", "resultDate", "note"] as const)
+          .filter((k) => sd[k] != null && sd[k] !== match[k])
+          .map((k) => [k, sd[k]]),
+      );
+      if (Object.keys(patch).length) {
+        await db.update(schedules).set(patch).where(eq(schedules.id, match.id));
+        updatedSch++;
+      }
     }
 
     // 필기/실기 각각 비어있으면 추가
@@ -133,7 +146,7 @@ async function main() {
         }
       }
     }
-    console.log(`✓ ${info.name} (일정 +${addedSch}, 문제 +${addedQ}, 기출 +${imported})`);
+    console.log(`✓ ${info.name} (일정 +${addedSch} ~${updatedSch}, 문제 +${addedQ}, 기출 +${imported})`);
   }
   console.log("시드 완료");
   process.exit(0);

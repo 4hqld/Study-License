@@ -54,6 +54,9 @@ function q(
 }
 
 const UNOFFICIAL = "커뮤니티 정리 자료 기준 · 공식 공고 확인 필요";
+/** 시행기관 공식 일정표에서 확인한 일정 (2026-11-23 확인) */
+const DATAQ = "데이터자격검정 공식 일정 기준";
+const IHD = "AI·디지털기술자격검정 공식 일정 기준";
 
 export const seedCerts: SeedCert[] = [
   {
@@ -142,7 +145,10 @@ export const seedCerts: SeedCert[] = [
     officialUrl: "https://www.dataq.or.kr",
     difficulty: 2,
     schedules: [
-      { year: 2026, round: "제63회", stage: "단일", regStart: "2026-10-12", regEnd: "2026-10-16", examStart: "2026-11-14", examEnd: "2026-11-14", note: `결과 발표 12월 예정 · ${UNOFFICIAL}` },
+      { year: 2026, round: "제60회", stage: "단일", regStart: "2026-02-02", regEnd: "2026-02-06", examStart: "2026-03-07", examEnd: "2026-03-07", resultDate: "2026-03-27", note: DATAQ },
+      { year: 2026, round: "제61회", stage: "단일", regStart: "2026-04-27", regEnd: "2026-05-01", examStart: "2026-05-31", examEnd: "2026-05-31", resultDate: "2026-06-19", note: DATAQ },
+      { year: 2026, round: "제62회", stage: "단일", regStart: "2026-07-20", regEnd: "2026-07-24", examStart: "2026-08-22", examEnd: "2026-08-22", resultDate: "2026-09-11", note: DATAQ },
+      { year: 2026, round: "제63회", stage: "단일", regStart: "2026-10-12", regEnd: "2026-10-16", examStart: "2026-11-14", examEnd: "2026-11-14", resultDate: "2026-12-04", note: `사전점수 공개 11.27~12.1 · ${DATAQ}` },
     ],
     questions: [
       q("데이터 모델링의 이해", "엔터티(Entity)의 특징으로 옳지 않은 것은?", ["업무에서 필요하고 관리하고자 하는 정보여야 한다", "유일한 식별자에 의해 식별 가능해야 한다", "인스턴스가 하나만 존재해도 엔터티로 충분하다", "반드시 속성을 가져야 한다"], 3, "엔터티는 두 개 이상의 인스턴스 집합이어야 합니다. 인스턴스가 하나뿐이면 집합으로서 의미가 없습니다."),
@@ -173,8 +179,10 @@ export const seedCerts: SeedCert[] = [
     officialUrl: "https://www.dataq.or.kr",
     difficulty: 2,
     schedules: [
-      { year: 2026, round: "제50회", stage: "단일", regStart: "2026-07-06", regEnd: "2026-07-10", examStart: "2026-08-08", examEnd: "2026-08-08", resultDate: "2026-08-28", note: UNOFFICIAL },
-      { year: 2026, round: "제51회", stage: "단일", regStart: "2026-09-28", regEnd: "2026-10-02", examStart: "2026-10-31", examEnd: "2026-10-31", note: UNOFFICIAL },
+      { year: 2026, round: "제48회", stage: "단일", regStart: "2026-01-05", regEnd: "2026-01-09", examStart: "2026-02-07", examEnd: "2026-02-07", resultDate: "2026-03-06", note: DATAQ },
+      { year: 2026, round: "제49회", stage: "단일", regStart: "2026-04-13", regEnd: "2026-04-17", examStart: "2026-05-17", examEnd: "2026-05-17", resultDate: "2026-06-05", note: DATAQ },
+      { year: 2026, round: "제50회", stage: "단일", regStart: "2026-07-06", regEnd: "2026-07-10", examStart: "2026-08-08", examEnd: "2026-08-08", resultDate: "2026-08-28", note: DATAQ },
+      { year: 2026, round: "제51회", stage: "단일", regStart: "2026-09-28", regEnd: "2026-10-02", examStart: "2026-10-31", examEnd: "2026-10-31", resultDate: "2026-11-20", note: DATAQ },
     ],
     questions: [
       q("데이터 이해", "DIKW 피라미드에서 데이터를 가공·처리하여 의미를 도출한 단계는?", ["Data", "Information", "Knowledge", "Wisdom"], 2, "Data(사실) → Information(의미 도출) → Knowledge(패턴 이해·예측) → Wisdom(창의적 아이디어) 순입니다."),
@@ -202,7 +210,16 @@ export const seedCerts: SeedCert[] = [
     passCriteria: "1차·2차 각각 100점 만점 60점 이상",
     officialUrl: "https://www.ihd.or.kr",
     difficulty: 2,
-    schedules: [],
+    schedules: [
+      { year: 2026, round: "2601회", stage: "1차", regStart: "2026-01-26", regEnd: "2026-02-04", examStart: "2026-01-27", examEnd: "2026-02-05", note: `CBT 상시 · 시험 종료 즉시 발표 · ${IHD}` },
+      { year: 2026, round: "2601회", stage: "2차", regStart: "2026-01-27", regEnd: "2026-02-06", examStart: "2026-03-14", examEnd: "2026-03-14", resultDate: "2026-04-03", note: IHD },
+      { year: 2026, round: "2602회", stage: "1차", regStart: "2026-04-06", regEnd: "2026-04-17", examStart: "2026-05-02", examEnd: "2026-05-02", note: `시험 종료 즉시 발표 · ${IHD}` },
+      { year: 2026, round: "2602회", stage: "2차", regStart: "2026-04-28", regEnd: "2026-05-08", examStart: "2026-06-13", examEnd: "2026-06-13", resultDate: "2026-07-03", note: IHD },
+      { year: 2026, round: "2603회", stage: "1차", regStart: "2026-07-06", regEnd: "2026-07-17", examStart: "2026-08-01", examEnd: "2026-08-01", resultDate: "2026-08-05", note: IHD },
+      { year: 2026, round: "2603회", stage: "2차", regStart: "2026-07-28", regEnd: "2026-08-07", examStart: "2026-09-12", examEnd: "2026-09-12", resultDate: "2026-10-02", note: IHD },
+      { year: 2026, round: "2604회", stage: "1차", regStart: "2026-10-05", regEnd: "2026-10-16", examStart: "2026-10-31", examEnd: "2026-10-31", resultDate: "2026-11-04", note: IHD },
+      { year: 2026, round: "2604회", stage: "2차", regStart: "2026-10-27", regEnd: "2026-11-06", examStart: "2026-12-12", examEnd: "2026-12-12", resultDate: "2026-12-31", note: IHD },
+    ],
     questions: [
       q("리눅스 일반", "리눅스 커널을 최초로 개발한 사람은?", ["리처드 스톨먼", "리누스 토르발스", "켄 톰프슨", "데니스 리치"], 2, "1991년 리누스 토르발스가 리눅스 커널을 공개했습니다. 리처드 스톨먼은 GNU 프로젝트 창시자입니다."),
       q("리눅스 일반", "GPL 라이선스에 대한 설명으로 옳은 것은?", ["소스 코드를 공개하지 않아도 된다", "수정·배포 시 동일한 GPL 로 소스를 공개해야 한다", "상업적 이용이 금지된다", "BSD 라이선스와 동일하다"], 2, "GPL 은 카피레프트 라이선스로, 파생물도 GPL 로 소스 공개 의무가 있습니다. 상업적 판매는 허용됩니다."),
@@ -318,8 +335,8 @@ export const seedCerts: SeedCert[] = [
     officialUrl: "https://www.q-net.or.kr",
     difficulty: 5,
     schedules: [
-      { year: 2026, round: "4회", stage: "필기", regStart: "2026-08-31", regEnd: "2026-09-03", note: UNOFFICIAL },
-      { year: 2026, round: "4회", stage: "실기", regStart: "2026-10-19", regEnd: "2026-10-22", note: UNOFFICIAL },
+      { year: 2026, round: "4회", stage: "필기", regStart: "2026-08-31", regEnd: "2026-09-03", examStart: "2026-09-14", examEnd: "2026-10-08", resultDate: "2026-10-16", note: UNOFFICIAL },
+      { year: 2026, round: "4회", stage: "실기", regStart: "2026-10-19", regEnd: "2026-10-22", examStart: "2026-11-14", examEnd: "2026-11-29", note: UNOFFICIAL },
     ],
     questions: [
       q("정보보안 일반", "정보보안의 3대 요소(CIA)에 해당하지 않는 것은?", ["기밀성", "무결성", "가용성", "부인방지"], 4, "CIA 는 기밀성(Confidentiality), 무결성(Integrity), 가용성(Availability)입니다."),
@@ -347,7 +364,12 @@ export const seedCerts: SeedCert[] = [
     passCriteria: "필기: 과목당 40점 이상, 평균 60점 이상 / 실기: 60점 이상",
     officialUrl: "https://www.dataq.or.kr",
     difficulty: 4,
-    schedules: [],
+    schedules: [
+      { year: 2026, round: "제12회", stage: "필기", regStart: "2026-03-03", regEnd: "2026-03-09", examStart: "2026-04-04", examEnd: "2026-04-04", resultDate: "2026-04-24", note: DATAQ },
+      { year: 2026, round: "제12회", stage: "실기", regStart: "2026-05-18", regEnd: "2026-05-22", examStart: "2026-06-20", examEnd: "2026-06-20", resultDate: "2026-07-10", note: DATAQ },
+      { year: 2026, round: "제13회", stage: "필기", regStart: "2026-08-03", regEnd: "2026-08-07", examStart: "2026-09-05", examEnd: "2026-09-05", resultDate: "2026-09-23", note: DATAQ },
+      { year: 2026, round: "제13회", stage: "실기", regStart: "2026-10-26", regEnd: "2026-10-30", examStart: "2026-11-28", examEnd: "2026-11-28", resultDate: "2026-12-18", note: `사전점수 공개 12.11~12.15 · ${DATAQ}` },
+    ],
     questions: [
       q("빅데이터 탐색", "결측값 처리 방법 중 단순 대치법이 아닌 것은?", ["평균 대치", "완전 분석(삭제)", "다중 대치", "회귀 대치"], 3, "다중 대치법은 여러 번 대치한 데이터셋을 분석·결합하는 방법으로 단순 대치법과 구분됩니다."),
       q("빅데이터 탐색", "IQR(사분위 범위)을 이용한 이상치 판단 기준으로 옳은 것은?", ["Q1 - 1.5×IQR 미만 또는 Q3 + 1.5×IQR 초과", "평균 ± 1 표준편차 밖", "중앙값 ± IQR 밖", "Q2 ± 3×IQR 밖"], 1, "박스플롯에서는 Q1-1.5IQR, Q3+1.5IQR 를 벗어나는 값을 이상치로 봅니다."),
