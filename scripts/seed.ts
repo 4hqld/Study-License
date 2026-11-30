@@ -43,6 +43,13 @@ async function main() {
     console.warn(`⚠ 시드 건너뜀: ${MISSING_DB_MESSAGE}`);
     process.exit(0);
   }
+  // Preview 배포마다 시드를 돌리면 수백 번의 쿼리로 DB 를 깨워 무료 사용량을 소모한다.
+  // 일정·문항 갱신은 Production 배포에서만 반영한다. (SKIP_SEED=1 로 Production 에서도 건너뛸 수 있음)
+  const vercelEnv = process.env.VERCEL_ENV;
+  if (process.env.SKIP_SEED === "1" || (vercelEnv && vercelEnv !== "production")) {
+    console.log(`시드 건너뜀 (VERCEL_ENV=${vercelEnv ?? "-"}, SKIP_SEED=${process.env.SKIP_SEED ?? "-"})`);
+    process.exit(0);
+  }
   const reset = process.argv.includes("--reset");
   const update = reset || process.argv.includes("--update");
   const db = await createDb();

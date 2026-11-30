@@ -1,4 +1,5 @@
 import "server-only";
+import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import { and, asc, desc, eq, inArray, sql } from "drizzle-orm";
 import { getDb } from "@/db";
@@ -13,15 +14,20 @@ import { activeQuestion } from "@/lib/question-filter";
  *   혹시 모를 누락에 대비해 하루마다 다시 조회한다.
  * - 로그인 사용자별 데이터(응시 기록, 오답노트)는 캐시하지 않는다.
  * - unstable_cache 는 결과를 JSON 으로 저장하므로 Date 컬럼이 없는 조회에만 쓴다.
+ * - 캐시 함수에는 URL 에서 온 임의의 값(?field=, slug)을 넘기지 않는다.
+ *   값마다 캐시 키가 새로 생겨 봇이 아무 값이나 넣을 때마다 DB 를 깨우기 때문이다.
+ *   목록 전체를 캐시하고 필터링·검색은 메모리에서 한다.
+ * - 배포 때 시드가 일정·문항을 바꾸므로 캐시 키에 배포 커밋을 넣어 배포마다 새로 조회한다.
  */
 export const CACHE_TAGS = { certs: "certs", schedules: "schedules", questions: "questions" } as const;
 const PUBLIC_REVALIDATE = 86400;
+const DEPLOY_KEY = process.env.VERCEL_GIT_COMMIT_SHA ?? process.env.VERCEL_DEPLOYMENT_ID ?? "local";
 
 function cached<A extends unknown[], R>(fn: (...args: A) => Promise<R>, key: string, tags: string[]) {
-  return unstable_cache(fn, [key], { tags, revalidate: PUBLIC_REVALIDATE });
+  return unstable_cache(fn, [key, DEPLOY_KEY], { tags, revalidate: PUBLIC_REVALIDATE });
 }
 
-async function listCertsUncached(field?: string) {
+async function listAllCertsUncached() {
   const db = await getDb();
   const rows = await db
     .select({
@@ -31,7 +37,6 @@ async function listCertsUncached(field?: string) {
     })
     .from(certifications)
     .leftJoin(questions, and(eq(questions.certId, certifications.id), activeQuestion))
-    .where(field ? eq(certifications.field, field) : undefined)
     .groupBy(certifications.id)
     .orderBy(asc(certifications.id));
   return rows.map((r) => ({
@@ -41,7 +46,12 @@ async function listCertsUncached(field?: string) {
     questionCount: r.writtenCount + r.practicalCount,
   }));
 }
-export const listCerts = cached(listCertsUncached, "listCerts", [CACHE_TAGS.certs, CACHE_TAGS.questions]);
+const listAllCerts = cached(listAllCertsUncached, "listAllCerts", [CACHE_TAGS.certs, CACHE_TAGS.questions]);
+
+export async function listCerts(field?: string) {
+  const all = await listAllCerts();
+  return field ? all.filter((c) => c.field === field) : all;
+}
 
 async function listFieldsUncached(): Promise<string[]> {
   const db = await getDb();
@@ -53,12 +63,10 @@ async function listFieldsUncached(): Promise<string[]> {
 }
 export const listFields = cached(listFieldsUncached, "listFields", [CACHE_TAGS.certs]);
 
-async function getCertBySlugUncached(slug: string) {
-  const db = await getDb();
-  const [cert] = await db.select().from(certifications).where(eq(certifications.slug, slug));
-  return cert ?? null;
+/** 없는 slug(스캐너·오타 URL)도 DB 를 조회하지 않도록 캐시된 전체 목록에서 찾는다. */
+export async function getCertBySlug(slug: string) {
+  return (await listAllCerts()).find((c) => c.slug === slug) ?? null;
 }
-export const getCertBySlug = cached(getCertBySlugUncached, "getCertBySlug", [CACHE_TAGS.certs]);
 
 /** 로그인 없이 공개하는 예제 문항 (자체 작성 필기 문항만, 과목별로 고르게) */
 export const OWN_QUESTION_SOURCE = "AI 작성 문제";
@@ -102,7 +110,7 @@ async function getSchedulesForCertUncached(certId: number) {
 }
 export const getSchedulesForCert = cached(getSchedulesForCertUncached, "getSchedulesForCert", [CACHE_TAGS.schedules]);
 
-async function listSchedulesWithCertUncached(field?: string) {
+async function listAllSchedulesWithCertUncached() {
   const db = await getDb();
   return db
     .select({
@@ -118,10 +126,17 @@ async function listSchedulesWithCertUncached(field?: string) {
     })
     .from(schedules)
     .innerJoin(certifications, eq(schedules.certId, certifications.id))
-    .where(field ? eq(certifications.field, field) : undefined)
     .orderBy(asc(sql`coalesce(${schedules.regStart}, ${schedules.examStart}, ${schedules.resultDate})`));
 }
-export const listSchedulesWithCert = cached(listSchedulesWithCertUncached, "listSchedulesWithCert", [CACHE_TAGS.schedules, CACHE_TAGS.certs]);
+const listAllSchedulesWithCert = cached(listAllSchedulesWithCertUncached, "listAllSchedulesWithCert", [
+  CACHE_TAGS.schedules,
+  CACHE_TAGS.certs,
+]);
+
+export async function listSchedulesWithCert(field?: string) {
+  const all = await listAllSchedulesWithCert();
+  return field ? all.filter((r) => r.cert.field === field) : all;
+}
 
 async function getQuestionSubjectsUncached(certId: number, type?: ExamType) {
   const db = await getDb();
@@ -183,8 +198,11 @@ export async function getAttempt(id: number, userId: number) {
   return row ?? null;
 }
 
-/** 사용자가 푼 모든 응답을 시간순으로 모아 문제별 최신 상태 계산 */
-async function latestAnswerStates(userId: number) {
+/**
+ * 사용자가 푼 모든 응답을 시간순으로 모아 문제별 최신 상태 계산
+ * (요청 단위 캐시: /history 에서 오답노트·진도율이 함께 호출해도 한 번만 조회)
+ */
+const latestAnswerStates = cache(async (userId: number) => {
   const db = await getDb();
   const rows = await db
     .select({ answers: attempts.answers })
@@ -208,6 +226,21 @@ async function latestAnswerStates(userId: number) {
     }
   }
   return latest;
+});
+
+/** 특정 자격증·유형에서 가장 최근 응답이 오답인 문항 ID (모의고사 화면용, 문항 본문은 읽지 않음) */
+export async function getWrongQuestionIds(userId: number, certId: number, type: ExamType) {
+  const latest = await latestAnswerStates(userId);
+  const wrongIds = [...latest.entries()].filter(([, v]) => !v.correct).map(([id]) => id);
+  if (!wrongIds.length) return [];
+
+  const db = await getDb();
+  const rows = await db
+    .select({ id: questions.id })
+    .from(questions)
+    .where(and(inArray(questions.id, wrongIds), eq(questions.certId, certId), eq(questions.type, type), activeQuestion))
+    .orderBy(asc(questions.id));
+  return rows.map((r) => r.id);
 }
 
 /** 오답노트: 가장 최근 응답이 오답인 문제 목록 */

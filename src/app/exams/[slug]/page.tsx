@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EXAM_TYPE_LABEL, type ExamType } from "@/db/schema";
-import { getCertBySlug, getQuestionSources, getQuestionSubjects, getWrongNotes } from "@/lib/queries";
+import { getCertBySlug, getQuestionSources, getQuestionSubjects, getWrongQuestionIds } from "@/lib/queries";
 import { requireUser } from "@/lib/auth";
 import { ExamRunner } from "@/components/exam-runner";
 
@@ -31,7 +31,7 @@ export default async function ExamPage(props: PageProps<"/exams/[slug]">) {
   const subjects = allSubjects.filter((s) => s.type === type).map(({ subject, count }) => ({ subject, count }));
 
   const sources = await getQuestionSources(cert.id, type);
-  const wrongIds = (await getWrongNotes(user.id)).filter((n) => n.certId === cert.id && n.type === type).map((n) => n.id);
+  const wrongIds = await getWrongQuestionIds(user.id, cert.id, type);
 
   return (
     <div className="mx-auto max-w-3xl">
