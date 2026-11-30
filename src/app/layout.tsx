@@ -26,7 +26,13 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const dbMissing = missingDbOnVercel();
-  const user = dbMissing ? null : await getCurrentUser();
+  // 로그인 확인이 실패해도(DB 장애) 사이트 전체가 깨지지 않도록 비로그인으로 표시한다.
+  const user = dbMissing
+    ? null
+    : await getCurrentUser().catch((e) => {
+        console.error("layout: 로그인 사용자 조회 실패", e);
+        return null;
+      });
   return (
     <html lang="ko" className="h-full antialiased">
       <head>

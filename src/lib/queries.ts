@@ -1,10 +1,27 @@
 import "server-only";
+import { unstable_cache } from "next/cache";
 import { and, asc, desc, eq, inArray, sql } from "drizzle-orm";
 import { getDb } from "@/db";
 import { attempts, certifications, questions, schedules, type ExamType } from "@/db/schema";
 import { activeQuestion } from "@/lib/question-filter";
 
-export async function listCerts(field?: string) {
+/**
+ * 공개 데이터(자격증·일정·문항 목록) 캐시
+ * - 이 데이터는 관리자가 수정할 때만 바뀌므로 매 요청 DB 를 조회하지 않는다.
+ *   (방문자·검색 봇 요청마다 DB 를 깨우면 Neon 무료 한도를 빠르게 소진한다)
+ * - 관리자 액션에서 revalidateTag(CACHE_TAGS.x) 로 즉시 무효화하고,
+ *   혹시 모를 누락에 대비해 하루마다 다시 조회한다.
+ * - 로그인 사용자별 데이터(응시 기록, 오답노트)는 캐시하지 않는다.
+ * - unstable_cache 는 결과를 JSON 으로 저장하므로 Date 컬럼이 없는 조회에만 쓴다.
+ */
+export const CACHE_TAGS = { certs: "certs", schedules: "schedules", questions: "questions" } as const;
+const PUBLIC_REVALIDATE = 86400;
+
+function cached<A extends unknown[], R>(fn: (...args: A) => Promise<R>, key: string, tags: string[]) {
+  return unstable_cache(fn, [key], { tags, revalidate: PUBLIC_REVALIDATE });
+}
+
+async function listCertsUncached(field?: string) {
   const db = await getDb();
   const rows = await db
     .select({
@@ -24,8 +41,9 @@ export async function listCerts(field?: string) {
     questionCount: r.writtenCount + r.practicalCount,
   }));
 }
+export const listCerts = cached(listCertsUncached, "listCerts", [CACHE_TAGS.certs, CACHE_TAGS.questions]);
 
-export async function listFields(): Promise<string[]> {
+async function listFieldsUncached(): Promise<string[]> {
   const db = await getDb();
   const rows = await db
     .selectDistinct({ field: certifications.field })
@@ -33,16 +51,18 @@ export async function listFields(): Promise<string[]> {
     .orderBy(asc(certifications.field));
   return rows.map((r) => r.field);
 }
+export const listFields = cached(listFieldsUncached, "listFields", [CACHE_TAGS.certs]);
 
-export async function getCertBySlug(slug: string) {
+async function getCertBySlugUncached(slug: string) {
   const db = await getDb();
   const [cert] = await db.select().from(certifications).where(eq(certifications.slug, slug));
   return cert ?? null;
 }
+export const getCertBySlug = cached(getCertBySlugUncached, "getCertBySlug", [CACHE_TAGS.certs]);
 
 /** 로그인 없이 공개하는 예제 문항 (자체 작성 필기 문항만, 과목별로 고르게) */
 export const OWN_QUESTION_SOURCE = "AI 작성 문제";
-export async function getSampleQuestions(certId: number, limit = 5) {
+async function getSampleQuestionsUncached(certId: number, limit = 5) {
   const db = await getDb();
   const rows = await db
     .select({
@@ -70,8 +90,9 @@ export async function getSampleQuestions(certId: number, limit = 5) {
   }
   return picked;
 }
+export const getSampleQuestions = cached(getSampleQuestionsUncached, "getSampleQuestions", [CACHE_TAGS.questions]);
 
-export async function getSchedulesForCert(certId: number) {
+async function getSchedulesForCertUncached(certId: number) {
   const db = await getDb();
   return db
     .select()
@@ -79,8 +100,9 @@ export async function getSchedulesForCert(certId: number) {
     .where(eq(schedules.certId, certId))
     .orderBy(desc(schedules.year), asc(sql`coalesce(${schedules.regStart}, ${schedules.examStart})`));
 }
+export const getSchedulesForCert = cached(getSchedulesForCertUncached, "getSchedulesForCert", [CACHE_TAGS.schedules]);
 
-export async function listSchedulesWithCert(field?: string) {
+async function listSchedulesWithCertUncached(field?: string) {
   const db = await getDb();
   return db
     .select({
@@ -99,8 +121,9 @@ export async function listSchedulesWithCert(field?: string) {
     .where(field ? eq(certifications.field, field) : undefined)
     .orderBy(asc(sql`coalesce(${schedules.regStart}, ${schedules.examStart}, ${schedules.resultDate})`));
 }
+export const listSchedulesWithCert = cached(listSchedulesWithCertUncached, "listSchedulesWithCert", [CACHE_TAGS.schedules, CACHE_TAGS.certs]);
 
-export async function getQuestionSubjects(certId: number, type?: ExamType) {
+async function getQuestionSubjectsUncached(certId: number, type?: ExamType) {
   const db = await getDb();
   return db
     .select({ subject: questions.subject, type: questions.type, count: sql<number>`count(*)::int` })
@@ -109,8 +132,9 @@ export async function getQuestionSubjects(certId: number, type?: ExamType) {
     .groupBy(questions.subject, questions.type)
     .orderBy(asc(questions.subject));
 }
+export const getQuestionSubjects = cached(getQuestionSubjectsUncached, "getQuestionSubjects", [CACHE_TAGS.questions]);
 
-export async function getQuestionSources(certId: number, type: ExamType) {
+async function getQuestionSourcesUncached(certId: number, type: ExamType) {
   const db = await getDb();
   return db
     .select({ source: questions.source, count: sql<number>`count(*)::int` })
@@ -119,6 +143,7 @@ export async function getQuestionSources(certId: number, type: ExamType) {
     .groupBy(questions.source)
     .orderBy(asc(questions.source));
 }
+export const getQuestionSources = cached(getQuestionSourcesUncached, "getQuestionSources", [CACHE_TAGS.questions]);
 
 export async function getQuestionsByIds(ids: number[]) {
   if (!ids.length) return [];

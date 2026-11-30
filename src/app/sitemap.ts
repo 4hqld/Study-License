@@ -32,7 +32,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   if (missingDbOnVercel()) return pages;
 
-  const certs = await listCerts();
+  // DB 장애(예: 사용량 한도 초과) 중에도 사이트맵은 고정 페이지만으로 200 응답한다.
+  const certs = await listCerts().catch((e) => {
+    console.error("sitemap: 자격증 목록 조회 실패", e);
+    return [];
+  });
   return [
     ...pages,
     ...certs.map((c) => ({

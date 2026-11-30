@@ -1,7 +1,8 @@
 "use server";
 
 import { and, eq, ne } from "drizzle-orm";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { CACHE_TAGS } from "@/lib/queries";
 import { getDb } from "@/db";
 import { certifications, questions, schedules } from "@/db/schema";
 import { requireAdmin } from "@/lib/auth";
@@ -43,7 +44,7 @@ export async function createScheduleAction(_prev: FormState, fd: FormData): Prom
   }
   const db = await getDb();
   await db.insert(schedules).values(values);
-  revalidatePath("/", "layout");
+  refreshPublicData();
   return { ok: true, message: "일정을 추가했습니다." };
 }
 
@@ -52,7 +53,7 @@ export async function deleteScheduleAction(fd: FormData) {
   const id = Number(fd.get("id"));
   const db = await getDb();
   await db.delete(schedules).where(eq(schedules.id, id));
-  revalidatePath("/", "layout");
+  refreshPublicData();
 }
 
 export async function createQuestionAction(_prev: FormState, fd: FormData): Promise<FormState> {
@@ -84,7 +85,7 @@ export async function createQuestionAction(_prev: FormState, fd: FormData): Prom
       .filter(Boolean);
     await db.insert(questions).values({ certId, type, subject, question, code, source, answerText, acceptedAnswers, explanation });
   }
-  revalidatePath("/", "layout");
+  refreshPublicData();
   return { ok: true, message: "문제를 추가했습니다." };
 }
 
@@ -93,7 +94,7 @@ export async function deleteQuestionAction(fd: FormData) {
   const id = Number(fd.get("id"));
   const db = await getDb();
   await db.delete(questions).where(eq(questions.id, id));
-  revalidatePath("/", "layout");
+  refreshPublicData();
 }
 
 /** 자격증 추가·수정 폼 값 검증 및 변환 */
@@ -134,7 +135,7 @@ export async function createCertAction(_prev: FormState, fd: FormData): Promise<
     .where(eq(certifications.slug, parsed.values.slug));
   if (dup) return { error: "이미 존재하는 슬러그입니다." };
   await db.insert(certifications).values(parsed.values);
-  revalidatePath("/", "layout");
+  refreshPublicData();
   return { ok: true, message: "자격증을 추가했습니다." };
 }
 
@@ -156,7 +157,7 @@ export async function updateCertAction(_prev: FormState, fd: FormData): Promise<
     .where(eq(certifications.id, id))
     .returning({ id: certifications.id });
   if (!res.length) return { error: "자격증을 찾을 수 없습니다. 이미 삭제되었을 수 있습니다." };
-  revalidatePath("/", "layout");
+  refreshPublicData();
   return { ok: true, message: "자격증 정보를 저장했습니다." };
 }
 
@@ -165,5 +166,15 @@ export async function deleteCertAction(fd: FormData) {
   const id = Number(fd.get("id"));
   const db = await getDb();
   await db.delete(certifications).where(eq(certifications.id, id));
+  refreshPublicData();
+}
+
+/**
+ * 공개 데이터 캐시(src/lib/queries.ts) 를 즉시 만료시키고 페이지를 다시 그린다.
+ * - 자격증 삭제는 일정·문항까지 함께 지우므로(cascade) 태그를 나누지 않고 모두 만료한다.
+ * - 관리자가 저장 직후 바뀐 내용을 바로 확인할 수 있도록 stale 응답 없이 만료한다.
+ */
+function refreshPublicData() {
+  for (const tag of Object.values(CACHE_TAGS)) revalidateTag(tag, { expire: 0 });
   revalidatePath("/", "layout");
 }

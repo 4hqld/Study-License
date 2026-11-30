@@ -18,7 +18,13 @@ function rfc822(d: string): string {
 export async function GET() {
   const base = siteUrl();
   const today = todayKST();
-  const rows = missingDbOnVercel() ? [] : await listSchedulesWithCert();
+  // DB 장애 중에는 빈 피드로 응답한다 (500 대신).
+  const rows = missingDbOnVercel()
+    ? []
+    : await listSchedulesWithCert().catch((e) => {
+        console.error("rss: 일정 조회 실패", e);
+        return [];
+      });
 
   const items = rows
     .filter((r) => scheduleStatus(r.schedule, today) !== "종료")
