@@ -8,12 +8,15 @@ const LINKS = [
   { href: "/schedule", label: "시험일정" },
   { href: "/exams", label: "모의고사" },
   { href: "/guides", label: "가이드" },
-  { href: "/history", label: "대시보드" },
 ];
 
-export function NavLinks({ isAdmin }: { isAdmin: boolean }) {
+/** 로그인한 사용자에게만 보이는 메뉴 (비로그인 시 /history 는 로그인 페이지로 보내기만 하므로 숨긴다) */
+const USER_LINKS = [{ href: "/history", label: "대시보드" }];
+const ADMIN_LINKS = [{ href: "/admin", label: "관리자" }];
+
+export function NavLinks({ isLoggedIn, isAdmin }: { isLoggedIn: boolean; isAdmin: boolean }) {
   const pathname = usePathname();
-  const links = isAdmin ? [...LINKS, { href: "/admin", label: "관리자" }] : LINKS;
+  const links = [...LINKS, ...(isLoggedIn ? USER_LINKS : []), ...(isAdmin ? ADMIN_LINKS : [])];
   return (
     <nav className="flex flex-1 items-center gap-1 overflow-x-auto text-sm">
       {links.map((l) => {

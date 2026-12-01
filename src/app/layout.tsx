@@ -64,7 +64,7 @@ gtag('js', new Date());`,
                 Study <span className="text-primary">License</span>
               </span>
             </Link>
-            <NavLinks isAdmin={!!user?.isAdmin} />
+            <NavLinks isLoggedIn={!!user} isAdmin={!!user?.isAdmin} />
             <UserMenu user={user} />
           </div>
         </header>
