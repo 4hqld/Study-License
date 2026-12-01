@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LogoMark } from "@/components/logo";
 import { NavLinks } from "@/components/nav-links";
+import { unstable_rethrow } from "next/navigation";
 import { missingDbOnVercel } from "@/db/env";
 import { getCurrentUser } from "@/lib/auth";
 import { logoutAction } from "@/app/login/actions";
@@ -30,6 +31,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const user = dbMissing
     ? null
     : await getCurrentUser().catch((e) => {
+        // cookies() 가 던지는 Next.js 내부 신호(동적 렌더링 감지 등)는 가로채지 않고 그대로 넘긴다.
+        unstable_rethrow(e);
         console.error("layout: 로그인 사용자 조회 실패", e);
         return null;
       });
