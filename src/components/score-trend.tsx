@@ -47,7 +47,7 @@ export function ScoreTrend({ points }: { points: Point[] }) {
 
       <div className="flex gap-2">
         {/* y축 눈금 */}
-        <div className="relative w-7 shrink-0 text-right text-[10px] text-muted" style={{ height: H }}>
+        <div className="relative w-7 shrink-0 text-right text-[0.625rem] text-muted" style={{ height: H }}>
           {[100, 60, 0].map((v) => (
             <span key={v} className="absolute right-0 -translate-y-1/2" style={{ top: H - (v / 100) * H }}>
               {v}
@@ -91,7 +91,7 @@ export function ScoreTrend({ points }: { points: Point[] }) {
           </div>
         </div>
       </div>
-      <p className="mt-2 pl-9 text-[11px] text-muted">최근 {points.length}회 · 막대를 누르면 결과 상세로 이동합니다.</p>
+      <p className="mt-2 pl-9 text-[0.6875rem] text-muted">최근 {points.length}회 · 막대를 누르면 결과 상세로 이동합니다.</p>
     </div>
   );
 }

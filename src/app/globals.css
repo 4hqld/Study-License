@@ -49,6 +49,16 @@
   --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 
+/*
+ * 기준 글자 크기 105% (16px → 16.8px).
+ * Tailwind 의 글자 크기·여백은 rem 기준이라 화면 전체가 브라우저 105% 확대와 비슷하게 함께 커진다.
+ * px 로 고정한 값은 커지지 않으므로 글자 크기·위치는 rem 으로 쓴다 (예: text-[0.6875rem] = 11px).
+ * 사용자가 브라우저 기본 글자 크기를 바꿨다면 그 값의 105% 가 된다.
+ */
+html {
+  font-size: 105%;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);

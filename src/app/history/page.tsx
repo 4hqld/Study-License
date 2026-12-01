@@ -109,7 +109,7 @@ export default async function DashboardPage(props: PageProps<"/history">) {
                         style={{ width: `${pct}%` }}
                       />
                     </div>
-                    {tp.solved > 0 && <p className="mt-1 text-[11px] text-muted">최근 응답 기준 정답률 {acc}%</p>}
+                    {tp.solved > 0 && <p className="mt-1 text-[0.6875rem] text-muted">최근 응답 기준 정답률 {acc}%</p>}
                   </Link>
                 );
               })}
@@ -157,7 +157,7 @@ export default async function DashboardPage(props: PageProps<"/history">) {
                   <div className="min-w-0 flex-1">
                     <p className="flex items-center gap-2 truncate font-semibold">
                       <span
-                        className={`rounded px-1.5 py-0.5 text-[11px] font-semibold text-zinc-950 ${
+                        className={`rounded px-1.5 py-0.5 text-[0.6875rem] font-semibold text-zinc-950 ${
                           a.type === "written" ? "bg-series-written" : "bg-series-practical"
                         }`}
                       >

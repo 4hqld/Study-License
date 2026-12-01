@@ -112,7 +112,7 @@ export function ScheduleTable({
                 )}
                 <td className="whitespace-nowrap px-4 py-3">
                   {s.year} {s.round} {s.stage !== "단일" && <span className="text-muted">{s.stage}</span>}
-                  {s.note && <p className="mt-0.5 text-[11px] text-muted">{s.note}</p>}
+                  {s.note && <p className="mt-0.5 text-[0.6875rem] text-muted">{s.note}</p>}
                 </td>
                 <td className="px-4 py-3">
                   <StatusBadge schedule={s} />

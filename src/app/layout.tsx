@@ -133,7 +133,7 @@ function UserMenu({ user }: { user: Awaited<ReturnType<typeof getCurrentUser>> }
     <div className="flex shrink-0 items-center gap-2 text-sm">
       <span className="hidden text-right leading-tight sm:block">
         <span className="block font-semibold">{user.name} 님</span>
-        <span className="block text-[11px] text-muted">
+        <span className="block text-[0.6875rem] text-muted">
           @{user.username}
           {user.isAdmin && " · 관리자"}
         </span>

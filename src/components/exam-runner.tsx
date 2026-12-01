@@ -239,7 +239,7 @@ export function ExamRunner({ slug, type, subjects, sources, total, wrongIds, ini
 
   return (
     <div className="space-y-4">
-      <div className="card sticky top-[61px] z-10 flex items-center gap-4 p-3 text-sm">
+      <div className="card sticky top-[3.8125rem] z-10 flex items-center gap-4 p-3 text-sm">
         <span className="font-semibold">
           {idx + 1} / {questions.length}
         </span>
@@ -262,7 +262,7 @@ export function ExamRunner({ slug, type, subjects, sources, total, wrongIds, ini
           <QuestionText text={`${idx + 1}. ${q.question}`} />
         </h2>
         {q.code && (
-          <pre className="mt-4 overflow-x-auto rounded-xl bg-zinc-900 p-4 text-[13px] leading-relaxed text-zinc-100">
+          <pre className="mt-4 overflow-x-auto rounded-xl bg-zinc-900 p-4 text-[0.8125rem] leading-relaxed text-zinc-100">
             <code>{q.code}</code>
           </pre>
         )}

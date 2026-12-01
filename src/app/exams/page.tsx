@@ -51,7 +51,7 @@ function TypeButton({ href, label, sub, count }: { href: string; label: string; 
   return (
     <Link href={href} className="rounded-xl border border-border px-3 py-2.5 text-center transition hover:border-primary hover:bg-primary-soft">
       <span className="block text-sm font-bold">{label}</span>
-      <span className="block text-[11px] text-muted">
+      <span className="block text-[0.6875rem] text-muted">
         {sub} · {count}문항
       </span>
     </Link>

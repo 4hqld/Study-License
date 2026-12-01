@@ -46,7 +46,7 @@ export function QuestionReview({
       </summary>
 
       {q.code && (
-        <pre className="mt-4 overflow-x-auto rounded-xl bg-zinc-900 p-4 text-[13px] leading-relaxed text-zinc-100">
+        <pre className="mt-4 overflow-x-auto rounded-xl bg-zinc-900 p-4 text-[0.8125rem] leading-relaxed text-zinc-100">
           <code>{q.code}</code>
         </pre>
       )}

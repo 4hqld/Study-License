@@ -172,13 +172,13 @@ function CalendarView({ rows, month, field, today }: { rows: Rows; month: string
                         <Link
                           href={`/certs/${e.certSlug}`}
                           title={`${e.title} ${e.kind}`}
-                          className={`block truncate rounded px-1 py-0.5 text-[11px] font-medium ${KIND_STYLE[e.kind]}`}
+                          className={`block truncate rounded px-1 py-0.5 text-[0.6875rem] font-medium ${KIND_STYLE[e.kind]}`}
                         >
                           {e.kind} {e.title}
                         </Link>
                       </li>
                     ))}
-                    {evs.length > 4 && <li className="text-[11px] text-muted">+{evs.length - 4}건</li>}
+                    {evs.length > 4 && <li className="text-[0.6875rem] text-muted">+{evs.length - 4}건</li>}
                   </ul>
                 </>
               )}

@@ -32,7 +32,7 @@ function Field(props: React.InputHTMLAttributes<HTMLInputElement> & { label: str
     <label className="block">
       <span className="label">{label}</span>
       <input className="input py-2.5" {...rest} />
-      {hint && <span className="mt-1 block text-[11px] text-muted">{hint}</span>}
+      {hint && <span className="mt-1 block text-[0.6875rem] text-muted">{hint}</span>}
     </label>
   );
 }
@@ -75,7 +75,7 @@ function SignupForm({ next }: { next: string }) {
         <input type="checkbox" name="age14" required className="mt-0.5" />
         <span>만 14세 이상입니다.</span>
       </label>
-      <p className="text-[11px] leading-relaxed text-muted">
+      <p className="text-[0.6875rem] leading-relaxed text-muted">
         입력한 정보는 회원 관리와 학습 기록 제공에만 쓰이며 탈퇴 시 파기됩니다. 가입하면{" "}
         <Link href="/terms" target="_blank" className="text-primary underline">
           이용약관
