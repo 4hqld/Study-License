@@ -2,14 +2,18 @@ import Link from "next/link";
 import { listCerts, listSchedulesWithCert } from "@/lib/queries";
 import { dday, fmtRange, nextMilestone, scheduleAction, scheduleStatus, todayKST, diffDays } from "@/lib/dates";
 import { CertCard, StatusBadge } from "@/components/ui";
+import { cookies } from "next/headers";
 import { listGuides } from "@/lib/guides";
+import { activeNotice, NOTICE_COOKIE } from "@/lib/notice";
+import { SiteNoticeBanner } from "@/components/site-notice";
 
 export const dynamic = "force-dynamic";
 
 export default async function Home(props: PageProps<"/">) {
   const { withdrawn } = await props.searchParams;
-  const [certs, rows] = await Promise.all([listCerts(), listSchedulesWithCert()]);
+  const [certs, rows, cookieStore] = await Promise.all([listCerts(), listSchedulesWithCert(), cookies()]);
   const today = todayKST();
+  const notice = activeNotice(today, cookieStore.get(NOTICE_COOKIE)?.value);
 
   const upcoming = rows
     .map((r) => {
@@ -33,28 +37,31 @@ export default async function Home(props: PageProps<"/">) {
           회원 탈퇴가 완료되었습니다. 회원정보와 응시 기록은 모두 삭제되었습니다.
         </p>
       )}
-      <section className="card relative overflow-hidden p-8 sm:p-10">
-        <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-primary-soft" aria-hidden />
-        <div className="relative max-w-2xl">
-          <p className="text-sm font-semibold text-primary">IT 자격증 준비의 시작</p>
-          <h1 className="mt-2 text-3xl font-bold leading-tight sm:text-4xl">
-            일정 확인부터 모의고사까지,
-            <br />한 곳에서 준비하세요
-          </h1>
-          <p className="mt-3 text-muted">
-            정보처리기사, SQLD, ADsP, 리눅스마스터 등 주요 IT 자격증의 시험 정보와 접수 일정을 확인하고, 모의고사와
-            오답노트로 실력을 점검할 수 있습니다.
-          </p>
-          <div className="mt-6 flex flex-wrap gap-2">
-            <Link href="/exams" className="btn-primary">
-              모의고사 풀기
-            </Link>
-            <Link href="/schedule" className="btn-ghost">
-              시험 일정 보기
-            </Link>
+      <div className="space-y-4">
+        {notice && <SiteNoticeBanner notice={notice} />}
+        <section className="card relative overflow-hidden p-8 sm:p-10">
+          <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-primary-soft" aria-hidden />
+          <div className="relative max-w-2xl">
+            <p className="text-sm font-semibold text-primary">IT 자격증 준비의 시작</p>
+            <h1 className="mt-2 text-3xl font-bold leading-tight sm:text-4xl">
+              일정 확인부터 모의고사까지,
+              <br />한 곳에서 준비하세요
+            </h1>
+            <p className="mt-3 text-muted">
+              정보처리기사, SQLD, ADsP, 리눅스마스터 등 주요 IT 자격증의 시험 정보와 접수 일정을 확인하고, 모의고사와
+              오답노트로 실력을 점검할 수 있습니다.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              <Link href="/exams" className="btn-primary">
+                모의고사 풀기
+              </Link>
+              <Link href="/schedule" className="btn-ghost">
+                시험 일정 보기
+              </Link>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       {openNow.length > 0 && (
         <section className="rounded-2xl border border-emerald-300 bg-emerald-50 p-5 dark:border-emerald-900 dark:bg-emerald-950/40">

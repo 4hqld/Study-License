@@ -48,6 +48,13 @@ export default function CookiesPage() {
                 "로그인 시 삭제",
                 SITE_NAME,
               ],
+              [
+                <code key="c">sl_notice</code>,
+                "기능",
+                "홈 화면 공지 배너를 닫았다는 표시 (닫은 공지의 번호만 담김)",
+                "1일",
+                SITE_NAME,
+              ],
             ]}
           />
           <p>

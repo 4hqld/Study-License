@@ -128,6 +128,18 @@ export default async function CertDetailPage(props: PageProps<"/certs/[slug]">) 
             에서 확인하세요.
           </p>
         )}
+        {cert.issuer.includes("한국산업인력공단") && (
+          <p className="mt-3 rounded-xl bg-amber-50 px-4 py-3 text-sm dark:bg-amber-950/40">
+            <strong className="font-semibold">2026. 11. 21.부터 부정행위 예방 조치 강화</strong>
+            <span className="text-muted">
+              {" "}
+              · 가리개 착용, 금속탐지기 점검, 시험 중 휴대전화가 울리면 시험 무효 처리.{" "}
+            </span>
+            <Link href="/guides/exam-cheating-prevention-2026" className="whitespace-nowrap font-semibold text-primary hover:underline">
+              자세히 보기 →
+            </Link>
+          </p>
+        )}
       </section>
 
       {samples.length > 0 && (
