@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { fmtGuideDate, getGuide, GUIDES, listGuides, type GuideBlock } from "@/lib/guides";
 import { SITE_NAME } from "@/lib/site";
+import { gowunBatang } from "@/lib/fonts";
 
 export function generateStaticParams() {
   return GUIDES.map((g) => ({ slug: g.slug }));
@@ -33,7 +34,7 @@ export default async function GuidePage(props: PageProps<"/guides/[slug]">) {
         ← 학습 가이드
       </Link>
       <p className="mt-4 text-sm font-semibold text-primary">{g.category}</p>
-      <h1 className="mt-1 text-2xl font-bold leading-snug sm:text-3xl">{g.title}</h1>
+      <h1 className={`${gowunBatang.className} mt-1 text-2xl font-bold leading-snug sm:text-3xl`}>{g.title}</h1>
       <p className="mt-2 text-sm text-muted">
         {SITE_NAME} 운영자 · <time dateTime={g.published}>{fmtGuideDate(g.published)}</time> 작성
         {g.updated !== g.published && (
@@ -65,7 +66,7 @@ export default async function GuidePage(props: PageProps<"/guides/[slug]">) {
             {others.map((o) => (
               <li key={o.slug}>
                 <Link href={`/guides/${o.slug}`} className="card block p-4 transition hover:border-primary">
-                  <span className="font-semibold">{o.title}</span>
+                  <span className={`${gowunBatang.className} font-bold`}>{o.title}</span>
                   <span className="mt-1 block text-sm text-muted">{o.description}</span>
                 </Link>
               </li>
@@ -80,7 +81,7 @@ export default async function GuidePage(props: PageProps<"/guides/[slug]">) {
 function Block({ block: b }: { block: GuideBlock }) {
   switch (b.type) {
     case "h":
-      return <h2 className="pt-3 text-lg font-bold">{b.text}</h2>;
+      return <h2 className={`${gowunBatang.className} pt-3 text-lg font-bold`}>{b.text}</h2>;
     case "p":
       return <p>{b.text}</p>;
     case "ul":
