@@ -7,6 +7,7 @@ import { missingDbOnVercel } from "@/db/env";
 import { getCurrentUser } from "@/lib/auth";
 import { logoutAction } from "@/app/login/actions";
 import { SITE_DESCRIPTION, SITE_NAME, siteUrl } from "@/lib/site";
+import "./pretendard.css";
 import { plexMono, plexSans } from "@/lib/fonts";
 import "./globals.css";
 
@@ -59,7 +60,7 @@ gtag('js', new Date());`,
           <div className="mx-auto flex max-w-6xl items-center gap-4 px-4 py-3">
             <Link href="/" className="flex items-center gap-2 font-bold" aria-label={SITE_NAME}>
               <LogoMark className="h-8 w-8 shrink-0" />
-              <span className="hidden sm:inline">
+              <span className="hidden font-display sm:inline">
                 Study <span className="text-primary">License</span>
               </span>
             </Link>

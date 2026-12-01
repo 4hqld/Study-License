@@ -37,8 +37,15 @@
   --color-primary-soft: var(--primary-soft);
   --color-series-written: var(--series-written);
   --color-series-practical: var(--series-practical);
-  /* IBM Plex (src/lib/fonts.ts). 글꼴 로딩 전·실패 시 시스템 고딕/고정폭으로 대체 */
-  --font-sans: var(--font-plex-sans), -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  /*
+   * 글꼴 역할 (src/lib/fonts.ts)
+   * - sans: 본문·UI·작은 글씨. Pretendard (작은 크기에서도 또렷함)
+   * - display: 제목(h1~h4)·로고. IBM Plex Sans KR (IT 느낌). 16px 이상에서만 쓴다.
+   *   Plex 한글은 12px 이하에서 윈도우 저해상도 화면에 거칠게 그려지므로 본문에는 쓰지 않는다.
+   * - mono: 코드. IBM Plex Mono
+   */
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-display: var(--font-plex-sans), "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 
@@ -47,6 +54,16 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   word-break: keep-all;
+}
+
+/* 제목은 Plex. base 레이어에 두어 font-sans 같은 Tailwind 클래스로 개별 해제할 수 있다. */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
 }
 
 @utility card {

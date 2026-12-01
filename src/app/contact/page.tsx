@@ -42,7 +42,7 @@ export default function ContactPage() {
       <p className="mt-2 text-muted">{SITE_NAME}에 대한 의견과 제보를 기다립니다.</p>
 
       <section className="card mt-6 p-6 sm:p-8">
-        <h2 className="text-sm font-semibold text-muted">이메일</h2>
+        <h2 className="font-sans text-sm font-semibold text-muted">이메일</h2>
         <p className="mt-1 select-all break-all text-xl font-bold text-primary">{CONTACT_EMAIL}</p>
         <p className="mt-3 text-sm text-muted">
           보통 3일(영업일 기준) 안에 답변드립니다. 개인정보 관련 요청은 「개인정보 보호법」에 따라 10일 이내에 처리
