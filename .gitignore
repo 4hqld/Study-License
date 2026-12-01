@@ -43,3 +43,6 @@ next-env.d.ts
 # local embedded postgres
 .pglite/
 !.env.example
+
+# 운영자 개인 참고 문서 (git 에 올리지 않음)
+all_information.md
