@@ -37,7 +37,9 @@
   --color-primary-soft: var(--primary-soft);
   --color-series-written: var(--series-written);
   --color-series-practical: var(--series-practical);
-  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  /* IBM Plex (src/lib/fonts.ts). 글꼴 로딩 전·실패 시 시스템 고딕/고정폭으로 대체 */
+  --font-sans: var(--font-plex-sans), -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 
 body {

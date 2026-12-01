@@ -169,8 +169,13 @@ export default function TermsPage() {
               서비스에 게시할 수 없습니다.
             </li>
             <li>
-              사이트는 글꼴 Pretendard(© Kil Hyung-jin,{" "}
-              <a href="/fonts/pretendard/OFL.txt" className="text-primary hover:underline">
+              사이트는 글꼴 IBM Plex Sans KR, IBM Plex Mono(© IBM Corp.,{" "}
+              <a
+                href="https://github.com/IBM/plex/blob/master/LICENSE.txt"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-primary hover:underline"
+              >
                 SIL Open Font License 1.1
               </a>
               )를 사용합니다.

@@ -7,7 +7,7 @@ import { missingDbOnVercel } from "@/db/env";
 import { getCurrentUser } from "@/lib/auth";
 import { logoutAction } from "@/app/login/actions";
 import { SITE_DESCRIPTION, SITE_NAME, siteUrl } from "@/lib/site";
-import "./pretendard.css";
+import { plexMono, plexSans } from "@/lib/fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -37,7 +37,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         return null;
       });
   return (
-    <html lang="ko" className="h-full antialiased">
+    <html lang="ko" className={`${plexSans.variable} ${plexMono.variable} h-full antialiased`}>
       <head>
         {/* Google 태그 (GTM-TPZGJWPK) */}
         <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TPZGJWPK" />
