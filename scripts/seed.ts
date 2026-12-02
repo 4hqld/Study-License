@@ -186,12 +186,8 @@ async function main() {
     let aiSynced = 0;
     let aiRemoved = 0;
     const aiRows = aiQuestions[info.slug] ?? [];
-    // externalId 가 NULL 인 직접 작성 문항은 notLike 결과가 NULL 이라 포함되지 않는다.
-    const isAiRow = and(
-      eq(questions.certId, row.id),
-      eq(questions.source, OWN_SOURCE),
-      notLike(questions.externalId, `${PAST_EXAM_ID_PREFIX}%`),
-    );
+    // AI 문항 = externalId 가 있고 기출 복원(itce:)이 아닌 문항. 직접 작성 문항(externalId NULL)은 notLike 결과가 NULL 이라 제외된다.
+    const isAiRow = and(eq(questions.certId, row.id), notLike(questions.externalId, `${PAST_EXAM_ID_PREFIX}%`));
     for (let i = 0; i < aiRows.length; i += 100) {
       const batch = aiRows.slice(i, i + 100).map((q) => ({ ...q, certId: row.id }));
       const res = await db
@@ -203,6 +199,7 @@ async function main() {
             (
               [
                 ["subject", "subject"],
+                ["source", "source"],
                 ["question", "question"],
                 ["code", "code"],
                 ["codeLanguage", "code_language"],

@@ -1,11 +1,16 @@
 /**
  * AI 생성 필기 문항 (scripts/data/ai/*.json) → questions 테이블 행 변환
  *
+ * 파일 이름: <자격증 접두사>-r<회차>-s<과목 번호>.json (예: eip27-r2-s1.json = 정보처리기사 2회 1과목)
+ *   회차는 출처에 붙는다: "AI 작성 문제 2회". 2회차부터 question_id 는 "-R<회차>-" 를 포함해야 한다 (예: EIP27-R2-S1-0001).
+ *   1회차 ID(EIP27-S1-0001)는 응시 기록이 문항을 가리키므로 바꾸지 않는다.
+ *
  * 파일 형식: 문항 생성 프롬프트의 JSON 출력 스키마 그대로
  *   { subject_number, subject_name, questions: [{ question_id, ..., options, answer_index, explanation: {...} }] }
  *
  * DB 매핑
  *   question_id                   → externalId (중복 가져오기 방지)
+ *   파일 이름의 회차              → source ("AI 작성 문제 N회")
  *   subject_name                  → subject (자격증 subjects 중 하나여야 함)
  *   question_text + context_box   → question (보기 박스는 "[보기]" 아래에 붙임)
  *   code_block                    → code, codeLanguage
@@ -41,6 +46,8 @@ type AiQuestionFile = {
   subject_name: string;
   questions: AiQuestion[];
 };
+
+const FILE_NAME = /^([a-z0-9]+)-r(\d+)-s(\d+)\.json$/;
 
 /** 파일 이름 접두사 → 자격증 slug */
 const FILE_PREFIX_TO_CERT: Record<string, string> = {
@@ -112,10 +119,20 @@ export function loadAiQuestions(subjectsBySlug: Record<string, string[]>): Recor
   const seen = new Map<string, string>();
   const files = readdirSync(AI_QUESTION_DIR).filter((f) => f.endsWith(".json")).sort();
   for (const f of files) {
-    const slug = FILE_PREFIX_TO_CERT[f.split("-")[0]];
+    const m = FILE_NAME.exec(f);
+    if (!m) throw new Error(`${f}: 파일 이름은 <접두사>-r<회차>-s<과목>.json 형식이어야 함 (예: eip27-r2-s1.json)`);
+    const [, prefix, roundStr, subjectNo] = m;
+    const slug = FILE_PREFIX_TO_CERT[prefix];
     if (!slug) throw new Error(`${f}: 파일 이름 접두사로 자격증을 알 수 없음 (${Object.keys(FILE_PREFIX_TO_CERT).join(", ")})`);
+    const round = Number(roundStr);
     const data = JSON.parse(readFileSync(join(AI_QUESTION_DIR, f), "utf8")) as AiQuestionFile;
     validate(f, data, subjectsBySlug[slug] ?? []);
+    if (data.subject_number !== Number(subjectNo)) throw new Error(`${f}: subject_number ${data.subject_number} 가 파일 이름의 과목 번호와 다름`);
+    if (round >= 2) {
+      const bad = data.questions.filter((q) => !q.question_id.includes(`-R${round}-`)).map((q) => q.question_id);
+      if (bad.length) throw new Error(`${f}: ${round}회차 question_id 는 "-R${round}-" 를 포함해야 함: ${bad.join(", ")}`);
+    }
+    const source = `${AI_SOURCE} ${round}회`;
     for (const q of data.questions) {
       const dup = seen.get(q.question_id);
       if (dup) throw new Error(`${f}: question_id ${q.question_id} 가 ${dup} 에도 있음`);
@@ -125,7 +142,7 @@ export function loadAiQuestions(subjectsBySlug: Record<string, string[]>): Recor
         externalId: q.question_id,
         type: "written",
         subject: data.subject_name,
-        source: AI_SOURCE,
+        source,
         question: buildQuestionText(q),
         code,
         codeLanguage: code ? (q.code_block?.language ?? null) : null,

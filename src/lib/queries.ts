@@ -1,7 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
-import { and, asc, desc, eq, inArray, sql } from "drizzle-orm";
+import { and, asc, desc, eq, inArray, like, sql } from "drizzle-orm";
 import { getDb } from "@/db";
 import { attempts, certifications, questions, schedules, type ExamType } from "@/db/schema";
 import { activeQuestion } from "@/lib/question-filter";
@@ -68,7 +68,7 @@ export async function getCertBySlug(slug: string) {
   return (await listAllCerts()).find((c) => c.slug === slug) ?? null;
 }
 
-/** 로그인 없이 공개하는 예제 문항 (자체 작성 필기 문항만, 과목별로 고르게) */
+/** 로그인 없이 공개하는 예제 문항 (자체 작성 필기 문항만, 과목별로 고르게). 출처가 "AI 작성 문제" 로 시작하면 회차 구분 없이 포함 */
 export const OWN_QUESTION_SOURCE = "AI 작성 문제";
 async function getSampleQuestionsUncached(certId: number, limit = 5) {
   const db = await getDb();
@@ -84,7 +84,7 @@ async function getSampleQuestionsUncached(certId: number, limit = 5) {
     })
     .from(questions)
     .where(
-      and(eq(questions.certId, certId), eq(questions.type, "written"), eq(questions.source, OWN_QUESTION_SOURCE)),
+      and(eq(questions.certId, certId), eq(questions.type, "written"), like(questions.source, `${OWN_QUESTION_SOURCE}%`)),
     )
     .orderBy(asc(questions.id));
   // 과목마다 한 문항씩 돌아가며 뽑아 특정 과목에 치우치지 않게 한다.
