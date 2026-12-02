@@ -28,6 +28,8 @@ type ImportRow = {
   explanation: string;
 };
 const OWN_SOURCE = AI_SOURCE;
+/** 시드 문항의 출처: 회차가 있으면 "AI 작성 문제 N회" (AI 문항 파일과 같은 규칙) */
+const roundSource = (round?: number) => (round ? `${OWN_SOURCE} ${round}회` : OWN_SOURCE);
 
 /**
  * 출제기준 개정으로 바뀐 필기 과목명 (자격증 slug → 이전 과목 → 새 과목).
@@ -133,7 +135,7 @@ async function main() {
     // 필기/실기 각각 비어있으면 추가
     let addedQ = 0;
     const byType = {
-      written: qs.map((q) => ({ ...q, type: "written" as const, source: OWN_SOURCE })),
+      written: qs.map(({ round, ...q }) => ({ ...q, type: "written" as const, source: roundSource(round) })),
       practical: (practicalSeeds[info.slug] ?? []).map((q) => ({ ...q, source: OWN_SOURCE })),
     };
     for (const [type, list] of Object.entries(byType) as [keyof typeof byType, (typeof byType)[keyof typeof byType]][]) {
@@ -162,23 +164,19 @@ async function main() {
         );
     }
 
-    // 시드 필기 문항의 과목이 바뀌었으면 DB 에도 반영 (예: 비용산정 → 2027 개정으로 소프트웨어 개발)
-    const seedSubject = new Map(byType.written.map((q) => [q.question, q.subject]));
-    if (seedSubject.size) {
+    // 시드 필기 문항의 과목·출처(회차)가 바뀌었으면 DB 에도 반영 (문항 본문으로 기존 행을 찾아 고치므로 응시 기록이 유지된다)
+    // 예: 비용산정 → 2027 개정으로 소프트웨어 개발, 정보처리기사 시드 문항 → 'AI 작성 문제 1회/2회'
+    const seedWant = new Map(byType.written.map((q) => [q.question, { subject: q.subject, source: q.source }]));
+    if (seedWant.size) {
       const own = await db
-        .select({ id: questions.id, question: questions.question, subject: questions.subject })
+        .select({ id: questions.id, question: questions.question, subject: questions.subject, source: questions.source })
         .from(questions)
-        .where(
-          and(
-            eq(questions.certId, row.id),
-            eq(questions.type, "written"),
-            eq(questions.source, OWN_SOURCE),
-            isNull(questions.externalId),
-          ),
-        );
+        .where(and(eq(questions.certId, row.id), eq(questions.type, "written"), isNull(questions.externalId)));
       for (const r of own) {
-        const want = seedSubject.get(r.question);
-        if (want && want !== r.subject) await db.update(questions).set({ subject: want }).where(eq(questions.id, r.id));
+        const want = seedWant.get(r.question);
+        if (want && (want.subject !== r.subject || want.source !== r.source)) {
+          await db.update(questions).set(want).where(eq(questions.id, r.id));
+        }
       }
     }
 
