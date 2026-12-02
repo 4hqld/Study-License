@@ -641,6 +641,70 @@
         ]
       },
       "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S2-0021",
+      "major_topic": "2. SQL 활용",
+      "minor_topic": "고급 SQL 작성",
+      "keyword_tag": "GROUP BY와 HAVING",
+      "difficulty": "MEDIUM",
+      "question_type": "SQL_QUERY",
+      "question_text": "다음 SALES 테이블에 아래 SQL 문을 실행했을 때 결과로 반환되는 행의 개수는?",
+      "context_box": "| REGION | AMOUNT |\n| --- | --- |\n| 동부 | 100 |\n| 동부 | 200 |\n| 서부 | 150 |\n| 남부 | 50 |\n| 남부 | 70 |\n| 남부 | 30 |\n| 북부 | 300 |",
+      "code_block": {
+        "language": "sql",
+        "code": "SELECT REGION, COUNT(*) AS CNT\nFROM SALES\nWHERE AMOUNT >= 50\nGROUP BY REGION\nHAVING SUM(AMOUNT) >= 150;"
+      },
+      "options": [
+        "1개",
+        "2개",
+        "3개",
+        "4개"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "WHERE 절이 그룹화 전에 행을 걸러 내고, HAVING 절은 그룹화 후 집계 결과로 그룹을 거릅니다. 조건을 만족하는 그룹은 동부·서부·북부 3개입니다.",
+        "correct_reason": "1) WHERE AMOUNT >= 50 으로 (남부, 30) 행이 먼저 제외됩니다. 2) 남은 행을 REGION 으로 묶으면 합계는 동부 300, 서부 150, 남부 120(50+70), 북부 300 입니다. 3) HAVING SUM(AMOUNT) >= 150 을 만족하는 그룹은 동부, 서부, 북부이므로 결과는 3개 행입니다.",
+        "wrong_reasons": [
+          "조건을 만족하는 그룹은 동부·서부·북부 3개이므로 1개가 아닙니다.",
+          "HAVING 조건을 SUM(AMOUNT) > 150 으로 잘못 읽어 합계가 정확히 150인 서부를 제외한 경우입니다.",
+          "동부·서부·북부 3개 그룹이 반환되므로 정답입니다.",
+          "WHERE 절을 무시해 남부의 30까지 더한 합계 150으로 남부 그룹도 포함한 경우입니다. WHERE 절은 그룹화 전에 먼저 적용됩니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S2-0022",
+      "major_topic": "2. SQL 활용",
+      "minor_topic": "고급 SQL 작성",
+      "keyword_tag": "병행 제어(2단계 로킹)",
+      "difficulty": "HARD",
+      "question_type": "CONCEPT",
+      "question_text": "트랜잭션의 병행 제어 기법인 2단계 로킹(2PL, Two-Phase Locking) 규약에 대한 설명으로 옳지 않은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "확장 단계(Growing Phase)에서는 잠금(Lock)을 새로 획득할 수만 있고 해제할 수 없다.",
+        "축소 단계(Shrinking Phase)에서는 잠금을 해제할 수만 있고 새로 획득할 수 없다.",
+        "모든 트랜잭션이 2단계 로킹 규약을 따르면 스케줄의 직렬 가능성(Serializability)이 보장된다.",
+        "2단계 로킹 규약을 따르면 교착상태(Deadlock)가 발생하지 않는다."
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "2단계 로킹은 직렬 가능성을 보장하지만 교착상태는 막지 못합니다.",
+        "correct_reason": "2단계 로킹 규약은 잠금 획득(확장)과 해제(축소)를 두 단계로 나눠 직렬 가능성을 보장합니다. 하지만 두 트랜잭션이 서로 상대가 가진 잠금을 기다리는 상황은 여전히 생길 수 있으므로 교착상태를 방지하지 못하며, 별도의 교착상태 탐지·예방 기법이 필요합니다.",
+        "wrong_reasons": [
+          "확장 단계에서는 잠금 획득만 가능하다는 옳은 설명입니다.",
+          "축소 단계에서는 잠금 해제만 가능하다는 옳은 설명입니다.",
+          "2단계 로킹 규약은 직렬 가능성을 보장한다는 옳은 설명입니다.",
+          "2단계 로킹은 교착상태를 방지하지 못하므로 옳지 않은 설명으로 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
     }
   ]
 }

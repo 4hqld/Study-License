@@ -705,6 +705,38 @@
         ]
       },
       "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S4-0023",
+      "major_topic": "1. IT 프로젝트 정보시스템 구축 관리",
+      "minor_topic": "DB 구축 관리",
+      "keyword_tag": "백업 방식(전체·증분·차등)",
+      "difficulty": "MEDIUM",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "어느 회사는 매주 일요일 밤에 전체 백업을 수행하고, 월요일부터 토요일까지는 매일 밤 '마지막 전체 백업 이후 변경된 모든 데이터'를 백업한다. 목요일 오전에 장애가 발생했을 때 일요일 전체 백업본과 수요일 밤 백업본 두 개만으로 복구할 수 있는 이 백업 방식은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "전체 백업(Full Backup)",
+        "증분 백업(Incremental Backup)",
+        "차등 백업(Differential Backup)",
+        "미러링(Mirroring)"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "마지막 전체 백업 이후 변경분 전체를 매번 백업하는 방식은 차등 백업이며, 복구 시 전체 백업본과 가장 최근 차등 백업본만 있으면 됩니다.",
+        "correct_reason": "차등 백업(Differential Backup)은 매번 마지막 전체 백업 이후 바뀐 데이터 전부를 백업합니다. 그래서 수요일 백업본에는 월·화·수요일 변경분이 모두 들어 있어, 일요일 전체 백업본 + 수요일 차등 백업본 두 개로 복구할 수 있습니다.",
+        "wrong_reasons": [
+          "전체 백업은 매번 모든 데이터를 백업하는 방식으로, 문제처럼 평일에 변경분만 백업하지 않습니다.",
+          "증분 백업은 직전 백업(전체 또는 증분) 이후 변경분만 백업하므로, 복구하려면 일요일 전체 백업본과 월·화·수요일 증분 백업본이 모두 필요합니다.",
+          "차등 백업에 대한 사례로 정답입니다.",
+          "미러링은 데이터를 다른 저장장치에 실시간으로 똑같이 복제하는 방식으로, 정해진 시점에 백업본을 만드는 방식이 아닙니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
     }
   ]
 }
