@@ -1,0 +1,646 @@
+{
+  "subject_number": 1,
+  "subject_name": "소프트웨어 개발",
+  "questions": [
+    {
+      "question_id": "EIP27-S1-0001",
+      "major_topic": "1. 요구사항 확인",
+      "minor_topic": "요구사항 확인",
+      "keyword_tag": "UML 다이어그램",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "UML(Unified Modeling Language) 다이어그램 중 시스템의 동적(행위) 측면을 모델링하기 위해 사용되며, 객체 간 메시지 교환을 시간의 흐름에 따라 표현하는 다이어그램은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "클래스 다이어그램(Class Diagram)",
+        "컴포넌트 다이어그램(Component Diagram)",
+        "시퀀스 다이어그램(Sequence Diagram)",
+        "배치 다이어그램(Deployment Diagram)"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "시퀀스 다이어그램은 객체 간 상호작용을 시간 순서대로 표현하는 행위(동적) 다이어그램입니다.",
+        "correct_reason": "시퀀스 다이어그램(Sequence Diagram)은 수직축을 시간의 흐름으로 두고 객체 간 주고받는 메시지의 순서를 표현하는 대표적인 행위(동적) 다이어그램입니다.",
+        "wrong_reasons": [
+          "클래스 다이어그램은 시스템의 정적 구조를 나타내는 구조 다이어그램입니다.",
+          "컴포넌트 다이어그램은 물리적 소프트웨어 컴포넌트 간의 의존 관계를 표현하는 구조 다이어그램입니다.",
+          "시퀀스 다이어그램이 정답입니다.",
+          "배치 다이어그램은 하드웨어 노드와 실행 환경의 물리적 배치를 나타내는 구조 다이어그램입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S1-0002",
+      "major_topic": "3. 애플리케이션 설계",
+      "minor_topic": "공통 모듈 설계",
+      "keyword_tag": "결합도와 응집도",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "소프트웨어 모듈의 독립성을 높이기 위한 설계 원칙으로, 결합도(Coupling)가 약한 것부터 강한 순서대로 올바르게 나열한 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "자료 결합도 → 스탬프 결합도 → 제어 결합도 → 공통 결합도",
+        "스탬프 결합도 → 자료 결합도 → 외부 결합도 → 내용 결합도",
+        "제어 결합도 → 자료 결합도 → 공통 결합도 → 외부 결합도",
+        "자료 결합도 → 제어 결합도 → 스탬프 결합도 → 내용 결합도"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "결합도는 자료 < 스탬프 < 제어 < 외부 < 공통 < 내용 순으로 강해집니다.",
+        "correct_reason": "모듈 간 결합도는 '자료(Data) < 스탬프(Stamp) < 제어(Control) < 외부(External) < 공통(Common) < 내용(Content)' 순으로 강해지며, 결합도가 약할수록 모듈 독립성이 높아집니다.",
+        "wrong_reasons": [
+          "자료 < 스탬프 < 제어 < 공통 순으로 결합도가 강해지므로 옳은 보기입니다.",
+          "자료 결합도가 스탬프 결합도보다 결합도가 약합니다.",
+          "자료 결합도가 가장 약하며, 외부 결합도가 공통 결합도보다 약합니다.",
+          "스탬프 결합도(배열·구조체 전달)가 제어 결합도(제어 플래그 전달)보다 약합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S1-0003",
+      "major_topic": "4. 인터페이스 설계",
+      "minor_topic": "인터페이스 대상 식별",
+      "keyword_tag": "EAI 구축 유형",
+      "difficulty": "HARD",
+      "question_type": "CONCEPT",
+      "question_text": "기업 내 다양한 애플리케이션 간 데이터 연계를 위해 EAI(Enterprise Application Integration)를 구축할 때, 중앙에 미들웨어(메시지 브로커)를 두고 모든 시스템을 연결하여 확장성과 유지보수성이 뛰어나지만 중앙 집중화로 인해 단일 장애점(SPOF)이 발생할 수 있는 방식은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "Point-to-Point 방식",
+        "Hub & Spoke 방식",
+        "Message Bus 방식",
+        "Hybrid 방식"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "Hub & Spoke는 단일 접점인 중앙 허브를 통해 모든 전송을 처리하는 EAI 아키텍처입니다.",
+        "correct_reason": "Hub & Spoke 방식은 단일 접점인 중앙 허브(Hub) 시스템을 통해 모든 데이터를 전송하므로 구조가 단순하고 확장이 용이하지만, 허브 장애 시 전체 연계가 중단되는 단점이 있습니다.",
+        "wrong_reasons": [
+          "Point-to-Point는 중간 미들웨어 없이 애플리케이션을 1:1로 직접 연결하는 방식입니다.",
+          "Hub & Spoke 방식에 대한 정확한 설명입니다.",
+          "Message Bus는 애플리케이션 사이에 미들웨어(버스)를 두어 대용량 처리와 뛰어난 확장성을 제공하는 방식입니다.",
+          "Hybrid는 Hub & Spoke와 Message Bus의 장점을 결합한 혼합형 방식입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S1-0004",
+      "major_topic": "5. 소프트웨어개발 방법론 활용",
+      "minor_topic": "소프트웨어개발 방법론 선정",
+      "keyword_tag": "비용 산정 모델",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "소프트웨어 개발 비용 산정 기법 중 수학적 산정 기법에 속하며, 개발할 소프트웨어의 규모(원시 코드 라인 수, KDSI)에 따라 조직형(Organic), 반분리형(Semi-Detached), 내장형(Embedded)으로 프로젝트 유형을 구분하는 모델은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "Putnam 모델",
+        "델파이(Delphi) 기법",
+        "기능 점수(Function Point) 모델",
+        "COCOMO 모델"
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "Boehm이 제안한 COCOMO 모델은 KDSI 규모에 따라 조직형·반분리형·내장형으로 분류합니다.",
+        "correct_reason": "보헴(Boehm)이 제안한 COCOMO(Constructive Cost Model)는 원시 프로그램 규모(LOC)를 기준으로 프로젝트 유형을 조직형(5만 라인 이하), 반분리형(30만 라인 이하), 내장형(30만 라인 이상)으로 구분합니다.",
+        "wrong_reasons": [
+          "Putnam 모델은 생명주기 전 과정 동안 사용될 노력의 분포를 Rayleigh-Norden 곡선으로 가정하여 산정하는 모델입니다.",
+          "델파이 기법은 여러 전문가의 의견을 종합하여 비용을 산정하는 하향식 전문가 감정 기법입니다.",
+          "기능 점수(FP) 모델은 소프트웨어의 기능(입력, 출력, 조회, 파일, 인터페이스)에 가중치를 부여해 규모와 비용을 산정하는 기법입니다.",
+          "COCOMO 모델에 대한 정확한 설명입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S1-0005",
+      "major_topic": "8. 애플리케이션 테스트 관리",
+      "minor_topic": "애플리케이션 테스트케이스 설계",
+      "keyword_tag": "화이트박스 테스트 커버리지",
+      "difficulty": "HARD",
+      "question_type": "CONCEPT",
+      "question_text": "다음 코드에 화이트박스 테스트를 적용할 때, 전체 조건식의 결과와 관계없이 조건식을 구성하는 각 개별 조건식(A > 0, B < 10)이 참(True)과 거짓(False)을 모두 한 번 이상 갖도록 테스트케이스를 설계하는 검증 기준(Coverage)은?",
+      "context_box": null,
+      "code_block": {
+        "language": "java",
+        "code": "if (A > 0 && B < 10) {\n    process();\n}"
+      },
+      "options": [
+        "문장 검증 기준(Statement Coverage)",
+        "분기 검증 기준(Decision/Branch Coverage)",
+        "조건 검증 기준(Condition Coverage)",
+        "다중 조건 검증 기준(Multiple Condition Coverage)"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "조건 검증 기준은 전체 조건식 결과와 무관하게 각 개별 조건식이 참/거짓을 모두 갖도록 합니다.",
+        "correct_reason": "조건 검증 기준(Condition Coverage)은 전체 조건식의 참·거짓 여부와 관계없이 각 개별 조건식(예: A > 0, B < 10)이 각각 참(True)과 거짓(False)을 한 번 이상 갖도록 테스트케이스를 설계합니다.",
+        "wrong_reasons": [
+          "문장 검증 기준은 프로그램 내 모든 명령문이 적어도 한 번 실행되도록 하는 기준입니다.",
+          "분기 검증 기준은 전체 조건식의 결과가 참인 경우와 거짓인 경우를 모두 한 번 이상 수행하도록 하는 기준입니다.",
+          "조건 검증 기준에 대한 정확한 설명입니다.",
+          "다중 조건 검증 기준은 모든 개별 조건식의 가능한 모든 논리적 조합(2^n가지)을 모두 테스트하는 기준입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S1-0006",
+      "major_topic": "1. 요구사항 확인",
+      "minor_topic": "요구사항 확인",
+      "keyword_tag": "애자일 방법론",
+      "difficulty": "MEDIUM",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "신규 커머스 플랫폼 개발 팀에서 2주 단위의 짧은 반복 주기(Sprint)마다 동작하는 소프트웨어를 배포하고, 매일 15분간 서서 진행 상황과 장애 요소를 공유하는 일일 회의를 운영하고 있다. 이 팀이 적용한 애자일(Agile) 방법론과 핵심 실천 요소에 대한 설명으로 가장 옳지 않은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "스크럼(Scrum) 방법론을 기반으로 운영되고 있다.",
+        "제품 백로그(Product Backlog)는 개발할 요구사항을 우선순위에 따라 나열한 목록이다.",
+        "스프린트 회고(Sprint Retrospective)는 스프린트 시작 전에 개발할 작업량을 확정하는 회의이다.",
+        "소멸 차트(Burn-down Chart)를 통해 남은 작업량의 추이를 시각적으로 파악할 수 있다."
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "스프린트 회고는 스프린트 종료 후 프로세스와 팀워크를 점검하는 회의이며, 작업량 확정은 스프린트 계획 회의에서 수행합니다.",
+        "correct_reason": "스프린트 회고(Sprint Retrospective)는 스프린트가 끝난 뒤 해당 주기의 개발 과정과 협업 방식을 되돌아보며 개선점을 도출하는 회의입니다. 스프린트 시작 전 작업량을 확정하는 회의는 스프린트 계획 회의(Sprint Planning Meeting)입니다.",
+        "wrong_reasons": [
+          "스프린트 주기와 일일 스크럼(15분 스탠드업 미팅)은 스크럼(Scrum)의 대표적인 특징입니다.",
+          "제품 백로그는 제품 책임자(PO)가 관리하는 우선순위 기반 요구사항 목록입니다.",
+          "스프린트 회고의 시점과 목적을 잘못 설명한 보기로 정답입니다.",
+          "소멸 차트는 시간 경과에 따라 남은 백로그 작업량을 그래프로 보여주는 도구입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S1-0007",
+      "major_topic": "1. 요구사항 확인",
+      "minor_topic": "요구사항 확인",
+      "keyword_tag": "요구사항 개발 프로세스",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "소프트웨어 요구사항 개발 프로세스의 수행 순서로 올바른 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "도출(Elicitation) → 분석(Analysis) → 명세(Specification) → 확인(Validation)",
+        "분석(Analysis) → 도출(Elicitation) → 확인(Validation) → 명세(Specification)",
+        "도출(Elicitation) → 명세(Specification) → 분석(Analysis) → 확인(Validation)",
+        "명세(Specification) → 도출(Elicitation) → 분석(Analysis) → 확인(Validation)"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "요구사항 개발 프로세스는 '도출 → 분석 → 명세 → 확인' 순서로 진행됩니다.",
+        "correct_reason": "요구사항 개발은 이해관계자로부터 요구사항을 수집하는 '도출', 상충되는 요구사항을 조정하고 모델링하는 '분석', 문서화하는 '명세', 문서가 정확하고 완전한지 검증하는 '확인' 순서로 진행됩니다.",
+        "wrong_reasons": [
+          "도출 → 분석 → 명세 → 확인 순서가 표준 요구사항 개발 프로세스입니다.",
+          "도출이 분석보다 선행되어야 합니다.",
+          "분석을 통해 정제된 내용을 바탕으로 명세서를 작성합니다.",
+          "요구사항을 먼저 도출하고 분석한 뒤 명세 단계를 거칩니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S1-0008",
+      "major_topic": "2. 화면 설계",
+      "minor_topic": "UI 설계",
+      "keyword_tag": "UI 설계 도구",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "UI 설계 도구 중 디자이너와 개발자가 최종적으로 참고하는 설계 산출물로, 화면의 레이아웃뿐만 아니라 정책, 프로세스, 데이터 정의, 예외 처리 등 디스크립션(Description)을 모두 포함하는 문서는?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "와이어프레임(Wireframe)",
+        "목업(Mockup)",
+        "스토리보드(Storyboard)",
+        "유스케이스(Use Case)"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "스토리보드는 와이어프레임에 화면 설명, 정책, 프로세스 등 상세 디스크립션을 추가한 최종 설계 문서입니다.",
+        "correct_reason": "스토리보드(Storyboard)는 와이어프레임 내용을 기반으로 각 페이지의 구성 요소, 동작 정책, 데이터 연동 규칙, 예외 처리 등 디스크립션을 상세히 기술하여 개발자와 디자이너가 참조하는 최종 설계 산출물입니다.",
+        "wrong_reasons": [
+          "와이어프레임은 기획 초기 단계에서 페이지의 대략적인 레이아웃과 뼈대만을 선으로 그린 스케치입니다.",
+          "목업은 실제 화면과 유사하게 만든 정적인 형태의 모형으로, 기능 구현이나 상세 정책 설명은 포함하지 않습니다.",
+          "스토리보드에 대한 정확한 설명입니다.",
+          "유스케이스는 사용자 관점에서 시스템의 기능적 요구사항을 표현한 다이어그램 및 명세입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S1-0009",
+      "major_topic": "2. 화면 설계",
+      "minor_topic": "UI 요구사항 확인",
+      "keyword_tag": "UI 설계 원칙",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "사용자 인터페이스(UI)의 기본 원칙 중, 사용자의 목적을 정확하고 완벽하게 달성할 수 있도록 제작해야 하며 사용자의 실수를 최소화할 수 있어야 한다는 원칙은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "직관성(Intuitiveness)",
+        "유효성(Efficiency)",
+        "학습성(Learnability)",
+        "유연성(Flexibility)"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "유효성은 사용자의 목적을 정확하고 완벽하게 달성할 수 있어야 한다는 UI 기본 원칙입니다.",
+        "correct_reason": "유효성(Efficiency)은 사용자의 목적을 정확하고 완벽하게 달성할 수 있도록 UI를 설계해야 하며, 오류 발생을 방지하고 목적 달성에 필요한 작업 과정을 효율화해야 한다는 원칙입니다.",
+        "wrong_reasons": [
+          "직관성은 누구나 쉽게 이해하고 사용할 수 있어야 한다는 원칙입니다.",
+          "유효성에 대한 정확한 설명입니다.",
+          "학습성은 초보자와 숙련자 모두가 쉽게 배우고 익힐 수 있어야 한다는 원칙입니다.",
+          "유연성은 사용자의 요구사항을 최대한 수용하고 실수를 포용할 수 있어야 한다는 원칙입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S1-0010",
+      "major_topic": "3. 애플리케이션 설계",
+      "minor_topic": "객체 지향 설계",
+      "keyword_tag": "객체지향 설계 원칙(SOLID)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "객체지향 설계 원칙(SOLID) 중 '자식 클래스는 언제나 자신의 부모 클래스를 대체할 수 있어야 한다'는 원칙으로, 상속 관계에서 부모 클래스의 행위 규약을 자식 클래스가 위반하지 않도록 강제하는 원칙은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "단일 책임 원칙(SRP)",
+        "개방-폐쇄 원칙(OCP)",
+        "리스코프 치환 원칙(LSP)",
+        "의존 역전 원칙(DIP)"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "리스코프 치환 원칙(LSP)은 하위 타입이 상위 타입의 기능을 대체해도 프로그램이 정상 동작해야 한다는 원칙입니다.",
+        "correct_reason": "리스코프 치환 원칙(Liskov Substitution Principle)은 기반 클래스(부모)의 인스턴스를 파생 클래스(자식)의 인스턴스로 치환하더라도 프로그램의 정확성이 깨지지 않아야 한다는 원칙입니다.",
+        "wrong_reasons": [
+          "단일 책임 원칙(SRP)은 한 클래스는 하나의 책임만 가져야 하며, 변경의 이유도 하나뿐이어야 한다는 원칙입니다.",
+          "개방-폐쇄 원칙(OCP)은 확장에는 열려 있고, 기존 코드의 수정에는 닫혀 있어야 한다는 원칙입니다.",
+          "리스코프 치환 원칙(LSP)에 대한 정확한 설명입니다.",
+          "의존 역전 원칙(DIP)은 고수준 모듈이 저수준 모듈에 의존하지 않고 둘 다 추상화에 의존해야 한다는 원칙입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S1-0011",
+      "major_topic": "3. 애플리케이션 설계",
+      "minor_topic": "공통 모듈 설계",
+      "keyword_tag": "응집도(Cohesion)",
+      "difficulty": "HARD",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "다음 설명에 해당하는 소프트웨어 모듈의 응집도(Cohesion) 유형으로 가장 옳은 것은?",
+      "context_box": "모듈 내의 구성 요소들이 서로 다른 기능을 수행하지만, 그 기능들이 동일한 입력 데이터를 사용하거나 동일한 출력 데이터를 생성하는 경우의 응집도이다.",
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "논리적 응집도(Logical Cohesion)",
+        "절차적 응집도(Procedural Cohesion)",
+        "교환(통신)적 응집도(Communication Cohesion)",
+        "순차적 응집도(Sequential Cohesion)"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "동일한 입출력 데이터를 사용하는 기능들이 모인 경우는 교환(통신)적 응집도입니다.",
+        "correct_reason": "교환적(통신적) 응집도는 모듈 내의 요소들이 서로 다른 기능을 수행하더라도 동일한 입력 데이터를 사용하거나 동일한 출력 데이터를 산출할 때 형성되는 응집도입니다.",
+        "wrong_reasons": [
+          "논리적 응집도는 유사한 성격을 갖거나 특정 형태로 분류되는 처리 요소들이 한 모듈에 모인 경우입니다.",
+          "절차적 응집도는 모듈이 다수의 관련 기능을 가질 때 모듈 안의 구성 요소들이 그 기능을 순차적으로 수행할 경우의 응집도입니다.",
+          "교환(통신)적 응집도에 대한 정확한 설명입니다.",
+          "순차적 응집도는 모듈 내 하나의 활동으로부터 나온 출력 데이터를 그다음 활동의 입력 데이터로 사용할 경우의 응집도입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S1-0012",
+      "major_topic": "4. 인터페이스 설계",
+      "minor_topic": "인터페이스 상세 설계",
+      "keyword_tag": "데이터 교환 포맷",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "시스템 간 인터페이스 구현 시 사용되는 데이터 교환 포맷 중, 속성-값 쌍(Attribute-Value Pair)으로 이루어진 데이터 오브젝트를 전달하기 위해 인간이 읽을 수 있는 텍스트를 사용하는 개방형 표준 포맷은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "JSON(JavaScript Object Notation)",
+        "SOAP(Simple Object Access Protocol)",
+        "WSDL(Web Services Description Language)",
+        "UDDI(Universal Description, Discovery and Integration)"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "JSON은 Key-Value 쌍으로 구성된 경량 텍스트 기반 데이터 교환 포맷입니다.",
+        "correct_reason": "JSON은 '속성-값(Key-Value)' 쌍으로 이루어진 데이터 객체를 전달하기 위해 텍스트를 사용하는 경량 데이터 교환 형식으로, XML에 비해 문법이 간결하고 파싱 속도가 빠릅니다.",
+        "wrong_reasons": [
+          "JSON에 대한 정확한 설명입니다.",
+          "SOAP는 HTTP, HTTPS, SMTP 등을 통해 XML 기반의 메시지를 네트워크상에서 교환하는 프로토콜입니다.",
+          "WSDL은 웹 서비스의 구체적 내용을 기술하기 위한 XML 기반의 인터페이스 기술 언어입니다.",
+          "UDDI는 웹 서비스의 등록 및 검색을 위한 XML 기반의 디렉토리 서비스 표준입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S1-0013",
+      "major_topic": "5. 소프트웨어개발 방법론 활용",
+      "minor_topic": "소프트웨어개발 방법론 테일러링",
+      "keyword_tag": "소프트웨어 개발 방법론 테일러링",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "프로젝트의 규모, 기간, 요구사항의 특성 등에 맞게 표준 소프트웨어 개발 방법론의 절차와 산출물을 수정 및 보완하는 작업을 '테일러링(Tailoring)'이라 한다. 다음 중 테일러링 고려사항에서 내부적 요건에 해당하지 않는 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "목표 환경(개발 환경 및 운영 시스템 특성)",
+        "요구사항(개발할 시스템의 요구사항 복잡도)",
+        "프로젝트 규모(비용, 인력, 기간)",
+        "법적 규제 및 국제 표준 준수 여부"
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "법적 규제 및 국제 표준은 프로젝트 외부에서 주어지는 외부적 요건에 해당합니다.",
+        "correct_reason": "테일러링의 내부적 요건에는 목표 환경, 요구사항, 프로젝트 규모, 보유 기술 및 인력 역량 등이 포함됩니다. 반면 법적 규제, 국제 표준, 고객사 요구 표준 등은 외부적 요건에 속합니다.",
+        "wrong_reasons": [
+          "목표 환경은 테일러링의 내부적 요건에 해당합니다.",
+          "요구사항은 테일러링의 내부적 요건에 해당합니다.",
+          "프로젝트 규모는 테일러링의 내부적 요건에 해당합니다.",
+          "법적 규제 및 국제 표준은 외부적 요건이므로 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S1-0014",
+      "major_topic": "6. 통합 구현",
+      "minor_topic": "모듈 구현",
+      "keyword_tag": "단위 테스트(드라이버와 스텁)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "모듈의 단위 테스트 및 통합 테스트 과정에서 상향식(Bottom-Up) 통합 테스트를 수행할 때, 하위 모듈을 호출하고 테스트 데이터를 전달하며 실행 결과를 검증하기 위해 작성하는 가상의 상위 제어 모듈은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "테스트 스텁(Test Stub)",
+        "테스트 드라이버(Test Driver)",
+        "테스트 오라클(Test Oracle)",
+        "테스트 슈트(Test Suite)"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "상향식 테스트에서 아직 구현되지 않은 상위 모듈을 대신해 하위 모듈을 호출하는 가상 모듈은 테스트 드라이버입니다.",
+        "correct_reason": "테스트 드라이버(Test Driver)는 상향식 통합 테스트에서 테스트 대상이 되는 하위 모듈을 호출하고, 인수를 전달하며, 모듈 수행 후 결과를 출력하는 가상의 상위 제어 모듈입니다.",
+        "wrong_reasons": [
+          "테스트 스텁(Stub)은 하향식 통합 테스트에서 상위 모듈에 의해 호출되는 가상의 하위 모듈입니다.",
+          "테스트 드라이버에 대한 정확한 설명입니다.",
+          "테스트 오라클은 테스트 결과가 올바른지 판단하기 위해 사전에 정의된 참값을 대입하여 비교하는 기법입니다.",
+          "테스트 슈트는 테스트 대상 컴포넌트나 시스템을 검증하기 위해 설계된 테스트케이스들의 집합입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S1-0015",
+      "major_topic": "6. 통합 구현",
+      "minor_topic": "통합 구현 관리",
+      "keyword_tag": "형상 관리(SCM)",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "소프트웨어 개발 과정에서 발생하는 산출물의 변경 사항을 체계적으로 추적하고 통제하는 형상 관리(SCM)의 주요 기능 중, 형상 항목의 변경 요청을 심사하고 승인 여부를 결정하는 공식 절차는?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "형상 식별(Configuration Identification)",
+        "형상 통제(Configuration Control)",
+        "형상 감사(Configuration Audit)",
+        "형상 기록(Configuration Status Accounting)"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "형상 통제는 기준선(Baseline)에 대한 변경 요청을 심사·승인하고 변경 이력을 관리하는 활동입니다.",
+        "correct_reason": "형상 통제(Configuration Control)는 식별된 형상 항목에 대한 변경 요구를 검토하여 현재의 기준선(Baseline)이 잘 반영될 수 있도록 조정하고, 형상통제위원회(CCB)를 통해 승인 여부를 결정하는 활동입니다.",
+        "wrong_reasons": [
+          "형상 식별은 형상 관리 대상에 이름과 관리 번호를 부여하고 계층 구조로 구분하여 수정 및 추적이 용이하도록 하는 작업입니다.",
+          "형상 통제에 대한 정확한 설명입니다.",
+          "형상 감사는 기준선의 무결성을 평가하기 위해 확인·검증·공인 과정을 거쳐 공식적으로 승인하는 작업입니다.",
+          "형상 기록(상태 보고)은 형상의 식별, 통제, 감사 작업의 결과를 기록·관리하고 보고서를 작성하는 작업입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S1-0016",
+      "major_topic": "7. 제품소프트웨어 패키징",
+      "minor_topic": "제품소프트웨어 패키징",
+      "keyword_tag": "디지털 저작권 관리(DRM)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "제품소프트웨어 패키징 시 불법 복제와 무단 배포를 방지하기 위해 적용하는 디지털 저작권 관리(DRM)의 구성 요소 중, 콘텐츠를 암호화하고 저작권자가 설정한 라이선스 규칙을 패키징하는 역할을 수행하는 주체는?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "클리어링 하우스(Clearing House)",
+        "콘텐츠 분배자(Contents Distributor)",
+        "패키저(Packager)",
+        "DRM 컨트롤러(DRM Controller)"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "패키저(Packager)는 콘텐츠를 메타데이터와 함께 암호화된 배포 가능 단위로 묶는 역할을 합니다.",
+        "correct_reason": "패키저(Packager)는 콘텐츠를 메타데이터와 함께 배포 가능한 형태로 암호화하여 묶어주는 모듈입니다.",
+        "wrong_reasons": [
+          "클리어링 하우스는 저작권에 대한 사용 권한, 라이선스 발급, 암호화된 키 관리 및 정산 등을 수행하는 곳입니다.",
+          "콘텐츠 분배자는 암호화된 콘텐츠를 유통하는 곳이나 기관을 의미합니다.",
+          "패키저에 대한 정확한 설명입니다.",
+          "DRM 컨트롤러는 배포된 콘텐츠의 이용 권한을 통제하는 프로그램입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S1-0017",
+      "major_topic": "7. 제품소프트웨어 패키징",
+      "minor_topic": "제품소프트웨어 버전관리",
+      "keyword_tag": "국제 소프트웨어 품질 표준(ISO/IEC 25010)",
+      "difficulty": "HARD",
+      "question_type": "CONCEPT",
+      "question_text": "소프트웨어 제품 품질에 관한 국제 표준인 ISO/IEC 25010에서 정의한 8가지 주특성(Quality Characteristics)에 포함되지 않는 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "기능 적합성(Functional Suitability)",
+        "호환성(Compatibility)",
+        "보안성(Security)",
+        "경제성(Economic Feasibility)"
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "ISO/IEC 25010의 8가지 품질 주특성에는 기능 적합성, 성능 효율성, 호환성, 사용성, 신뢰성, 보안성, 유지보수성, 이식성이 있습니다.",
+        "correct_reason": "ISO/IEC 25010은 기존 ISO/IEC 9126의 6가지 특성에 '호환성(Compatibility)'과 '보안성(Security)'을 추가하여 총 8가지 주특성을 정의하고 있으며, '경제성'은 포함되지 않습니다.",
+        "wrong_reasons": [
+          "기능 적합성은 ISO/IEC 25010의 주특성입니다.",
+          "호환성은 ISO/IEC 25010에서 새로 추가된 주특성입니다.",
+          "보안성은 ISO/IEC 25010에서 새로 추가된 주특성입니다.",
+          "경제성은 ISO/IEC 25010의 8대 주특성에 해당하지 않으므로 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S1-0018",
+      "major_topic": "8. 애플리케이션 테스트 관리",
+      "minor_topic": "애플리케이션 테스트케이스 설계",
+      "keyword_tag": "블랙박스 테스트 기법",
+      "difficulty": "MEDIUM",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "회원 가입 시 나이 입력 필드가 '19세 이상 65세 이하'인 경우에만 가입이 허용된다. 블랙박스 테스트의 경계값 분석(Boundary Value Analysis) 기법을 적용할 때, 유효한 경계값과 무효한 경계값을 검증하기 위해 도출해야 할 핵심 테스트 입력값 세트로 가장 적절한 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "18, 19, 65, 66",
+        "10, 30, 50, 70",
+        "19, 42, 65",
+        "0, 19, 65, 100"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "경계값 분석은 입력 조건의 경계값과 경계 바로 바깥쪽(±1) 값을 테스트 데이터로 선정합니다.",
+        "correct_reason": "유효 범위가 19 이상 65 이하일 때, 하한 경계값(19)과 바로 인접한 무효값(18), 상한 경계값(65)과 바로 인접한 무효값(66)을 테스트하는 것이 경계값 분석 기법의 핵심입니다.",
+        "wrong_reasons": [
+          "18(하한 무효), 19(하한 유효), 65(상한 유효), 66(상한 무효)으로 경계값 분석에 가장 부합합니다.",
+          "대표값을 고르는 동치 분할 기법에 가깝습니다.",
+          "경계 바깥쪽 무효값(18, 66)이 누락되었습니다.",
+          "경계에 인접한 값이 아니라 극단값을 선택한 경우입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S1-0019",
+      "major_topic": "9. 인터페이스 구현",
+      "minor_topic": "인터페이스 기능 구현",
+      "keyword_tag": "인터페이스 보안",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "송·수신 시스템 간 인터페이스 구간 보안을 강화하기 위해 네트워크 계층(Network Layer)에서 IP 패킷 단위의 데이터 변조 방지 및 은닉 기능을 제공하는 프로토콜은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "IPSec",
+        "SSL/TLS",
+        "S-HTTP",
+        "SSH"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "IPSec은 네트워크 계층(3계층)에서 IP 패킷을 암호화하고 인증하는 보안 프로토콜입니다.",
+        "correct_reason": "IPSec(IP Security)은 네트워크 계층에서 무결성과 인증을 보장하는 인증 헤더(AH)와 기밀성을 보장하는 암호화 페이로드(ESP)를 이용하여 IP 패킷 단위의 보안을 제공합니다.",
+        "wrong_reasons": [
+          "IPSec에 대한 정확한 설명입니다.",
+          "SSL/TLS는 전송 계층(4계층)과 응용 계층 사이에서 세션을 암호화하는 프로토콜입니다.",
+          "S-HTTP는 웹상에서 네트워크 트래픽을 암호화하는 응용 계층 프로토콜로, 메시지 자체를 암호화합니다.",
+          "SSH는 원격 로그인 및 명령 실행을 위해 응용 계층에서 동작하는 암호화 네트워크 프로토콜입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S1-0020",
+      "major_topic": "9. 인터페이스 구현",
+      "minor_topic": "인터페이스 구현 검증",
+      "keyword_tag": "연계 테스트 도구",
+      "difficulty": "HARD",
+      "question_type": "CONCEPT",
+      "question_text": "인터페이스 구현 검증 도구 중, 고객의 요구사항 명세를 기반으로 테스트케이스를 표(Table) 형태로 작성하여 비즈니스 로직과 실제 구현 결과가 일치하는지 검증하는 인수 테스트 자동화 프레임워크는?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "xUnit",
+        "STAF",
+        "FitNesse",
+        "NTAF"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "FitNesse는 웹 기반 위키(Wiki) 환경에서 표 형태로 테스트케이스를 정의하고 검증하는 인수 테스트 도구입니다.",
+        "correct_reason": "FitNesse는 웹 기반 테스트 프레임워크로, 비개발자(고객·기획자)도 이해할 수 있는 테이블(표) 형식으로 입력값과 기대 결과를 작성해 인터페이스 및 인수 테스트를 수행할 수 있게 해줍니다.",
+        "wrong_reasons": [
+          "xUnit은 Java(JUnit), C++(CppUnit) 등 다양한 프로그래밍 언어를 지원하는 단위 테스트 프레임워크입니다.",
+          "STAF는 서비스 호출 및 컴포넌트 재사용 등 다양한 환경을 지원하는 테스트 프레임워크입니다.",
+          "FitNesse에 대한 정확한 설명입니다.",
+          "NTAF는 NHN에서 개발한 테스트 자동화 프레임워크로 FitNesse의 장점과 STAF의 장점을 결합한 도구입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    }
+  ]
+}

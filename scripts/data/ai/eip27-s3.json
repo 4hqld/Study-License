@@ -1,0 +1,646 @@
+{
+  "subject_number": 3,
+  "subject_name": "프로그래밍 언어 활용",
+  "questions": [
+    {
+      "question_id": "EIP27-S3-0001",
+      "major_topic": "2. 프로그래밍 언어 활용",
+      "minor_topic": "기본문법 활용",
+      "keyword_tag": "C언어 포인터와 배열",
+      "difficulty": "MEDIUM",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 C언어 프로그램의 실행 결과로 올바른 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": "c",
+        "code": "#include <stdio.h>\n\nint main() {\n    int arr[] = {10, 20, 30, 40, 50};\n    int *p = arr + 1;\n    printf(\"%d, %d\", *(p + 2), p[1] + 5);\n    return 0;\n}"
+      },
+      "options": [
+        "30, 25",
+        "40, 25",
+        "40, 35",
+        "30, 35"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "포인터 p는 arr[1]을 가리키므로 *(p + 2)는 arr[3]인 40, p[1]은 arr[2]인 30이 됩니다.",
+        "correct_reason": "배열 이름 arr은 첫 번째 요소 arr[0]의 주소를 나타내며, p = arr + 1이므로 p는 arr[1](값 20)의 주소를 가리킵니다. 따라서 *(p + 2)는 arr[3]의 값인 40을 출력하고, p[1]은 *(p + 1)과 같아 arr[2]의 값인 30에 5를 더한 35를 출력합니다.",
+        "wrong_reasons": [
+          "p가 arr[0]이 아닌 arr[1]부터 시작하므로 인덱스를 한 칸씩 뒤로 계산해야 합니다.",
+          "p[1]은 p가 가리키는 위치에서 한 칸 뒤인 arr[2](30)를 의미합니다.",
+          "*(p + 2)는 40, p[1] + 5는 35이므로 정답입니다.",
+          "*(p + 2)는 arr[1 + 2] 즉 arr[3]이므로 30이 아닌 40입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S3-0002",
+      "major_topic": "2. 프로그래밍 언어 활용",
+      "minor_topic": "기본문법 활용",
+      "keyword_tag": "C언어 비트 및 논리 연산자",
+      "difficulty": "HARD",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 C언어 코드가 실행되었을 때 출력되는 값은?",
+      "context_box": null,
+      "code_block": {
+        "language": "c",
+        "code": "#include <stdio.h>\n\nint main() {\n    int a = 5, b = 3, c = 0;\n    if (a > 3 || ++b > 3) {\n        c = (a & b) << 1;\n    }\n    printf(\"%d\", b + c);\n    return 0;\n}"
+      },
+      "options": [
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "논리 OR(||) 연산의 단축 평가(Short-circuit)로 인해 ++b는 실행되지 않고 b는 3으로 유지됩니다.",
+        "correct_reason": "조건문 (a > 3 || ++b > 3)에서 앞의 조건 a > 3(5 > 3)이 참(1)이므로 단축 평가에 의해 뒤의 ++b > 3은 실행되지 않습니다. 따라서 b는 그대로 3입니다. 블록 내부에서 a & b는 5(0101) & 3(0011) = 1(0001)이며, 이를 왼쪽으로 1비트 시프트(<< 1)하면 c = 2가 됩니다. 최종적으로 b + c = 3 + 2 = 5가 출력됩니다.",
+        "wrong_reasons": [
+          "단축 평가로 b=3이 유지되고 c=(5&3)<<1=2가 되어 합계 5가 출력되므로 정답입니다.",
+          "단축 평가를 무시하고 ++b가 실행되어 b=4가 된다고 보고, c는 2 그대로 합산(4 + 2)한 값입니다.",
+          "<< 1을 2비트 이동(×4)으로 잘못 계산하여 c=4, b + c = 3 + 4로 계산한 값입니다.",
+          "단축 평가를 무시해 b=4로 보고 시프트 연산까지 빠뜨려 c = 5 & 4 = 4, b + c = 4 + 4로 계산한 값입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S3-0003",
+      "major_topic": "2. 프로그래밍 언어 활용",
+      "minor_topic": "기본문법 활용",
+      "keyword_tag": "C언어 재귀함수",
+      "difficulty": "MEDIUM",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 C언어 프로그램의 실행 결과로 올바른 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": "c",
+        "code": "#include <stdio.h>\n\nint calc(int n) {\n    if (n <= 1) return 1;\n    return n + calc(n - 2);\n}\n\nint main() {\n    printf(\"%d\", calc(6));\n    return 0;\n}"
+      },
+      "options": [
+        "12",
+        "13",
+        "15",
+        "21"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "calc(6)은 6 + 4 + 2 + calc(0)으로 전개되며 calc(0)이 1을 반환하여 총합 13이 됩니다.",
+        "correct_reason": "calc(6) = 6 + calc(4) → 6 + 4 + calc(2) → 6 + 4 + 2 + calc(0) 순으로 호출됩니다. n이 0일 때 n <= 1 조건을 만족하여 1을 반환하므로 6 + 4 + 2 + 1 = 13이 출력됩니다.",
+        "wrong_reasons": [
+          "기저 조건(n <= 1)의 반환값 1을 더하지 않고 0으로 계산한 경우입니다.",
+          "6 + 4 + 2 + 1 = 13이 반환되므로 정답입니다.",
+          "15는 1부터 5까지의 합(1+2+3+4+5)으로, n이 2씩 감소하는 재귀 전개(6+4+2+1)와 맞지 않는 값입니다.",
+          "1부터 6까지의 모든 자연수 합(6 + 5 + 4 + 3 + 2 + 1)을 구한 경우입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S3-0004",
+      "major_topic": "2. 프로그래밍 언어 활용",
+      "minor_topic": "언어특성 활용",
+      "keyword_tag": "Java 상속과 오버라이딩",
+      "difficulty": "MEDIUM",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 Java 프로그램의 실행 결과로 올바른 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": "java",
+        "code": "class Parent {\n    int x = 10;\n    void show() {\n        System.out.print(x + \" \");\n    }\n}\n\nclass Child extends Parent {\n    int x = 20;\n    void show() {\n        System.out.print(x + \" \");\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Parent p = new Child();\n        System.out.print(p.x + \" \");\n        p.show();\n    }\n}"
+      },
+      "options": [
+        "10 10",
+        "10 20",
+        "20 10",
+        "20 20"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "Java에서 멤버 변수는 참조 타입(Parent)을 따르고, 오버라이딩된 메서드는 실제 인스턴스(Child)를 따릅니다.",
+        "correct_reason": "Parent p = new Child();로 업캐스팅된 상태에서 멤버 변수 p.x는 동적 바인딩 대상이 아니므로 선언된 참조 변수 타입인 Parent의 x(10)를 참조합니다. 반면 p.show()는 자식 클래스에서 오버라이딩된 메서드이므로 동적 바인딩에 의해 Child의 show()가 호출되어 Child의 x(20)를 출력합니다.",
+        "wrong_reasons": [
+          "메서드는 동적 바인딩되어 Child의 show()가 실행되므로 10 10이 아닙니다.",
+          "변수 접근은 10, 오버라이딩 메서드 호출은 20을 출력하므로 정답입니다.",
+          "변수와 메서드의 바인딩 규칙을 반대로 적용한 보기입니다.",
+          "멤버 변수 p.x는 참조 타입(Parent) 기준으로 바인딩되므로 20이 아닙니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S3-0005",
+      "major_topic": "2. 프로그래밍 언어 활용",
+      "minor_topic": "언어특성 활용",
+      "keyword_tag": "Java 생성자 호출 순서",
+      "difficulty": "HARD",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 Java 코드를 실행했을 때 콘솔에 출력되는 문자열은?",
+      "context_box": null,
+      "code_block": {
+        "language": "java",
+        "code": "class A {\n    A() { System.out.print(\"A1-\"); }\n    A(int x) { this(); System.out.print(\"A2-\"); }\n}\n\nclass B extends A {\n    B() { super(5); System.out.print(\"B1-\"); }\n    B(int x) { this(); System.out.print(\"B2\"); }\n}\n\npublic class Test {\n    public static void main(String[] args) {\n        new B(10);\n    }\n}"
+      },
+      "options": [
+        "A1-A2-B1-B2",
+        "A2-A1-B2-B1",
+        "B2-B1-A2-A1",
+        "A1-B1-B2"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "B(10) → B() → A(5) → A() 순으로 생성자가 연쇄 호출된 뒤, 반환되면서 역순으로 출력됩니다.",
+        "correct_reason": "new B(10)이 호출되면 첫 줄의 this()에 의해 B()가 호출되고, B()의 첫 줄 super(5)에 의해 A(5)가 호출되며, A(5)의 첫 줄 this()에 의해 A()가 호출됩니다. 따라서 A()에서 \"A1-\" 출력 후 A(5)로 복귀해 \"A2-\", B()로 복귀해 \"B1-\", B(10)으로 복귀해 \"B2\"가 순서대로 출력됩니다.",
+        "wrong_reasons": [
+          "생성자 위임 체인에 따라 A1-A2-B1-B2가 출력되므로 정답입니다.",
+          "this()와 super()는 항상 생성자의 첫 문장에서 실행되므로 부모 및 위임 생성자 본문이 먼저 실행됩니다.",
+          "생성자 호출 순서와 출력 순서를 반대로 나열한 보기입니다.",
+          "super(5)가 매개변수가 있는 부모 생성자 A(int)를 호출하므로 A2-가 누락되지 않습니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S3-0006",
+      "major_topic": "2. 프로그래밍 언어 활용",
+      "minor_topic": "라이브러리 활용",
+      "keyword_tag": "Java 문자열 비교와 String Pool",
+      "difficulty": "EASY",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 Java 코드의 실행 결과로 올바른 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": "java",
+        "code": "public class Main {\n    public static void main(String[] args) {\n        String s1 = \"Java\";\n        String s2 = \"Java\";\n        String s3 = new String(\"Java\");\n        System.out.print((s1 == s2) + \", \" + (s1 == s3) + \", \" + s1.equals(s3));\n    }\n}"
+      },
+      "options": [
+        "true, true, true",
+        "true, false, true",
+        "false, false, true",
+        "true, false, false"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "문자열 리터럴(s1, s2)은 같은 주소를 공유하지만 new String(s3)은 힙 영역에 새 객체를 생성합니다.",
+        "correct_reason": "s1과 s2는 String Constant Pool의 동일한 리터럴 주소를 참조하므로 s1 == s2는 true입니다. 반면 s3는 new 연산자로 힙 메모리에 별도 객체를 생성했으므로 주소 비교인 s1 == s3는 false이고, 문자열 내용 자체를 비교하는 s1.equals(s3)는 true입니다.",
+        "wrong_reasons": [
+          "s3는 new 키워드로 새로운 메모리 주소에 할당되었으므로 s1 == s3는 false입니다.",
+          "true, false, true가 순서대로 출력되므로 정답입니다.",
+          "리터럴 방식으로 선언된 s1과 s2는 동일한 풀 주소를 가리키므로 s1 == s2는 true입니다.",
+          "equals() 메서드는 주소가 아닌 문자열의 실제 값을 비교하므로 true를 반환합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S3-0007",
+      "major_topic": "2. 프로그래밍 언어 활용",
+      "minor_topic": "기본문법 활용",
+      "keyword_tag": "Python 슬라이싱과 리스트 컴프리헨션",
+      "difficulty": "MEDIUM",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 Python 프로그램의 실행 결과로 올바른 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": "python",
+        "code": "nums = [1, 2, 3, 4, 5, 6]\nres = [x * 2 for x in nums[1::2] if x > 2]\nprint(res)"
+      },
+      "options": [
+        "[6, 10]",
+        "[8, 12]",
+        "[4, 8, 12]",
+        "[6, 8, 10, 12]"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "nums[1::2]는 [2, 4, 6]을 추출하고, 이 중 2보다 큰 원소 [4, 6]에 2를 곱해 [8, 12]가 됩니다.",
+        "correct_reason": "인덱스 1부터 끝까지 2칸 간격으로 슬라이싱한 nums[1::2]의 결과는 [2, 4, 6]입니다. 조건문 if x > 2를 만족하는 요소는 4와 6이며, 각각에 2를 곱한 결과 리스트 [8, 12]가 출력됩니다.",
+        "wrong_reasons": [
+          "nums[::2]([1, 3, 5])로 슬라이싱했을 때 나오는 결과입니다.",
+          "nums[1::2]에서 x > 2인 요소 4, 6을 2배 한 [8, 12]가 출력되므로 정답입니다.",
+          "조건문 if x > 2를 적용하지 않고 [2, 4, 6] 전체에 2를 곱한 결과입니다.",
+          "슬라이싱 간격(step=2)을 무시하고 2보다 큰 모든 원소를 처리한 결과입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S3-0008",
+      "major_topic": "2. 프로그래밍 언어 활용",
+      "minor_topic": "언어특성 활용",
+      "keyword_tag": "Python 세트(Set)와 딕셔너리",
+      "difficulty": "EASY",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 Python 코드를 실행했을 때 출력되는 값은?",
+      "context_box": null,
+      "code_block": {
+        "language": "python",
+        "code": "a = {1, 2, 3, 4}\nb = {3, 4, 5, 6}\nprint(len(a ^ b))"
+      },
+      "options": [
+        "2",
+        "4",
+        "6",
+        "8"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "파이썬 집합(set)의 ^ 연산자는 대칭 차집합(합집합에서 교집합을 뺀 원소)을 반환합니다.",
+        "correct_reason": "집합 연산자 ^는 대칭 차집합(Symmetric Difference)을 구합니다. a와 b의 합집합 {1, 2, 3, 4, 5, 6}에서 교집합 {3, 4}를 제외한 {1, 2, 5, 6}이 생성되므로 len(a ^ b)의 결과는 4입니다.",
+        "wrong_reasons": [
+          "2는 교집합(a & b)의 원소 개수입니다.",
+          "대칭 차집합 {1, 2, 5, 6}의 길이인 4가 출력되므로 정답입니다.",
+          "6은 합집합(a | b)의 원소 개수입니다.",
+          "중복을 제거하지 않고 두 집합의 길이를 단순 합산한 값입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S3-0009",
+      "major_topic": "2. 프로그래밍 언어 활용",
+      "minor_topic": "기본문법 활용",
+      "keyword_tag": "자료구조 - 이진 트리 순회",
+      "difficulty": "MEDIUM",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "다음과 같이 구성된 이진 트리(Binary Tree)를 후위 순회(Postorder Traversal)한 결과로 올바른 것은?",
+      "context_box": "루트 노드: A / A의 왼쪽 자식: B, A의 오른쪽 자식: C / B의 왼쪽 자식: D, B의 오른쪽 자식: E / C의 오른쪽 자식: F",
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "A - B - D - E - C - F",
+        "D - B - E - A - C - F",
+        "D - E - B - F - C - A",
+        "A - B - C - D - E - F"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "후위 순회는 '왼쪽 서브트리 → 오른쪽 서브트리 → 루트 노드' 순서로 방문하므로 D - E - B - F - C - A가 됩니다.",
+        "correct_reason": "후위 순회(Left → Right → Root) 규칙에 따라 A의 왼쪽 서브트리(B를 루트로 하는 트리)를 먼저 방문하여 D → E → B 순으로 탐색하고, 다음으로 A의 오른쪽 서브트리(C를 루트로 하는 트리)에서 왼쪽 자식이 없으므로 오른쪽 자식 F → C 순으로 탐색한 뒤 마지막으로 루트 A를 방문합니다.",
+        "wrong_reasons": [
+          "A - B - D - E - C - F는 전위 순회(Preorder: Root → Left → Right) 결과입니다.",
+          "D - B - E - A - C - F는 중위 순회(Inorder: Left → Root → Right) 결과입니다.",
+          "후위 순회 결과인 D - E - B - F - C - A가 정답입니다.",
+          "A - B - C - D - E - F는 레벨 순회(Level-order, BFS) 결과입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S3-0010",
+      "major_topic": "2. 프로그래밍 언어 활용",
+      "minor_topic": "기본문법 활용",
+      "keyword_tag": "자료구조 - 스택과 큐",
+      "difficulty": "MEDIUM",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "크기가 4인 원형 큐(Circular Queue)에서 초기 상태가 공백(Front = 0, Rear = 0)일 때, 다음 연산을 순서대로 수행한 직후의 Front와 Rear 포인터 값으로 올바른 것은? (단, 원형 큐는 공백과 포화 상태 구분을 위해 1개의 빈 공간을 비워두는 방식을 사용한다.)",
+      "context_box": "연산 순서: ENQUEUE(10) → ENQUEUE(20) → ENQUEUE(30) → DEQUEUE() → ENQUEUE(40)",
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "Front = 1, Rear = 0",
+        "Front = 1, Rear = 3",
+        "Front = 0, Rear = 1",
+        "Front = 2, Rear = 0"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "크기 4인 원형 큐에서 삽입 3회 후 Rear=3, 삭제 1회 후 Front=1, 추가 삽입 1회 후 Rear=(3+1)%4=0이 됩니다.",
+        "correct_reason": "초기 Front=0, Rear=0에서 ENQUEUE를 3번 수행하면 Rear는 1, 2, 3으로 이동합니다. 이어서 DEQUEUE()를 1번 수행하면 Front가 (0+1)%4 = 1로 이동합니다. 마지막으로 ENQUEUE(40)을 수행하면 Rear는 (3+1)%4 = 0으로 순환 이동합니다.",
+        "wrong_reasons": [
+          "최종 Front = 1, Rear = 0이 되므로 정답입니다.",
+          "마지막 ENQUEUE(40) 연산에 의한 Rear의 모듈러 연산(% 4) 이동을 누락한 보기입니다.",
+          "DEQUEUE() 연산에 의한 Front 이동을 반영하지 않은 보기입니다.",
+          "DEQUEUE()가 한 번만 호출되었으므로 Front는 2가 아닌 1입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S3-0011",
+      "major_topic": "1. 서버 프로그램 구현",
+      "minor_topic": "개발환경 구축",
+      "keyword_tag": "소프트웨어 개발 및 운영 환경 구성",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "서버 프로그램 구현을 위해 구축하는 소프트웨어 개발 환경의 유형 중, 개발 환경과 운영 환경의 중간 단계에서 하드웨어 및 네트워크 구성을 운영 환경과 최대한 동일하게 구축하여 부하 테스트와 통합 검증을 수행하는 환경은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "로컬 환경(Local Environment)",
+        "개발 환경(Development Environment)",
+        "스테이징 환경(Staging Environment)",
+        "샌드박스 환경(Sandbox Environment)"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "스테이징(Staging) 환경은 운영 서버 배포 직전 실제 운영 환경과 동일한 조건에서 성능과 안정성을 최종 검증하는 환경입니다.",
+        "correct_reason": "스테이징 환경(Staging Environment)은 실제 서비스가 가동되는 운영 환경(Production)의 복제본에 가깝게 구성되어, 배포 전 통합 테스트, 성능 및 부하 테스트, 마이그레이션 검증을 수행하는 서버 환경입니다.",
+        "wrong_reasons": [
+          "로컬 환경은 개발자 개인 PC에 구축되어 단위 기능 개발과 디버깅을 수행하는 환경입니다.",
+          "개발 환경은 여러 개발자가 작성한 코드를 통합하여 초기 기능 동작을 확인하는 공용 테스트 서버 환경입니다.",
+          "스테이징 환경에 대한 정확한 설명으로 정답입니다.",
+          "샌드박스 환경은 외부 코드나 신규 기능을 안전하게 격리된 공간에서 실험하기 위해 제한된 권한으로 실행하는 격리 환경입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S3-0012",
+      "major_topic": "1. 서버 프로그램 구현",
+      "minor_topic": "공통 모듈 구현",
+      "keyword_tag": "프레임워크 핵심 개념(IoC, DI)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "서버 애플리케이션 개발에 사용되는 백엔드 프레임워크(예: Spring Framework)의 핵심 특징 중, 객체의 생성과 생명주기 관리 권한을 개발자 코드가 아닌 프레임워크 컨테이너가 담당하도록 제어 흐름을 역전시키는 설계 원칙은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "제어의 역전(IoC, Inversion of Control)",
+        "관점 지향 프로그래밍(AOP, Aspect-Oriented Programming)",
+        "객체 관계 매핑(ORM, Object-Relational Mapping)",
+        "모델-뷰-컨트롤러(MVC, Model-View-Controller)"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "객체 생성과 생명주기 제어권을 프레임워크 컨테이너에 위임하는 원칙은 제어의 역전(IoC)입니다.",
+        "correct_reason": "제어의 역전(IoC)은 기존에 개발자가 직접 객체를 생성하고 호출하던 제어 흐름을 뒤집어, 프레임워크 컨테이너가 객체의 생성, 의존성 연결, 소멸 등 생명주기 전반을 관리하도록 하는 설계 원칙입니다.",
+        "wrong_reasons": [
+          "제어의 역전(IoC)에 대한 정확한 설명으로 정답입니다.",
+          "관점 지향 프로그래밍(AOP)은 로깅, 트랜잭션, 보안 등 여러 모듈에 공통으로 나타나는 횡단 관심사를 분리하여 모듈화하는 기법입니다.",
+          "객체 관계 매핑(ORM)은 객체지향 언어의 객체와 관계형 데이터베이스의 테이블을 자동으로 매핑해주는 기술입니다.",
+          "MVC는 사용자 인터페이스와 비즈니스 로직을 분리하기 위해 애플리케이션을 Model, View, Controller 세 영역으로 나눈 아키텍처 패턴입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S3-0013",
+      "major_topic": "1. 서버 프로그램 구현",
+      "minor_topic": "배치 프로그램 구현",
+      "keyword_tag": "배치 프로그램 및 스케줄러",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "사용자와의 실시간 상호작용 없이 대량의 데이터를 정해진 주기에 따라 일괄 처리하는 배치(Batch) 프로그램에 대한 설명으로 가장 옳지 않은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "정기 배치, 이벤트성 배치, 온디맨드(On-Demand) 배치 등으로 구분할 수 있다.",
+        "실행 중 오류가 발생했을 때 원인을 추적하고 재처리할 수 있도록 상세한 로그 기록과 예외 처리가 필수적이다.",
+        "Spring Batch, Quartz, UNIX/Linux의 Cron 등을 활용해 배치 작업과 실행 주기를 관리한다.",
+        "실시간 응답성이 최우선 목표이므로 온라인 트랜잭션 처리(OLTP)와 동일한 스레드 풀에서 동기식으로 처리해야 한다."
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "배치 프로그램은 대용량 일괄 처리가 목적이므로 실시간 서비스(OLTP) 성능에 영향을 주지 않도록 분리하여 비동기·야간 시간대 등에 실행합니다.",
+        "correct_reason": "배치 프로그램은 실시간 응답성보다 대용량 데이터의 정합성과 처리량(Throughput)이 중요하며, 온라인 트랜잭션 처리(OLTP) 시스템에 부하를 주지 않도록 별도 자원이나 한가한 시간대에 독립적으로 실행해야 합니다.",
+        "wrong_reasons": [
+          "배치 프로그램은 실행 방식에 따라 정기 배치, 이벤트성 배치, 사용자 요청에 의한 온디맨드 배치로 나뉩니다.",
+          "배치 작업은 무인으로 대량 데이터를 다루므로 실패 지점 확인 및 재실행을 위한 로깅과 트랜잭션 관리가 중요합니다.",
+          "Spring Batch, Quartz, Cron은 대표적인 배치 프레임워크 및 스케줄링 도구입니다.",
+          "실시간 응답성 우선 및 OLTP 스레드 공유 설명은 배치 프로그램의 특성과 반대되므로 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S3-0014",
+      "major_topic": "3. 응용 SW 기초 기술 활용",
+      "minor_topic": "운영체제 기초 활용",
+      "keyword_tag": "CPU 스케줄링 알고리즘",
+      "difficulty": "HARD",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "다음과 같이 4개의 프로세스가 도착했을 때, 비선점(Non-preemptive) SJF(Shortest Job First) 스케줄링 알고리즘을 적용할 경우 전체 프로세스의 평균 대기 시간(Average Waiting Time)은?",
+      "context_box": "P1: 도착시간 0, 실행시간 6 / P2: 도착시간 2, 실행시간 3 / P3: 도착시간 4, 실행시간 1 / P4: 도착시간 5, 실행시간 4",
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "2.5",
+        "3.0",
+        "3.5",
+        "4.0"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "실행 순서는 P1(0~6) → P3(6~7) → P2(7~10) → P4(10~14)이며, 각 대기시간(0, 5, 2, 5)의 평균은 3.0입니다.",
+        "correct_reason": "0시점에 도착한 P1이 비선점 방식으로 먼저 실행되어 0~6까지 수행됩니다(P1 대기시간 = 0 - 0 = 0). 6시점에는 P2(실행 3), P3(실행 1), P4(실행 4)가 모두 도착해 있으므로 실행시간이 가장 짧은 P3가 6~7까지 실행됩니다(P3 대기시간 = 6 - 4 = 2). 다음으로 실행시간이 짧은 P2가 7~10까지 실행되고(P2 대기시간 = 7 - 2 = 5), 마지막으로 P4가 10~14까지 실행됩니다(P4 대기시간 = 10 - 5 = 5). 평균 대기시간은 (0 + 5 + 2 + 5) / 4 = 12 / 4 = 3.0입니다.",
+        "wrong_reasons": [
+          "대기 시간 합계를 10으로 잘못 계산한 값입니다. 대기 시간은 (시작 시간 − 도착 시간)이며 합계는 0 + 5 + 2 + 5 = 12입니다.",
+          "총 대기시간 12를 프로세스 수 4로 나눈 3.0이 정답입니다.",
+          "도착 순서대로 처리하는 FCFS 방식으로 계산할 경우 평균 대기시간은 (0 + 4 + 5 + 5) / 4 = 3.5가 됩니다.",
+          "대기 시간 합계를 16으로 잘못 계산한 값입니다. 참고로 반환 시간(종료 − 도착)의 평균은 (6 + 8 + 3 + 9) / 4 = 6.5입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S3-0015",
+      "major_topic": "3. 응용 SW 기초 기술 활용",
+      "minor_topic": "운영체제 기초 활용",
+      "keyword_tag": "가상기억장치 페이지 교체 알고리즘",
+      "difficulty": "HARD",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "가상기억장치 관리에서 할당된 페이지 프레임 수가 3개이고 초기 상태가 모두 비어 있을 때, 아래 페이지 참조 순서대로 LRU(Least Recently Used) 알고리즘을 적용하면 총 몇 회의 페이지 부재(Page Fault)가 발생하는가?",
+      "context_box": "페이지 참조 순서: 7 → 0 → 1 → 2 → 0 → 3 → 0 → 4 → 2 → 3",
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "6회",
+        "7회",
+        "8회",
+        "9회"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "참조 순서 중 두 번째와 세 번째 0(5번째, 7번째 참조)만 적중(Hit)하고 나머지 8번은 페이지 부재가 발생합니다.",
+        "correct_reason": "프레임 변화 과정: [7](부재1) → [7,0](부재2) → [7,0,1](부재3) → [2,0,1](부재4, 7교체) → [2,0,1](적중) → [2,0,3](부재5, 1교체) → [2,0,3](적중) → [4,0,3](부재6, 2교체) → [4,0,2](부재7, 3교체) → [4,3,2](부재8, 0교체)로 총 8회의 페이지 부재가 발생합니다.",
+        "wrong_reasons": [
+          "적중(Hit) 횟수를 과다 계산한 경우입니다.",
+          "마지막 3 참조 시 0이 교체되며 발생하는 8번째 페이지 부재를 누락한 경우입니다.",
+          "총 10회 참조 중 2회 적중, 8회 페이지 부재가 발생하므로 정답입니다.",
+          "FIFO 알고리즘을 적용했을 때 발생하는 페이지 부재 횟수(9회)입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S3-0016",
+      "major_topic": "3. 응용 SW 기초 기술 활용",
+      "minor_topic": "운영체제 기초 활용",
+      "keyword_tag": "교착상태(Deadlock) 발생 조건",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "운영체제에서 교착상태(Deadlock)가 발생하기 위한 4가지 필요충분조건 중, 프로세스가 이미 자원을 보유한 상태에서 다른 프로세스가 점유하고 있는 추가 자원을 얻기 위해 대기하는 조건은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "상호 배제(Mutual Exclusion)",
+        "점유와 대기(Hold and Wait)",
+        "비선점(No Preemption)",
+        "환형 대기(Circular Wait)"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "최소 하나의 자원을 점유한 채 다른 프로세스에 할당된 자원을 추가로 요구하며 기다리는 조건은 점유와 대기입니다.",
+        "correct_reason": "점유와 대기(Hold and Wait)는 프로세스가 이미 할당받은 자원을 보유한 상태에서, 다른 프로세스가 사용 중인 자원을 추가로 요청하며 대기하는 조건을 말합니다.",
+        "wrong_reasons": [
+          "상호 배제는 한 번에 한 개의 프로세스만이 공유 자원을 사용할 수 있도록 배타적으로 통제하는 조건입니다.",
+          "점유와 대기에 대한 정확한 설명으로 정답입니다.",
+          "비선점은 다른 프로세스에 할당된 자원을 사용이 끝날 때까지 강제로 빼앗을 수 없는 조건입니다.",
+          "환형 대기는 대기 중인 프로세스들이 원형 고리 형태로 다음 프로세스가 점유한 자원을 요구하는 조건입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S3-0017",
+      "major_topic": "3. 응용 SW 기초 기술 활용",
+      "minor_topic": "운영체제 기초 활용",
+      "keyword_tag": "UNIX/Linux 명령어 및 쉘 스크립트",
+      "difficulty": "MEDIUM",
+      "question_type": "CODE_TRACE",
+      "question_text": "리눅스(Linux) 환경에서 deploy.sh 파일의 접근 권한을 소유자(User)에게는 읽기·쓰기·실행 권한을 모두 부여하고, 그룹(Group)에게는 읽기와 실행 권한만 부여하며, 기타 사용자(Other)에게는 실행 권한만 부여하려고 할 때 실행해야 할 명령어는?",
+      "context_box": null,
+      "code_block": {
+        "language": "bash",
+        "code": "$ ls -l deploy.sh\n-rw-r--r-- 1 admin dev 1024 Dec 02 23:00 deploy.sh"
+      },
+      "options": [
+        "chmod 751 deploy.sh",
+        "chmod 754 deploy.sh",
+        "chmod 651 deploy.sh",
+        "chmod 761 deploy.sh"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "읽기(4), 쓰기(2), 실행(1) 가중치를 합산하면 소유자 7(4+2+1), 그룹 5(4+1), 기타 1(1)이 되어 751입니다.",
+        "correct_reason": "리눅스 파일 권한의 8진수 표기법에서 읽기(r)=4, 쓰기(w)=2, 실행(x)=1입니다. 소유자는 rwx(4+2+1=7), 그룹은 r-x(4+0+1=5), 기타 사용자는 --x(0+0+1=1)이므로 chmod 751 deploy.sh 명령을 실행해야 합니다.",
+        "wrong_reasons": [
+          "소유자 7, 그룹 5, 기타 1을 조합한 chmod 751 deploy.sh가 정답입니다.",
+          "754는 기타 사용자에게 실행(1)이 아닌 읽기(4) 권한을 부여하는 명령입니다.",
+          "651은 소유자에게 실행(1) 권한을 제외한 읽기·쓰기(6) 권한만 부여하는 명령입니다.",
+          "761은 그룹에게 실행(1)이 아닌 쓰기(2) 권한을 포함한 읽기·쓰기(6) 권한을 부여하는 명령입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S3-0018",
+      "major_topic": "3. 응용 SW 기초 기술 활용",
+      "minor_topic": "네트워크 기초 활용",
+      "keyword_tag": "OSI 계층형 모델",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "OSI 계층형 모델(7계층)에서 송신 측과 수신 측 사이의 논리적 연결을 설정·관리·종료하고, 데이터 전송 중 오류 발생 시 동기점(Sync Point)을 이용해 대화를 제어 및 복구하는 기능을 수행하는 계층은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "전송 계층(Transport Layer)",
+        "세션 계층(Session Layer)",
+        "표현 계층(Presentation Layer)",
+        "네트워크 계층(Network Layer)"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "송수신 프로세스 간 통신 세션을 확립·유지·동기화하는 계층은 세션 계층(5계층)입니다.",
+        "correct_reason": "세션 계층(Session Layer, 5계층)은 통신 장치 간의 상호작용과 동기화를 유지하며, 대화 제어(반이중/전이중) 및 체크포인트(동기점) 삽입을 통한 오류 복구 기능을 담당합니다.",
+        "wrong_reasons": [
+          "전송 계층(4계층)은 종단 간(End-to-End) 신뢰성 있는 데이터 전송을 위해 포트 번호 지정, 분할·재조립, 흐름 및 혼잡 제어를 수행합니다.",
+          "세션 계층에 대한 정확한 설명으로 정답입니다.",
+          "표현 계층(6계층)은 코드 변환(ASCII, EBCDIC), 데이터 암호화 및 복호화, 데이터 압축 기능을 담당합니다.",
+          "네트워크 계층(3계층)은 IP 주소를 기반으로 최적의 경로를 설정(라우팅)하고 패킷을 목적지까지 전달합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S3-0019",
+      "major_topic": "3. 응용 SW 기초 기술 활용",
+      "minor_topic": "네트워크 기초 활용",
+      "keyword_tag": "IPv4 서브네팅(Subnetting)",
+      "difficulty": "HARD",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "IPv4 네트워크 주소 192.168.10.0/26을 할당받았을 때, 해당 서브넷에서 실제 호스트에 할당 가능한 유효 IP 주소의 개수와 이 서브넷의 브로드캐스트(Broadcast) 주소를 올바르게 짝지은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "유효 IP 개수: 62개, 브로드캐스트 주소: 192.168.10.63",
+        "유효 IP 개수: 64개, 브로드캐스트 주소: 192.168.10.63",
+        "유효 IP 개수: 62개, 브로드캐스트 주소: 192.168.10.64",
+        "유효 IP 개수: 30개, 브로드캐스트 주소: 192.168.10.31"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "프리픽스 /26은 호스트 비트가 6비트이므로 전체 64개 주소 중 네트워크 주소(.0)와 브로드캐스트 주소(.63)를 제외한 62개를 사용할 수 있습니다.",
+        "correct_reason": "서브넷 마스크가 /26(255.255.255.192)이면 호스트 ID에 할당된 비트 수는 32 - 26 = 6비트입니다. 전체 IP 개수는 2^6 = 64개(192.168.10.0 ~ 192.168.10.63)이며, 이 중 첫 번째 주소(.0, 네트워크 주소)와 마지막 주소(.63, 브로드캐스트 주소)를 제외한 62개가 유효 호스트 IP입니다.",
+        "wrong_reasons": [
+          "유효 IP 62개와 브로드캐스트 주소 192.168.10.63을 정확히 연결한 정답입니다.",
+          "네트워크 주소와 브로드캐스트 주소 2개를 제외하지 않은 전체 주소 개수입니다.",
+          "192.168.10.64는 다음 서브넷의 네트워크 주소입니다.",
+          "프리픽스 /27(호스트 비트 5비트) 기준의 계산 결과입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S3-0020",
+      "major_topic": "3. 응용 SW 기초 기술 활용",
+      "minor_topic": "네트워크 기초 활용",
+      "keyword_tag": "TCP와 UDP 프로토콜",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "전송 계층(4계층) 프로토콜인 TCP(Transmission Control Protocol)의 주요 특징에 대한 설명으로 가장 옳지 않은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "데이터 전송 전 3-Way Handshake 과정을 통해 논리적 연결을 확립하는 연결 지향형 프로토콜이다.",
+        "패킷의 전송 순서 보장, 손실 시 재전송, 흐름 제어 및 혼잡 제어 기능을 제공한다.",
+        "수신 측의 버퍼 오버플로우를 방지하기 위해 슬라이딩 윈도우(Sliding Window) 기법을 사용한다.",
+        "헤더 크기가 8바이트로 고정되어 오버헤드가 적고 실시간 스트리밍 전송에 최적화되어 있다."
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "8바이트 고정 헤더와 비연결형 실시간 전송 특성은 UDP(User Datagram Protocol)에 대한 설명입니다.",
+        "correct_reason": "TCP 헤더의 기본 크기는 20바이트(옵션 포함 시 최대 60바이트)이며 신뢰성 보장을 위한 제어 필드가 많습니다. 헤더가 8바이트로 고정되어 오버헤드가 적고 실시간 스트리밍 등에 주로 활용되는 프로토콜은 비연결형인 UDP입니다.",
+        "wrong_reasons": [
+          "TCP는 3-Way Handshake로 연결을 수립하고 4-Way Handshake로 연결을 해제하는 연결 지향형 프로토콜입니다.",
+          "TCP는 시퀀스 번호와 확인 응답(ACK)을 통해 순서 보장과 재전송, 흐름·혼잡 제어를 수행합니다.",
+          "TCP는 수신 측 처리 능력에 맞춰 송신량을 조절하는 슬라이딩 윈도우 기반 흐름 제어를 사용합니다.",
+          "UDP의 특징을 서술한 옳지 않은 설명이므로 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    }
+  ]
+}

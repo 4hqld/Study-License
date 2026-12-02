@@ -1,0 +1,646 @@
+{
+  "subject_number": 4,
+  "subject_name": "정보시스템 구축 관리",
+  "questions": [
+    {
+      "question_id": "EIP27-S4-0001",
+      "major_topic": "1. IT 프로젝트 정보시스템 구축 관리",
+      "minor_topic": "네트워크 관련 신기술 및 구축 관리",
+      "keyword_tag": "소프트웨어 정의 네트워크(SDN)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "네트워크 장비의 제어 평면(Control Plane)과 데이터 평면(Data Plane)을 분리하여, 중앙 집중화된 컨트롤러를 통해 소프트웨어 프로그래밍 방식으로 네트워크 트래픽 경로와 정책을 동적으로 제어하는 차세대 네트워크 기술은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "SDN(Software-Defined Networking)",
+        "SAN(Storage Area Network)",
+        "VLAN(Virtual Local Area Network)",
+        "CDN(Content Delivery Network)"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "SDN은 라우터·스위치의 제어 기능(Control Plane)과 패킷 전달 기능(Data Plane)을 분리해 중앙 컨트롤러로 제어하는 기술입니다.",
+        "correct_reason": "SDN(Software-Defined Networking)은 기존 네트워크 장비에 통합되어 있던 제어 평면과 데이터 평면을 분리하고, OpenFlow 등의 표준 프로토콜을 통해 중앙 컨트롤러에서 소프트웨어적으로 트래픽 경로를 유연하게 제어하는 기술입니다.",
+        "wrong_reasons": [
+          "SDN에 대한 정확한 설명으로 정답입니다.",
+          "SAN은 서버와 대용량 저장장치(스토리지)를 고속 광채널(Fibre Channel) 스위치로 연결하는 전용 스토리지 네트워크입니다.",
+          "VLAN은 물리적 배치와 무관하게 논리적으로 브로드캐스트 도메인을 분할하는 가상 랜 기술입니다.",
+          "CDN은 지리적으로 분산된 캐시 서버를 통해 사용자에게 웹 콘텐츠를 빠르게 전송하는 네트워크 기술입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S4-0002",
+      "major_topic": "1. IT 프로젝트 정보시스템 구축 관리",
+      "minor_topic": "HW 구축 관리",
+      "keyword_tag": "클라우드 컴퓨팅 서비스 모델",
+      "difficulty": "EASY",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "기업의 인프라 운영팀이 물리적 서버, 스토리지, 네트워크 장비의 구매 및 유지보수 부담을 없애기 위해 클라우드 제공업체로부터 가상 서버 인스턴스와 블록 스토리지만을 임대하고, 그 위의 운영체제(OS), 미들웨어, 애플리케이션은 직접 설치하여 운영하고 있다. 이 기업이 이용 중인 클라우드 서비스 유형은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "IaaS(Infrastructure as a Service)",
+        "PaaS(Platform as a Service)",
+        "SaaS(Software as a Service)",
+        "FaaS(Function as a Service)"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "가상화된 서버·스토리지·네트워크 등 IT 인프라 자원만 제공하고 OS 이상은 사용자가 직접 관리하는 모델은 IaaS입니다.",
+        "correct_reason": "IaaS(Infrastructure as a Service)는 클라우드 공급자가 물리적 하드웨어와 가상화 계층(서버, 스토리지, 네트워크)까지 관리하여 제공하고, 사용자는 그 위에 원하는 운영체제, 런타임, 애플리케이션을 직접 구축·운영하는 서비스 모델입니다.",
+        "wrong_reasons": [
+          "IaaS에 대한 정확한 설명으로 정답입니다.",
+          "PaaS는 OS와 미들웨어, 개발 실행 환경(플랫폼)까지 제공하여 개발자가 애플리케이션 코드와 데이터만 관리하는 모델입니다.",
+          "SaaS는 완성된 소프트웨어 애플리케이션 자체를 웹 브라우저 등을 통해 구독 형태로 바로 이용하는 모델입니다.",
+          "FaaS는 서버 관리 없이 이벤트 기반으로 특정 함수(코드 블록) 단위로 실행하고 과금하는 서버리스 컴퓨팅 모델입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S4-0003",
+      "major_topic": "1. IT 프로젝트 정보시스템 구축 관리",
+      "minor_topic": "SW 구축 관리",
+      "keyword_tag": "프로젝트 일정 관리(CPM 임계경로)",
+      "difficulty": "HARD",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "신규 시스템 구축 프로젝트의 작업(Activity)별 선행 관계와 소요 기간이 다음과 같을 때, 프로젝트 전체를 완료하는 데 필요한 최소 소요 기간(임계경로 길이)은?",
+      "context_box": "작업 A(선행: 없음, 3일) / 작업 B(선행: A, 4일) / 작업 C(선행: A, 6일) / 작업 D(선행: B, 5일) / 작업 E(선행: C, 2일) / 작업 F(선행: D, E, 3일)",
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "14일",
+        "15일",
+        "16일",
+        "17일"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "가능한 두 경로 A→B→D→F(15일)와 A→C→E→F(14일) 중 가장 긴 경로인 15일이 임계경로(Critical Path)입니다.",
+        "correct_reason": "프로젝트 시작부터 종료(F)까지의 경로는 크게 두 가지입니다. 첫 번째 경로 A(3) → B(4) → D(5) → F(3)의 합계는 15일이며, 두 번째 경로 A(3) → C(6) → E(2) → F(3)의 합계는 14일입니다. 모든 작업이 완료되어야 프로젝트가 종료되므로 가장 오래 걸리는 경로인 15일이 최소 소요 기간(임계경로)입니다.",
+        "wrong_reasons": [
+          "14일은 두 번째 경로(A→C→E→F)의 소요 기간으로, 작업 D가 아직 완료되지 않아 F를 시작할 수 없습니다.",
+          "임계경로 A→B→D→F의 총 소요 기간인 15일이 정답입니다.",
+          "16일은 어느 경로의 합과도 일치하지 않습니다. 경로는 A→B→D→F(15일)와 A→C→E→F(14일) 두 가지뿐입니다.",
+          "17일은 작업 C(6일)와 D(5일)를 한 경로에 함께 더하는 등 선행 관계를 잘못 적용한 값입니다. C와 D는 서로 다른 경로에 있습니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S4-0004",
+      "major_topic": "1. IT 프로젝트 정보시스템 구축 관리",
+      "minor_topic": "네트워크 관련 신기술 및 구축 관리",
+      "keyword_tag": "네트워크 가상화 기술(NFV)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "전용 하드웨어 장비로 구축되던 방화벽, 라우터, 로드밸런서 등의 네트워크 기능을 범용 서버(x86 등) 위의 가상 머신이나 컨테이너 형태로 소프트웨어화하여 배포·관리하는 기술은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "NFV(Network Functions Virtualization)",
+        "NAT(Network Address Translation)",
+        "MPLS(Multi-Protocol Label Switching)",
+        "QoS(Quality of Service)"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "고가의 전용 네트워크 장비 기능을 범용 서버 상의 가상화 소프트웨어로 구현하는 기술은 NFV입니다.",
+        "correct_reason": "NFV(Network Functions Virtualization, 네트워크 기능 가상화)는 기존에 전용 하드웨어 어플라이언스로 제공되던 방화벽, 침입탐지시스템, 부하분산기 등의 네트워크 기능을 표준 범용 서버에서 실행되는 가상화 소프트웨어(VNF)로 대체하는 기술입니다.",
+        "wrong_reasons": [
+          "NFV에 대한 정확한 설명으로 정답입니다.",
+          "NAT는 사설 IP 주소와 공인 IP 주소 간 변환을 수행하여 IPv4 주소 고갈을 완화하는 기술입니다.",
+          "MPLS는 패킷의 IP 헤더 대신 짧은 고정 길이의 레이블(Label)을 붙여 고속 스위칭을 수행하는 전송 기술입니다.",
+          "QoS는 네트워크 트래픽의 중요도에 따라 대역폭, 지연 시간, 패킷 손실률 등 전송 품질을 보장하는 기술입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S4-0005",
+      "major_topic": "1. IT 프로젝트 정보시스템 구축 관리",
+      "minor_topic": "DB 구축 관리",
+      "keyword_tag": "고가용성(HA) 구성 방식",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "데이터베이스 및 서버 시스템의 무중단 운영을 위한 고가용성(HA, High Availability) 클러스터 구성 방식 중, 평상시에는 주 시스템(Primary)만 서비스를 처리하고 대기 시스템(Standby)은 유휴 상태로 상태를 감시하다가 주 시스템 장애 시 페일오버(Failover)를 통해 서비스를 인계받는 방식은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "Active-Standby 방식",
+        "Active-Active 방식",
+        "Scale-Up 방식",
+        "Sharding 방식"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "평시 한쪽 노드만 가동하고 장애 발생 시 대기 노드가 자원을 인계받는 이중화 구성은 Active-Standby 방식입니다.",
+        "correct_reason": "Active-Standby 방식은 운영 노드(Active)가 단독으로 서비스를 수행하고 예비 노드(Standby)가 대기하다가, 하트비트(Heartbeat) 감지 등을 통해 장애가 확인되면 자동으로 제어권을 넘겨받는 고가용성 구성 방식입니다.",
+        "wrong_reasons": [
+          "Active-Standby 방식에 대한 정확한 설명으로 정답입니다.",
+          "Active-Active 방식은 두 개 이상의 노드가 평상시에도 동시에 트래픽을 분산 처리하며 가동되는 구성 방식입니다.",
+          "Scale-Up은 기존 서버의 CPU, 메모리 등 하드웨어 사양을 업그레이드하여 성능을 높이는 수직적 확장 기법입니다.",
+          "Sharding은 대용량 데이터베이스의 데이터를 여러 독립된 DB 인스턴스로 수평 분할하여 분산 저장하는 기법입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S4-0006",
+      "major_topic": "2. 소프트웨어 개발 보안 구축",
+      "minor_topic": "SW 개발 보안 구현",
+      "keyword_tag": "시큐어 코딩 - SQL 삽입(SQL Injection)",
+      "difficulty": "MEDIUM",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 Java JDBC 코드에서 외부 입력값(userId)을 문자열 연결(+)로 SQL 쿼리에 직접 결합하여 발생하고 있는 보안 취약점과 이를 해결하기 위한 가장 적절한 대응 방안은?",
+      "context_box": null,
+      "code_block": {
+        "language": "java",
+        "code": "String query = \"SELECT * FROM USERS WHERE ID = '\" + userId + \"'\";\nStatement stmt = conn.createStatement();\nResultSet rs = stmt.executeQuery(query);"
+      },
+      "options": [
+        "SQL 삽입(SQL Injection) 취약점 - PreparedStatement를 사용하여 바인딩 변수(?)로 처리한다.",
+        "크로스 사이트 스크립팅(XSS) 취약점 - 입력값의 HTML 특수문자를 이스케이프 처리한다.",
+        "크로스 사이트 요청 위조(CSRF) 취약점 - 요청마다 일회용 보안 토큰(CSRF Token)을 검증한다.",
+        "경로 조작 및 자원 삽입 취약점 - 파일 경로에서 상위 디렉토리 이동 문자(../)를 제거한다."
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "외부 입력을 동적 문자열 결합으로 쿼리에 포함하면 SQL 삽입 공격에 노출되며, PreparedStatement의 매개변수 바인딩으로 방어해야 합니다.",
+        "correct_reason": "Statement 객체에 사용자 입력(userId)을 문자열 연산(+)으로 직접 연결하면 공격자가 ' OR '1'='1 같은 악의적 SQL 구문을 주입해 인증을 우회하거나 데이터를 탈취할 수 있습니다. 이를 막기 위해서는 쿼리 구조를 미리 컴파일하고 파라미터를 값으로만 바인딩하는 PreparedStatement를 사용해야 합니다.",
+        "wrong_reasons": [
+          "SQL 삽입 취약점의 원인과 PreparedStatement 대응 방안을 정확히 설명한 정답입니다.",
+          "XSS는 웹 페이지에 악성 스크립트를 삽입해 다른 사용자의 브라우저에서 실행되도록 하는 취약점입니다.",
+          "CSRF는 인증된 사용자의 권한을 도용해 의도하지 않은 요청을 서버에 전송하도록 유도하는 취약점입니다.",
+          "경로 조작 취약점은 외부 입력값을 파일 경로나 파일명으로 직접 사용할 때 발생하는 취약점입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S4-0007",
+      "major_topic": "2. 소프트웨어 개발 보안 구축",
+      "minor_topic": "SW 개발 보안 구현",
+      "keyword_tag": "시큐어 코딩 - XSS와 CSRF",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "웹 애플리케이션 보안 취약점 중, 공격자가 게시판 글이나 댓글에 악성 JavaScript 코드를 저장해 두고 일반 사용자가 해당 페이지를 열람할 때 사용자의 브라우저에서 스크립트가 실행되어 세션 쿠키 탈취 등의 피해를 유발하는 공격 기법은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "Stored XSS(저장형 크로스 사이트 스크립팅)",
+        "CSRF(크로스 사이트 요청 위조)",
+        "Directory Listing(디렉토리 인덱싱)",
+        "Buffer Overflow(버퍼 오버플로우)"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "악성 스크립트를 서버 DB(게시판 등)에 저장해 두었다가 열람자의 브라우저에서 실행시키는 공격은 Stored XSS입니다.",
+        "correct_reason": "저장형 XSS(Stored XSS)는 공격자가 삽입한 악성 스크립트가 웹 서버의 데이터베이스에 영구적으로 저장된 후, 해당 게시글을 조회하는 불특정 다수 피해자의 웹 브라우저에서 스크립트가 실행되어 쿠키·세션 정보를 탈취하는 공격 기법입니다.",
+        "wrong_reasons": [
+          "Stored XSS에 대한 정확한 설명으로 정답입니다.",
+          "CSRF는 사용자가 자신의 의지와 무관하게 공격자가 의도한 행위(비밀번호 변경, 송금 등)를 특정 웹사이트에 요청하게 만드는 공격입니다.",
+          "Directory Listing은 웹 서버 설정 오류로 인덱스 파일이 없을 때 디렉토리 내부 파일 목록이 외부에 그대로 노출되는 취약점입니다.",
+          "Buffer Overflow는 할당된 메모리 버퍼 크기를 초과하는 데이터를 기록해 인접 메모리 영역을 덮어쓰는 취약점입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S4-0008",
+      "major_topic": "2. 소프트웨어 개발 보안 구축",
+      "minor_topic": "SW 개발 보안 설계",
+      "keyword_tag": "대칭키 및 비대칭키 암호 알고리즘",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "암호화 알고리즘 중 암호화와 복호화에 서로 다른 키(공개키와 개인키)를 사용하는 비대칭키(공개키) 암호 알고리즘으로만 올바르게 묶인 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "RSA, ECC, ElGamal",
+        "AES, SEED, ARIA",
+        "DES, 3DES, IDEA",
+        "SHA-256, MD5, HMAC"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "RSA, ECC, ElGamal은 공개키와 개인키 쌍을 사용하는 대표적인 비대칭키 암호 알고리즘입니다.",
+        "correct_reason": "소인수분해 난제 기반의 RSA, 타원곡선 암호인 ECC, 이산대수 난제 기반의 ElGamal은 모두 암호화 키와 복호화 키가 다른 비대칭키(공개키) 암호 알고리즘입니다.",
+        "wrong_reasons": [
+          "모두 비대칭키(공개키) 암호 알고리즘으로만 구성된 정답입니다.",
+          "AES, SEED, ARIA는 모두 암호화와 복호화에 동일한 키를 사용하는 대칭키 블록 암호 알고리즘입니다.",
+          "DES, 3DES, IDEA 역시 모두 대칭키 암호 알고리즘에 속합니다.",
+          "SHA-256, MD5, HMAC은 복호화가 불가능한 단방향 해시(Hash) 및 메시지 인증 코드 알고리즘입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S4-0009",
+      "major_topic": "2. 소프트웨어 개발 보안 구축",
+      "minor_topic": "SW 개발 보안 설계",
+      "keyword_tag": "단방향 해시 함수와 솔트(Salt)",
+      "difficulty": "HARD",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "사용자 비밀번호를 데이터베이스에 안전하게 저장하기 위해 단방향 해시 함수를 적용할 때, 동일한 비밀번호를 사용하는 두 사용자의 해시 결과값이 서로 다르게 생성되도록 각 사용자마다 고유하게 생성해 비밀번호 원문에 결합하는 임의의 문자열은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "솔트(Salt)",
+        "논스(Nonce)",
+        "세션 토큰(Session Token)",
+        "초기화 벡터(IV)"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "해시 함수 입력 전 원문에 추가하는 고유한 랜덤 문자열은 솔트(Salt)이며, 레인보우 테이블 공격을 무력화합니다.",
+        "correct_reason": "솔트(Salt)는 비밀번호를 해싱하기 전에 원문 데이터에 덧붙이는 사용자별 고유 난수 문자열입니다. 이를 적용하면 동일한 비밀번호라도 DB에 저장되는 다이제스트(해시값)가 달라지므로 미리 계산된 해시 표인 레인보우 테이블(Rainbow Table) 공격을 방어할 수 있습니다.",
+        "wrong_reasons": [
+          "솔트(Salt)에 대한 정확한 설명으로 정답입니다.",
+          "논스(Nonce)는 인증 프로토콜이나 블록체인 등에서 재전송 공격(Replay Attack)을 방지하기 위해 한 번만 사용하는 임의의 숫자입니다.",
+          "세션 토큰은 로그인 이후 사용자의 인증 상태를 유지하기 위해 발급하는 식별자입니다.",
+          "초기화 벡터(IV)는 블록 암호 운용 모드(CBC 등)에서 첫 번째 블록을 암호화할 때 사용하는 임의의 값입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S4-0010",
+      "major_topic": "2. 소프트웨어 개발 보안 구축",
+      "minor_topic": "SW 개발 보안 설계",
+      "keyword_tag": "전자서명(Digital Signature)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "송신자가 보낸 전자문서의 위·변조 여부(무결성), 송신자 신원 확인(인증), 그리고 송신자가 추후 발송 사실을 부인하지 못하도록(부인 방지) 보장하기 위해 사용하는 전자서명(Digital Signature) 생성 시, 송신자가 원문의 해시값을 암호화할 때 사용하는 키는?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "송신자의 개인키(Private Key)",
+        "송신자의 공개키(Public Key)",
+        "수신자의 개인키(Private Key)",
+        "수신자의 공개키(Public Key)"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "전자서명은 송신자 본인만 보유한 '송신자의 개인키'로 암호화하고, 수신자는 '송신자의 공개키'로 복호화하여 검증합니다.",
+        "correct_reason": "전자서명에서는 오직 송신자만이 서명을 생성할 수 있어야 하므로 송신자의 개인키(Private Key)로 문서의 해시값을 암호화하여 서명을 생성합니다. 수신자는 공개된 송신자의 공개키(Public Key)로 이를 복호화하여 무결성과 송신자 신원을 검증합니다.",
+        "wrong_reasons": [
+          "송신자의 개인키로 암호화하는 것이 전자서명의 핵심 원리로 정답입니다.",
+          "송신자의 공개키는 수신자가 전자서명을 검증(복호화)할 때 사용하는 키입니다.",
+          "수신자의 개인키는 수신자가 자신에게 암호화되어 전송된 기밀 문서를 복호화할 때 사용하는 키입니다.",
+          "수신자의 공개키는 송신자가 데이터의 기밀성을 보장하기 위해 문서를 암호화할 때 사용하는 키입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S4-0011",
+      "major_topic": "1. IT 프로젝트 정보시스템 구축 관리",
+      "minor_topic": "네트워크 관련 신기술 및 구축 관리",
+      "keyword_tag": "무선 네트워크 신기술(메시 네트워크)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "차세대 무선 네트워크 토폴로지 중 고정된 중앙 기지국이나 유선 백본망에 의존하지 않고, 각 단말 노드들이 서로 그물망처럼 직접 연결되어 데이터를 다중 홉(Multi-hop) 방식으로 중계함으로써 특정 노드에 장애가 발생해도 우회 경로로 통신을 유지할 수 있는 네트워크 기술은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "스타 토폴로지(Star Topology)",
+        "메시 네트워크(Mesh Network)",
+        "버스 토폴로지(Bus Topology)",
+        "포인트 투 포인트(Point-to-Point)"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "노드 간 다중 경로로 그물망처럼 상호 연결되어 장애 우회와 자가 치유(Self-healing)가 가능한 구조는 메시 네트워크입니다.",
+        "correct_reason": "메시 네트워크(Mesh Network)는 각 노드가 여러 인접 노드와 직접 연결되어 라우팅 기능을 함께 수행하므로, 중앙 인프라 없이도 넓은 커버리지를 확보할 수 있고 일부 노드의 장애 시 다른 경로로 자동 우회하는 고신뢰성을 제공합니다.",
+        "wrong_reasons": [
+          "스타 토폴로지는 중앙 허브나 스위치를 중심으로 모든 단말이 1:1로 연결되는 구조로, 중앙 장비 장애 시 전체 통신이 중단됩니다.",
+          "메시 네트워크에 대한 정확한 설명으로 정답입니다.",
+          "버스 토폴로지는 하나의 공통 회선(백본 케이블)에 여러 단말이 분기하여 연결되는 유선 네트워크 구조입니다.",
+          "포인트 투 포인트는 두 개의 장치만을 전용 회선으로 직접 연결하는 1:1 통신 방식입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S4-0012",
+      "major_topic": "1. IT 프로젝트 정보시스템 구축 관리",
+      "minor_topic": "SW 구축 관리",
+      "keyword_tag": "컨테이너 오케스트레이션(Kubernetes)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "다수의 컨테이너화된 애플리케이션을 여러 호스트 서버에 자동으로 배포하고, 트래픽 부하에 따른 오토 스케일링(Auto-scaling), 장애 발생 시 컨테이너 자동 재시작(Self-healing), 무중단 롤링 업데이트를 통합 관리하는 오픈소스 컨테이너 오케스트레이션 플랫폼은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "Terraform",
+        "Ansible",
+        "Kubernetes",
+        "Prometheus"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "다수 컨테이너의 배포, 확장, 복구, 서비스 디스커버리를 자동화하는 대표 플랫폼은 Kubernetes입니다.",
+        "correct_reason": "쿠버네티스(Kubernetes)는 컨테이너화된 워크로드와 서비스를 클러스터 단위로 관리하기 위한 컨테이너 오케스트레이션 플랫폼으로, 파드(Pod) 스케줄링, 자동 복구, 수평 확장, 로드밸런싱 기능을 제공합니다.",
+        "wrong_reasons": [
+          "Terraform은 코드형 인프라(IaC) 도구로 클라우드 및 온프레미스 인프라 리소스를 선언적 코드로 프로비저닝하는 도구입니다.",
+          "Ansible은 에이전트 없이 SSH를 통해 서버 설정 관리와 애플리케이션 배포를 자동화하는 구성 관리 도구입니다.",
+          "Kubernetes에 대한 정확한 설명으로 정답입니다.",
+          "Prometheus는 시계열(Time-series) 데이터를 수집하고 경고(Alert)를 처리하는 오픈소스 시스템 모니터링 도구입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S4-0013",
+      "major_topic": "2. 소프트웨어 개발 보안 구축",
+      "minor_topic": "SW 개발 보안 설계",
+      "keyword_tag": "인증 및 권한 부여 표준(OAuth 2.0)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "웹 및 모바일 애플리케이션 환경에서 사용자가 제3자 애플리케이션(Client)에게 자신의 비밀번호를 직접 제공하지 않고도, 인증 서버로부터 발급받은 접근 토큰(Access Token)을 통해 특정 리소스에 대한 제한된 접근 권한을 위임할 수 있도록 하는 개방형 인가(Authorization) 표준 프로토콜은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "SAML 1.0",
+        "RADIUS",
+        "TACACS+",
+        "OAuth 2.0"
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "비밀번호 노출 없이 Access Token 기반으로 제3자 애플리케이션에 접근 권한을 위임하는 표준 프레임워크는 OAuth 2.0입니다.",
+        "correct_reason": "OAuth 2.0은 리소스 소유자(사용자)가 제3자 클라이언트 애플리케이션에 계정 자격 증명(ID/PW)을 공유하지 않고, 인가 서버(Authorization Server)가 발급한 토큰을 이용해 보호된 자원에 접근할 수 있도록 권한을 위임하는 산업 표준 인가 프로토콜입니다.",
+        "wrong_reasons": [
+          "SAML은 주로 기업 환경의 통합 인증(SSO)을 위해 XML 기반으로 인증 및 인가 데이터를 교환하는 표준입니다.",
+          "RADIUS는 네트워크 접속 서버에서 원격 사용자의 인증, 인가, 계정관리를 수행하기 위해 UDP를 사용하는 AAA 프로토콜입니다.",
+          "TACACS+는 시스코에서 개발한 네트워크 장비 접근 제어용 AAA 프로토콜로 TCP 49번 포트를 사용합니다.",
+          "OAuth 2.0에 대한 정확한 설명으로 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S4-0014",
+      "major_topic": "2. 소프트웨어 개발 보안 구축",
+      "minor_topic": "SW 개발 보안 구현",
+      "keyword_tag": "시큐어 코딩 - 버퍼 오버플로우",
+      "difficulty": "HARD",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 C언어 코드에서 입력 문자열의 길이를 검증하지 않고 고정 크기 배열에 복사하여 발생하는 보안 취약점과 이를 예방하기 위한 시큐어 코딩 조치로 가장 적절한 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": "c",
+        "code": "#include <string.h>\n\nvoid copy_input(char *user_input) {\n    char buffer[16];\n    strcpy(buffer, user_input);\n}"
+      },
+      "options": [
+        "버퍼 오버플로우(Buffer Overflow) - strncpy 또는 snprintf를 사용하여 복사할 최대 바이트 길이를 버퍼 크기로 제한한다.",
+        "널 포인터 역참조(Null Pointer Dereference) - 포인터 사용 전 NULL 여부를 조건문으로 검사한다.",
+        "경쟁 조건(Race Condition) - 공유 자원에 접근하는 임계 구역에 뮤텍스(Mutex) 동기화를 적용한다.",
+        "하드코딩된 중요정보(Hardcoded Credentials) - 소스코드 내 상수 문자열을 외부 암호화 설정 파일로 분리한다."
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "크기 제한 없는 strcpy() 함수 사용은 스택 버퍼 오버플로우를 유발하므로 길이를 제한하는 안전한 함수를 사용해야 합니다.",
+        "correct_reason": "16바이트 크기의 지역 배열 buffer에 길이 검증 없이 strcpy()로 외부 입력을 복사하면, 16바이트를 초과하는 입력이 인접한 스택 프레임의 복귀 주소(Return Address)를 덮어쓰는 스택 기반 버퍼 오버플로우가 발생합니다. 이를 방지하려면 복사 길이를 명시적으로 제한하는 strncpy()나 snprintf() 등을 사용하고 널 종료 문자를 보장해야 합니다.",
+        "wrong_reasons": [
+          "버퍼 오버플로우 취약점과 길이 제한 함수 사용 대책을 정확히 설명한 정답입니다.",
+          "널 포인터 역참조는 NULL 값을 가진 포인터가 가리키는 메모리에 접근하려 할 때 프로그램이 비정상 종료되는 결함입니다.",
+          "경쟁 조건은 멀티스레드 또는 멀티프로세스 환경에서 공유 자원에 대한 접근 순서가 제어되지 않을 때 발생하는 결함입니다.",
+          "하드코딩된 중요정보는 비밀번호나 암호화 키를 소스코드 내부에 평문으로 직접 작성하는 보안 약점입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S4-0015",
+      "major_topic": "3. 시스템 보안 구축",
+      "minor_topic": "시스템 보안 설계",
+      "keyword_tag": "접근 통제 모델(DAC, MAC, RBAC)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "시스템 보안의 접근 통제(Access Control) 모델 중, 사용자의 신원이 아니라 조직 내 직무나 직책(예: 인사담당자, 시스템관리자, 일반직원)에 부여된 권한 집합을 기반으로 객체에 대한 접근을 제어하여 대규모 조직의 권한 관리 효율성을 높이는 모델은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "임의적 접근 통제(DAC, Discretionary Access Control)",
+        "강제적 접근 통제(MAC, Mandatory Access Control)",
+        "역할 기반 접근 통제(RBAC, Role-Based Access Control)",
+        "속성 기반 접근 통제(ABAC, Attribute-Based Access Control)"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "개별 사용자가 아닌 역할(Role)에 권한을 할당하고 사용자에게 역할을 부여해 통제하는 방식은 RBAC입니다.",
+        "correct_reason": "역할 기반 접근 통제(RBAC)는 조직 내 역할(Role) 단위로 접근 권한을 정의하고, 각 사용자에게 직무에 맞는 역할을 할당함으로써 인사 이동이나 조직 변경 시 권한 관리를 단순화하고 일관성을 유지하는 접근 통제 모델입니다.",
+        "wrong_reasons": [
+          "임의적 접근 통제(DAC)는 데이터나 자원의 소유자가 자신의 판단에 따라 다른 사용자에게 접근 권한을 부여하거나 철회하는 모델입니다.",
+          "강제적 접근 통제(MAC)는 주체(사용자)의 보안 등급과 객체(자원)의 비밀 등급을 시스템 정책으로 비교하여 강제 통제하는 모델입니다.",
+          "역할 기반 접근 통제(RBAC)에 대한 정확한 설명으로 정답입니다.",
+          "속성 기반 접근 통제(ABAC)는 사용자, 자원, 환경(접속 시간, 위치 등)의 다양한 속성을 조합한 정책 규칙으로 접근을 평가하는 모델입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S4-0016",
+      "major_topic": "3. 시스템 보안 구축",
+      "minor_topic": "시스템 보안 설계",
+      "keyword_tag": "보안 모델(BLP와 Biba)",
+      "difficulty": "HARD",
+      "question_type": "CONCEPT",
+      "question_text": "강제적 접근 통제(MAC)를 구현하기 위한 수학적 보안 모델 중, 기밀성(Confidentiality) 보장을 최우선으로 하며 '상위 보안 등급의 주체는 하위 등급의 객체에 쓰기(Write)가 금지되고(No Write Down), 하위 보안 등급의 주체는 상위 등급의 객체를 읽기(Read)가 금지된다(No Read Up)'는 규칙을 적용하는 모델은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "비바 모델(Biba Model)",
+        "벨-라파듈라 모델(Bell-LaPadula Model)",
+        "클락-윌슨 모델(Clark-Wilson Model)",
+        "만리장성 모델(Chinese Wall Model)"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "기밀성 유지를 목적으로 No Read Up과 No Write Down 규칙을 적용하는 군사 보안 모델은 벨-라파듈라(BLP) 모델입니다.",
+        "correct_reason": "벨-라파듈라(Bell-LaPadula, BLP) 모델은 기밀성(Confidentiality)을 보장하기 위해 낮은 등급 사용자가 높은 등급 기밀을 읽지 못하게 하고(Simple Security Property: No Read Up), 높은 등급 사용자가 낮은 등급 문서에 기밀을 기록해 유출하지 못하게 하는(*-Property: No Write Down) 보안 모델입니다.",
+        "wrong_reasons": [
+          "비바 모델(Biba Model)은 무결성(Integrity) 보장을 목적으로 하며, BLP와 반대로 No Read Down과 No Write Up 규칙을 적용합니다.",
+          "벨-라파듈라 모델에 대한 정확한 설명으로 정답입니다.",
+          "클락-윌슨 모델(Clark-Wilson Model)은 상업용 환경에서 데이터 무결성을 유지하기 위해 직무 분리와 잘 정의된 트랜잭션을 강조하는 모델입니다.",
+          "만리장성 모델(Chinese Wall Model)은 이해 상충(Conflict of Interest) 방지를 위해 동일 이해집단 내 다른 기업 정보 접근을 차단하는 모델입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S4-0017",
+      "major_topic": "3. 시스템 보안 구축",
+      "minor_topic": "시스템 보안 구현",
+      "keyword_tag": "정보보안 솔루션(WAF, NAC, SIEM, IPS)",
+      "difficulty": "MEDIUM",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "사내 내부 네트워크에 접속하려는 모든 단말기(PC, 노트북 등)의 MAC 주소 인증, 백신 설치 및 최신 보안 패치 적용 여부, OS 무결성 상태를 사전 점검하여 보안 정책을 충족하지 못한 단말의 네트워크 접근을 차단하거나 격리 네트워크(VLAN)로 유도하는 보안 솔루션은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "WAF(Web Application Firewall)",
+        "SIEM(Security Information and Event Management)",
+        "DLP(Data Loss Prevention)",
+        "NAC(Network Access Control)"
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "단말기가 내부 네트워크에 접속하기 전 인증과 보안 무결성(패치, 백신 등)을 검증해 접근을 통제하는 솔루션은 NAC입니다.",
+        "correct_reason": "NAC(Network Access Control, 네트워크 접근 제어)는 단말기가 내부망에 연결될 때 사용자 인증과 함께 백신 구동 여부, 보안 업데이트 상태 등 엔드포인트 무결성을 검사하고 미준수 단말을 격리 또는 차단하는 네트워크 보안 솔루션입니다.",
+        "wrong_reasons": [
+          "WAF(웹 애플리케이션 방화벽)는 HTTP/HTTPS 웹 트래픽의 페이로드를 분석하여 SQL 삽입, XSS 등 웹 공격을 탐지·차단하는 장비입니다.",
+          "SIEM은 방화벽, IDS, 서버, 네트워크 장비 등에서 발생하는 대량의 로그와 보안 이벤트를 수집·상관 분석하는 통합 보안 관제 솔루션입니다.",
+          "DLP(데이터 유출 방지)는 내부 중요 정보가 이메일, 메신저, USB 등 외부 경로로 무단 반출되는 것을 탐지·차단하는 솔루션입니다.",
+          "NAC에 대한 정확한 설명으로 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S4-0018",
+      "major_topic": "3. 시스템 보안 구축",
+      "minor_topic": "시스템 보안 구현",
+      "keyword_tag": "서비스 거부(DoS) 공격 유형",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "서비스 거부(DoS) 공격 기법 중, 공격자가 출발지 IP 주소를 피해자 시스템의 IP 주소로 위조(IP Spoofing)한 뒤 네트워크의 브로드캐스트 주소로 대량의 ICMP Echo Request 패킷을 전송하여, 해당 네트워크 내 수많은 호스트가 일제히 피해자 시스템으로 ICMP Echo Reply를 보내게 만드는 증폭 공격은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "스머프 공격(Smurf Attack)",
+        "랜드 공격(Land Attack)",
+        "티어드롭 공격(Teardrop Attack)",
+        "죽음의 핑(Ping of Death)"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "IP 스푸핑과 디렉티드 브로드캐스트(Directed Broadcast)를 악용해 다량의 ICMP 응답 패킷을 피해자에게 집중시키는 공격은 스머프 공격입니다.",
+        "correct_reason": "스머프 공격(Smurf Attack)은 출발지 IP를 공격 대상의 IP로 변조한 ICMP Echo Request를 브로드캐스트 주소로 전송하여, 동일 서브넷의 모든 호스트가 응답 패킷(ICMP Echo Reply)을 피해자 서버로 쏟아붓게 만드는 반사·증폭형 서비스 거부 공격입니다.",
+        "wrong_reasons": [
+          "스머프 공격에 대한 정확한 설명으로 정답입니다.",
+          "랜드 공격(Land Attack)은 패킷의 출발지 IP 주소와 목적지 IP 주소를 모두 피해자 자신의 IP 주소로 동일하게 설정하여 시스템이 자기 자신에게 무한 응답을 처리하게 만드는 공격입니다.",
+          "티어드롭 공격(Teardrop Attack)은 IP 패킷 단편화 재조합 과정에서 오프셋(Offset) 값을 고의로 중첩·변조하여 수신 측 시스템의 재조합 오류 및 마비를 유발하는 공격입니다.",
+          "죽음의 핑(Ping of Death)은 IP 패킷의 최대 허용 크기(65,535바이트)를 초과하는 거대한 ICMP 패킷을 분할 전송하여 수신 측이 재조합할 때 버퍼 오버플로우나 시스템 다운을 유발하는 공격입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S4-0019",
+      "major_topic": "3. 시스템 보안 구축",
+      "minor_topic": "시스템 보안 구현",
+      "keyword_tag": "인증 프로토콜(Kerberos)",
+      "difficulty": "HARD",
+      "question_type": "CONCEPT",
+      "question_text": "클라이언트-서버 환경에서 신뢰할 수 없는 네트워크 구간을 통해 사용자의 비밀번호를 평문으로 전송하지 않고 티켓(Ticket) 기반으로 상호 인증을 수행하는 프로토콜로, 인증 서버(AS)와 티켓 부여 서버(TGS)로 구성된 키 분배 센터(KDC)를 활용하는 인증 프로토콜은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "CHAP",
+        "PAP",
+        "Kerberos",
+        "EAP"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "KDC(AS와 TGS)가 발급하는 암호화된 티켓(TGT, Service Ticket)을 이용해 안전한 네트워크 인증을 제공하는 프로토콜은 Kerberos입니다.",
+        "correct_reason": "커버로스(Kerberos)는 대칭키 암호화 기술과 신뢰받는 제3자 기관인 키 분배 센터(KDC: 인증 서버 AS + 티켓 부여 서버 TGS)를 이용하여, 비밀번호 전송 없이 티켓 발급을 통해 클라이언트와 서버 간 상호 인증을 수행하는 네트워크 인증 프로토콜입니다.",
+        "wrong_reasons": [
+          "CHAP(Challenge-Handshake Authentication Protocol)은 PPP 연결에서 3방향 핸드셰이크와 해시 함수를 이용해 주기적으로 인증하는 프로토콜입니다.",
+          "PAP(Password Authentication Protocol)는 PPP 연결 시 사용자 ID와 비밀번호를 암호화하지 않은 평문으로 전송하는 초기 인증 프로토콜입니다.",
+          "Kerberos에 대한 정확한 설명으로 정답입니다.",
+          "EAP(Extensible Authentication Protocol)는 무선랜(IEEE 802.1X)이나 PPP 환경에서 다양한 인증 방식을 수용할 수 있도록 설계된 확장형 인증 프레임워크입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-S4-0020",
+      "major_topic": "3. 시스템 보안 구축",
+      "minor_topic": "시스템 보안 구현",
+      "keyword_tag": "가상사설망(VPN)과 IPSec 동작 모드",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "공중망(인터넷)을 전용선처럼 안전하게 사용하기 위한 가상사설망(VPN) 구축 시 네트워크 계층(3계층) 프로토콜인 IPSec을 적용할 때, 기존 IP 패킷의 페이로드뿐만 아니라 원래의 IP 헤더까지 모두 암호화하고 새로운 외부 IP 헤더를 덧붙여 주로 게이트웨이(VPN 장비) 간 통신에 사용되는 동작 모드는?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "전송 모드(Transport Mode)",
+        "터널 모드(Tunnel Mode)",
+        "패시브 모드(Passive Mode)",
+        "브리지 모드(Bridge Mode)"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "원래의 IP 헤더와 페이로드 전체를 암호화하고 새 IP 헤더를 캡슐화하여 게이트웨이 간 VPN 연결에 사용하는 모드는 터널 모드입니다.",
+        "correct_reason": "IPSec의 터널 모드(Tunnel Mode)는 내부 네트워크의 원래 IP 패킷(원본 IP 헤더 + 페이로드) 전체를 암호화하여 보호하고, 외부 인터넷 라우팅을 위한 새로운 IP 헤더를 앞단에 추가하는 방식으로 주로 사이트 간(Site-to-Site) VPN 게이트웨이 구간에 사용됩니다.",
+        "wrong_reasons": [
+          "전송 모드(Transport Mode)는 기존 IP 헤더는 그대로 유지하고 상위 계층 페이로드(데이터 영역)만 암호화하여 주로 종단 호스트 간(End-to-End) 통신에 사용됩니다.",
+          "터널 모드에 대한 정확한 설명으로 정답입니다.",
+          "패시브 모드는 FTP에서 서버가 데이터 전송용 포트를 열어 알려 주고 클라이언트가 그 포트로 접속하는 연결 방식으로, IPSec의 동작 모드가 아닙니다.",
+          "브리지 모드는 네트워크 장비가 별도의 라우팅이나 NAT 없이 2계층 데이터 링크 수준에서 패킷을 그대로 전달하는 동작 모드입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    }
+  ]
+}
