@@ -7,6 +7,7 @@ import { attempts, certifications, questions, type AttemptAnswer, type ExamType 
 import { getCurrentUser } from "@/lib/auth";
 import { gradePractical } from "@/lib/grading";
 import { activeQuestion } from "@/lib/question-filter";
+import { pickBalanced } from "@/lib/exam-pick";
 
 export type ExamQuestion = {
   id: number;
@@ -21,7 +22,7 @@ function asType(v: unknown): ExamType {
   return v === "practical" ? "practical" : "written";
 }
 
-/** 문제를 무작위로 뽑아 반환 (정답·해설 제외) */
+/** 문제를 무작위로 뽑아 반환 (정답·해설 제외). 필기 전체 과목 출제는 과목별 균등 출제 */
 export async function startExam(input: {
   slug: string;
   type: ExamType;
@@ -33,17 +34,28 @@ export async function startExam(input: {
   if (!(await getCurrentUser())) return { error: "로그인이 필요합니다." };
   const db = await getDb();
   const [cert] = await db
-    .select({ id: certifications.id })
+    .select({ id: certifications.id, subjects: certifications.subjects })
     .from(certifications)
     .where(eq(certifications.slug, input.slug));
   if (!cert) return { error: "존재하지 않는 자격증입니다." };
 
+  const type = asType(input.type);
   const count = Math.max(1, Math.min(100, Math.floor(input.count) || 10));
-  const conds = [eq(questions.certId, cert.id), eq(questions.type, asType(input.type))];
+  const conds = [eq(questions.certId, cert.id), eq(questions.type, type)];
   if (activeQuestion) conds.push(activeQuestion);
   if (input.subject) conds.push(eq(questions.subject, input.subject));
   if (input.source) conds.push(eq(questions.source, input.source));
   if (input.questionIds?.length) conds.push(inArray(questions.id, input.questionIds.slice(0, 200)));
+
+  // 후보 문항의 id·과목만 무작위 순서로 가져와 고른 뒤, 고른 문항의 본문을 조회한다
+  const candidates = await db
+    .select({ id: questions.id, subject: questions.subject })
+    .from(questions)
+    .where(and(...conds))
+    .orderBy(sql`random()`);
+  const balanced = type === "written" && !input.subject && !input.questionIds?.length;
+  const picked = balanced ? pickBalanced(candidates, count, cert.subjects) : candidates.slice(0, count);
+  if (!picked.length) return { error: "출제할 문제가 없습니다." };
 
   const rows = await db
     .select({
@@ -55,12 +67,14 @@ export async function startExam(input: {
       source: questions.source,
     })
     .from(questions)
-    .where(and(...conds))
-    .orderBy(sql`random()`)
-    .limit(count);
-
-  if (!rows.length) return { error: "출제할 문제가 없습니다." };
-  return { questions: rows };
+    .where(
+      inArray(
+        questions.id,
+        picked.map((p) => p.id),
+      ),
+    );
+  const byId = new Map(rows.map((r) => [r.id, r]));
+  return { questions: picked.flatMap((p) => byId.get(p.id) ?? []) };
 }
 
 export type ExamResult = { attemptId: number } | { error: string };

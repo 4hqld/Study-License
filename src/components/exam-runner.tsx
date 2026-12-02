@@ -16,7 +16,8 @@ type Props = {
   initialMode: "random" | "wrong";
 };
 
-const COUNTS = { written: [5, 10, 20, 50, 100], practical: [5, 10, 20] };
+// 필기 80문항 = 정보처리기사 2027 개정 필기 시험 문항 수
+const COUNTS = { written: [5, 10, 20, 50, 80, 100], practical: [5, 10, 20] };
 // 문항당 제한 시간(초): 필기 1분 30초, 실기 5분
 const SEC_PER_Q = { written: 90, practical: 300 };
 
@@ -193,6 +194,9 @@ export function ExamRunner({ slug, type, subjects, sources, total, wrongIds, ini
                   </Chip>
                 ))}
               </div>
+              {type === "written" && !subject && subjects.length > 1 && (
+                <p className="mt-2 text-xs text-muted">전체 과목은 과목별로 같은 수만큼, 과목 순서대로 출제됩니다.</p>
+              )}
             </div>
             <div>
               <p className="label">문항 수</p>
