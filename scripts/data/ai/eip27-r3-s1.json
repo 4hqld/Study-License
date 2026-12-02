@@ -1,0 +1,586 @@
+{
+  "subject_number": 1,
+  "subject_name": "소프트웨어 개발",
+  "questions": [
+    {
+      "question_id": "EIP27-R3-S1-0001",
+      "major_topic": "1. 요구사항 확인",
+      "minor_topic": "요구사항 확인",
+      "keyword_tag": "요구사항 도출 기법(JAD)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "요구사항 도출 기법 중, 사용자와 개발자 등 주요 이해관계자가 정해진 기간 동안 한자리에 모여 집중적인 워크숍을 열고 요구사항을 함께 정의하고 합의하는 기법은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "인터뷰(Interview)",
+        "설문 조사(Survey)",
+        "JAD(Joint Application Development)",
+        "사용자 관찰(Observation)"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "이해관계자가 함께 모여 집중 워크숍으로 요구사항을 정의·합의하는 기법은 JAD입니다.",
+        "correct_reason": "JAD(공동 애플리케이션 개발)는 사용자, 개발자, 관리자 등 주요 이해관계자가 일정 기간 함께 참여하는 집중 워크숍을 통해 요구사항을 도출하고 그 자리에서 합의하는 기법입니다. 서로 다른 의견을 빠르게 조정할 수 있습니다.",
+        "wrong_reasons": [
+          "인터뷰는 분석가가 이해관계자를 개별적으로 만나 질문하고 답을 들어 요구사항을 수집하는 기법입니다.",
+          "설문 조사는 질문지를 배포해 많은 사용자의 의견을 한꺼번에 수집하는 기법입니다.",
+          "이해관계자 공동 워크숍 기법인 JAD가 정답입니다.",
+          "사용자 관찰은 사용자가 실제 업무를 수행하는 모습을 지켜보며 요구사항을 파악하는 기법입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S1-0002",
+      "major_topic": "1. 요구사항 확인",
+      "minor_topic": "요구사항 확인",
+      "keyword_tag": "요구사항 명세 기법(정형 명세)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "요구사항 명세 기법 중 Z, VDM, 페트리 넷(Petri Net)처럼 수학적 원리와 기호를 사용해 요구사항을 정확하고 간결하게 표현하는 기법은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "정형 명세(Formal Specification)",
+        "비정형 명세(Informal Specification)",
+        "프로토타이핑(Prototyping)",
+        "요구사항 추적 매트릭스(RTM)"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "수학적 기호로 요구사항을 표현하는 명세 기법은 정형 명세입니다.",
+        "correct_reason": "정형 명세는 Z, VDM, 페트리 넷 같은 수학적 표기법으로 요구사항을 기술합니다. 표현이 정확하고 간결하며 모순을 검증하기 쉽지만, 표기법을 이해하기 어려워 사용자와 의사소통하기는 불편합니다.",
+        "wrong_reasons": [
+          "수학적 기호를 사용하는 정형 명세가 정답입니다.",
+          "비정형 명세는 자연어, 다이어그램 등으로 요구사항을 기술하는 방식으로, 이해하기 쉽지만 해석이 모호할 수 있습니다.",
+          "프로토타이핑은 견본 시스템을 만들어 사용자에게 보여 주며 요구사항을 확인하고 구체화하는 기법입니다.",
+          "요구사항 추적 매트릭스는 요구사항이 설계·구현·테스트 산출물에 어떻게 반영되었는지 추적하기 위한 표입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S1-0003",
+      "major_topic": "1. 요구사항 확인",
+      "minor_topic": "분석 모델 확인",
+      "keyword_tag": "자료 흐름도(DFD) 구성 요소",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "구조적 분석 도구인 자료 흐름도(DFD)의 구성 요소 중 자료 저장소(Data Store)를 나타내는 기호는?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "원(○)",
+        "화살표(→)",
+        "평행선(═)",
+        "사각형(□)"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "DFD에서 자료 저장소는 평행선(두 줄)으로 표시합니다.",
+        "correct_reason": "DFD는 프로세스(원), 자료 흐름(화살표), 자료 저장소(평행선), 단말(사각형)의 4가지 기호로 구성됩니다. 자료 저장소는 파일이나 데이터베이스처럼 데이터가 저장되는 곳을 평행선으로 나타냅니다.",
+        "wrong_reasons": [
+          "원은 입력 자료를 출력 자료로 변환하는 프로세스(Process)를 나타냅니다.",
+          "화살표는 구성 요소 사이를 이동하는 자료 흐름(Data Flow)을 나타냅니다.",
+          "자료 저장소를 나타내는 평행선이 정답입니다.",
+          "사각형은 시스템 바깥에서 자료를 주고받는 단말(Terminator)을 나타냅니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S1-0004",
+      "major_topic": "1. 요구사항 확인",
+      "minor_topic": "분석 모델 확인",
+      "keyword_tag": "자료 사전(Data Dictionary) 기호",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "자료 사전(Data Dictionary)에서 사용하는 기호 중 '나열된 여러 자료 항목 중 하나를 선택(택일)'함을 나타내는 기호는?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "[ ]",
+        "=",
+        "+",
+        "{ }"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "자료 사전에서 [ ]는 선택(택일)을 뜻하며, 항목 사이를 | 로 구분합니다.",
+        "correct_reason": "자료 사전의 기호는 = (자료의 정의), + (자료의 연결), [ ] (자료의 선택, 예: [현금 | 카드]), { } (자료의 반복), ( ) (자료의 생략 가능), ** (주석)입니다. 따라서 택일은 [ ]로 나타냅니다.",
+        "wrong_reasons": [
+          "선택을 나타내는 [ ]가 정답입니다.",
+          "= 는 '~으로 구성된다'는 자료의 정의를 나타냅니다.",
+          "+ 는 자료 항목들의 연결(그리고)을 나타냅니다.",
+          "{ } 는 자료 항목의 반복을 나타냅니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S1-0005",
+      "major_topic": "1. 요구사항 확인",
+      "minor_topic": "분석 모델 확인",
+      "keyword_tag": "유스케이스 관계(포함·확장)",
+      "difficulty": "MEDIUM",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "온라인 쇼핑몰의 유스케이스 다이어그램에서 '주문하기', '주문 내역 조회', '배송 조회' 유스케이스를 실행할 때마다 '로그인' 유스케이스가 반드시 함께 실행된다. 이 유스케이스들과 '로그인' 사이의 관계는?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "확장(extend) 관계",
+        "포함(include) 관계",
+        "일반화(generalization) 관계",
+        "연관(association) 관계"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "여러 유스케이스가 공통 기능을 항상 함께 실행하면 그 공통 기능과는 포함(include) 관계입니다.",
+        "correct_reason": "포함 관계는 여러 유스케이스에서 공통으로 쓰이는 기능을 별도 유스케이스로 분리하고, 기본 유스케이스가 실행될 때 그 기능을 반드시 함께 실행하는 관계입니다. '로그인'이 세 유스케이스에서 매번 실행되므로 포함 관계입니다.",
+        "wrong_reasons": [
+          "확장 관계는 특정 조건이 만족될 때만 선택적으로 추가 기능이 실행되는 관계로, 매번 반드시 실행되는 경우가 아닙니다.",
+          "공통 기능이 항상 함께 실행되는 포함 관계가 정답입니다.",
+          "일반화 관계는 '결제'와 '카드 결제'처럼 상위 유스케이스와 이를 구체화한 하위 유스케이스 사이의 관계입니다.",
+          "연관 관계는 액터와 유스케이스가 서로 상호작용함을 나타내는 관계입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S1-0006",
+      "major_topic": "2. 화면 설계",
+      "minor_topic": "UI 요구사항 확인",
+      "keyword_tag": "UX(사용자 경험)",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "사용자가 제품이나 서비스를 이용하면서 느끼고 생각하게 되는 만족도, 감정, 편리함 등의 총체적인 경험을 뜻하는 용어는?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "UI(User Interface)",
+        "UX(User Experience)",
+        "GUI(Graphical User Interface)",
+        "API(Application Programming Interface)"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "사용자가 제품·서비스를 쓰며 겪는 총체적인 경험은 UX입니다.",
+        "correct_reason": "UX(사용자 경험)는 사용자가 제품이나 서비스를 이용하는 전 과정에서 느끼는 만족감, 감정, 편의성 등 총체적인 경험을 뜻합니다. UI가 화면·버튼처럼 사용자와 시스템이 만나는 접점이라면, UX는 그 접점을 통해 얻는 경험 전체입니다.",
+        "wrong_reasons": [
+          "UI는 사용자와 시스템이 정보를 주고받는 접점(화면, 버튼, 메뉴 등) 자체를 뜻합니다.",
+          "사용자의 총체적인 경험을 뜻하는 UX가 정답입니다.",
+          "GUI는 아이콘·창 같은 그래픽 요소로 조작하는 UI의 한 유형입니다.",
+          "API는 프로그램끼리 기능을 주고받기 위한 인터페이스로, 사용자 경험과 관련된 용어가 아닙니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S1-0007",
+      "major_topic": "3. 애플리케이션 설계",
+      "minor_topic": "객체 지향 설계",
+      "keyword_tag": "UML 클래스 관계(합성·집합)",
+      "difficulty": "HARD",
+      "question_type": "CONCEPT",
+      "question_text": "UML 클래스 다이어그램의 관계 중, '주문'과 '주문 항목'처럼 전체 객체가 소멸되면 부분 객체도 함께 소멸되는 강한 전체-부분 관계로, 전체 쪽에 채워진 마름모를 붙여 표현하는 관계는?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "연관(Association) 관계",
+        "집합(Aggregation) 관계",
+        "합성(Composition) 관계",
+        "의존(Dependency) 관계"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "부분의 생명주기가 전체에 종속되는 강한 포함 관계는 합성(Composition)이며 채워진 마름모로 표시합니다.",
+        "correct_reason": "합성 관계는 부분 객체가 전체 객체에 완전히 종속되어, 전체가 생성·소멸될 때 부분도 함께 생성·소멸되는 관계입니다. 주문이 삭제되면 그 주문의 항목들도 의미가 없어 함께 사라지므로 합성 관계이고, 전체 쪽에 채워진 마름모(◆)를 그립니다.",
+        "wrong_reasons": [
+          "연관 관계는 두 클래스가 서로 관련되어 있음을 나타내는 일반적인 관계로 실선으로 표시합니다.",
+          "집합 관계는 부분 객체가 전체와 독립적으로 존재할 수 있는 약한 전체-부분 관계(예: 팀과 선수)로, 빈 마름모(◇)로 표시합니다.",
+          "생명주기를 함께하는 강한 전체-부분 관계인 합성이 정답입니다.",
+          "의존 관계는 한 클래스가 다른 클래스를 메서드의 매개변수 등으로 잠깐 사용하는 관계로, 점선 화살표로 표시합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S1-0008",
+      "major_topic": "3. 애플리케이션 설계",
+      "minor_topic": "객체 지향 설계",
+      "keyword_tag": "디자인 패턴(싱글톤)",
+      "difficulty": "EASY",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "애플리케이션 전체에서 환경 설정 정보를 관리하는 객체가 단 하나만 생성되도록 보장하고, 프로그램 어디서든 그 하나의 인스턴스에 접근할 수 있게 하려고 한다. 이에 가장 적합한 디자인 패턴은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "프로토타입(Prototype)",
+        "퍼사드(Facade)",
+        "방문자(Visitor)",
+        "싱글톤(Singleton)"
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "인스턴스를 하나만 만들고 전역에서 접근하게 하는 생성 패턴은 싱글톤입니다.",
+        "correct_reason": "싱글톤 패턴은 생성자를 외부에서 호출할 수 없게 막고, 클래스 내부에서 만든 유일한 인스턴스를 정적 메서드로 돌려주어 객체가 하나만 존재하도록 보장합니다. 설정 관리, 로그 기록, 커넥션 풀 관리 객체 등에 쓰입니다.",
+        "wrong_reasons": [
+          "프로토타입은 기존 객체를 복제(clone)해 새 객체를 만드는 생성 패턴입니다.",
+          "퍼사드는 복잡한 하위 시스템들 앞에 단순한 통합 인터페이스를 제공하는 구조 패턴입니다.",
+          "방문자는 객체 구조는 그대로 두고 처리 기능을 별도의 방문자 클래스로 분리하는 행위 패턴입니다.",
+          "인스턴스를 하나만 보장하는 싱글톤이 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S1-0009",
+      "major_topic": "3. 애플리케이션 설계",
+      "minor_topic": "객체 지향 설계",
+      "keyword_tag": "디자인 패턴(전략)",
+      "difficulty": "MEDIUM",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "결제 기능에서 카드 결제, 계좌이체, 포인트 결제 알고리즘을 각각 별도의 클래스로 캡슐화하고, 실행 중에 사용자가 고른 결제 방식에 따라 알고리즘을 바꿔 끼울 수 있도록 설계하려 한다. 이에 가장 적합한 디자인 패턴은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "템플릿 메서드(Template Method)",
+        "전략(Strategy)",
+        "프록시(Proxy)",
+        "컴포지트(Composite)"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "같은 목적의 여러 알고리즘을 캡슐화해 실행 중 교체할 수 있게 하는 행위 패턴은 전략 패턴입니다.",
+        "correct_reason": "전략 패턴은 결제처럼 목적은 같지만 방식이 다른 알고리즘들을 공통 인터페이스를 구현한 클래스로 각각 캡슐화하고, 이를 사용하는 쪽(컨텍스트)이 실행 중에 원하는 전략 객체로 교체할 수 있게 합니다.",
+        "wrong_reasons": [
+          "템플릿 메서드는 상위 클래스에 알고리즘의 전체 골격을 정의하고 일부 단계만 하위 클래스에서 재정의하게 하는 패턴으로, 실행 중 교체가 아니라 상속으로 동작을 바꿉니다.",
+          "알고리즘을 캡슐화해 실행 중 교체하는 전략 패턴이 정답입니다.",
+          "프록시는 실제 객체에 대한 접근을 대리 객체가 제어하는 구조 패턴입니다.",
+          "컴포지트는 개별 객체와 복합 객체를 트리 구조로 묶어 같은 방식으로 다루게 하는 구조 패턴입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S1-0010",
+      "major_topic": "3. 애플리케이션 설계",
+      "minor_topic": "객체 지향 설계",
+      "keyword_tag": "객체지향 특징(다형성)",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "객체지향의 특징 중, 같은 이름의 메서드를 호출(같은 메시지를 전달)해도 객체의 실제 타입에 따라 서로 다르게 동작하는 성질은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "캡슐화(Encapsulation)",
+        "상속(Inheritance)",
+        "다형성(Polymorphism)",
+        "추상화(Abstraction)"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "하나의 메시지에 객체마다 다르게 반응하는 성질은 다형성입니다.",
+        "correct_reason": "다형성은 같은 이름의 메서드 호출이 객체의 실제 타입에 따라 다른 방식으로 수행되는 성질입니다. 예를 들어 draw()를 호출하면 원 객체는 원을, 사각형 객체는 사각형을 그립니다. 오버라이딩과 오버로딩으로 구현합니다.",
+        "wrong_reasons": [
+          "캡슐화는 데이터와 그 데이터를 다루는 함수를 하나로 묶고 내부 구현을 감추는 성질입니다.",
+          "상속은 상위 클래스의 속성과 메서드를 하위 클래스가 물려받아 재사용하는 성질입니다.",
+          "같은 메시지에 객체마다 다르게 동작하는 다형성이 정답입니다.",
+          "추상화는 불필요한 세부 사항을 생략하고 공통적이고 핵심적인 특징만 뽑아 모델링하는 성질입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S1-0011",
+      "major_topic": "4. 인터페이스 설계",
+      "minor_topic": "인터페이스 상세 설계",
+      "keyword_tag": "미들웨어(WAS)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "클라이언트의 요청에 따라 비즈니스 로직을 실행해 동적인 콘텐츠를 만들고, 데이터베이스 연결과 트랜잭션을 관리하는 미들웨어(예: Tomcat, WebLogic, JEUS)는?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "웹 서버(Web Server)",
+        "DNS 서버(DNS Server)",
+        "프록시 서버(Proxy Server)",
+        "WAS(Web Application Server)"
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "비즈니스 로직을 실행해 동적 콘텐츠를 만들고 DB 연결·트랜잭션을 관리하는 미들웨어는 WAS입니다.",
+        "correct_reason": "WAS는 웹 환경에서 애플리케이션 프로그램을 실행하는 미들웨어로, 요청에 맞는 비즈니스 로직을 수행해 동적인 결과를 만들고 데이터베이스 커넥션 풀, 트랜잭션, 세션 등을 관리합니다.",
+        "wrong_reasons": [
+          "웹 서버는 HTML, 이미지처럼 미리 만들어진 정적 콘텐츠를 제공하고, 동적 처리는 WAS에 넘깁니다.",
+          "DNS 서버는 도메인 이름을 IP 주소로 바꿔 주는 서버입니다.",
+          "프록시 서버는 클라이언트를 대신해 외부 서버와 통신하며 캐싱이나 접근 제어를 수행하는 서버입니다.",
+          "동적 콘텐츠와 DB 연결·트랜잭션을 처리하는 WAS가 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S1-0012",
+      "major_topic": "5. 소프트웨어개발 방법론 활용",
+      "minor_topic": "소프트웨어개발 방법론 선정",
+      "keyword_tag": "컴포넌트 기반 방법론(CBD)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "재사용 가능한 컴포넌트를 개발하거나 이미 만들어진 컴포넌트를 조합해 애플리케이션을 개발하는 방법론으로, 개발 기간을 줄이고 유지보수를 쉽게 하는 데 중점을 두는 소프트웨어 개발 방법론은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "구조적 방법론",
+        "정보공학 방법론",
+        "컴포넌트 기반 방법론(CBD)",
+        "애자일 방법론"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "컴포넌트의 개발·조합으로 시스템을 만드는 방법론은 컴포넌트 기반 방법론(CBD)입니다.",
+        "correct_reason": "CBD(Component Based Development)는 독립적으로 배포·재사용할 수 있는 컴포넌트를 만들거나 기존 컴포넌트를 조립해 소프트웨어를 개발합니다. 재사용으로 생산성이 높아지고, 컴포넌트 단위로 교체할 수 있어 유지보수가 쉽습니다.",
+        "wrong_reasons": [
+          "구조적 방법론은 정형화된 분석 절차에 따라 사용자 요구사항을 기능 중심으로 분해하고 DFD 등으로 표현하는 방법론입니다.",
+          "정보공학 방법론은 기업 전체의 정보 시스템을 계획·분석·설계·구축하는 데 데이터 중심의 정형화된 기법을 적용하는 방법론입니다.",
+          "컴포넌트를 재사용·조합해 개발하는 CBD가 정답입니다.",
+          "애자일 방법론은 짧은 반복 주기로 고객과 소통하며 변화에 유연하게 대응하는 방법론입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S1-0013",
+      "major_topic": "5. 소프트웨어개발 방법론 활용",
+      "minor_topic": "소프트웨어개발 방법론 선정",
+      "keyword_tag": "비용 산정 자동화 도구(SLIM)",
+      "difficulty": "HARD",
+      "question_type": "CONCEPT",
+      "question_text": "소프트웨어 비용 산정 자동화 도구 중, Rayleigh-Norden 곡선과 Putnam 예측 모형을 기초로 개발된 도구는?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "SLIM",
+        "ESTIMACS",
+        "COCOMO II",
+        "델파이(Delphi) 기법"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "Putnam 모형을 기초로 한 비용 산정 자동화 도구는 SLIM입니다.",
+        "correct_reason": "Putnam 모형은 생명주기 동안 투입되는 노력의 분포를 Rayleigh-Norden 곡선으로 가정해 비용을 산정하는 모형이며, 이를 기초로 개발된 자동화 추정 도구가 SLIM입니다.",
+        "wrong_reasons": [
+          "Rayleigh-Norden 곡선과 Putnam 모형 기반의 SLIM이 정답입니다.",
+          "ESTIMACS는 다양한 프로젝트 요소와 개인적 요소를 고려하는 기능 점수(FP) 모형 기반의 자동화 도구입니다.",
+          "COCOMO II는 원시 코드 크기 등을 바탕으로 비용을 산정하는 보헴의 COCOMO를 개선한 모형으로, Putnam 모형 기반 도구가 아닙니다.",
+          "델파이 기법은 여러 전문가의 의견을 조정자를 통해 반복적으로 모아 합의하는 전문가 감정 기법입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S1-0014",
+      "major_topic": "5. 소프트웨어개발 방법론 활용",
+      "minor_topic": "소프트웨어개발 방법론 선정",
+      "keyword_tag": "일정 관리(PERT 기대 시간)",
+      "difficulty": "HARD",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "PERT 기법으로 어떤 작업의 소요 기간을 추정하려 한다. 낙관적 시간이 4일, 가장 가능성 높은(보통) 시간이 7일, 비관적 시간이 16일일 때 이 작업의 기대 소요 시간은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "7일",
+        "8일",
+        "9일",
+        "10일"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "PERT의 기대 시간 = (낙관적 시간 + 4 × 보통 시간 + 비관적 시간) ÷ 6 입니다.",
+        "correct_reason": "기대 시간 = (4 + 4 × 7 + 16) ÷ 6 = (4 + 28 + 16) ÷ 6 = 48 ÷ 6 = 8일입니다. PERT는 불확실한 작업 기간을 세 가지 추정치에 가중치를 두어 계산합니다.",
+        "wrong_reasons": [
+          "가장 가능성 높은(보통) 시간만 그대로 쓴 경우입니다.",
+          "가중 평균 공식으로 계산한 8일이 정답입니다.",
+          "세 값을 단순 평균((4 + 7 + 16) ÷ 3)한 경우입니다. 보통 시간에 가중치 4를 주어야 합니다.",
+          "낙관적 시간과 비관적 시간만 평균((4 + 16) ÷ 2)한 경우입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S1-0015",
+      "major_topic": "6. 통합 구현",
+      "minor_topic": "모듈 구현",
+      "keyword_tag": "테스트 하네스(목 오브젝트)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "테스트 하네스(Test Harness)의 구성 요소 중, 사전에 사용자의 행위를 조건부로 입력해 두면 그 상황에 맞게 예정된 행위를 수행하는 가상의 객체는?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "테스트 스텁(Test Stub)",
+        "테스트 슈트(Test Suite)",
+        "테스트 스크립트(Test Script)",
+        "목 오브젝트(Mock Object)"
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "조건부로 입력해 둔 행위를 그대로 수행하는 가상 객체는 목 오브젝트입니다.",
+        "correct_reason": "목 오브젝트(Mock Object)는 아직 구현되지 않았거나 테스트에서 직접 쓰기 어려운 객체를 대신해, 미리 정해 둔 조건에 따라 예정된 행위를 수행하는 가상 객체입니다. 외부 시스템에 의존하지 않고 테스트 대상을 독립적으로 검증할 수 있게 합니다.",
+        "wrong_reasons": [
+          "테스트 스텁은 하향식 통합 테스트에서 아직 개발되지 않은 하위 모듈을 대신해 상위 모듈에 호출되는 가상의 모듈입니다.",
+          "테스트 슈트는 테스트 대상 컴포넌트나 시스템에 사용되는 테스트 케이스들의 묶음입니다.",
+          "테스트 스크립트는 테스트 실행 절차나 순서를 자동화하기 위해 작성한 스크립트입니다.",
+          "조건부로 예정된 행위를 수행하는 목 오브젝트가 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S1-0016",
+      "major_topic": "7. 제품소프트웨어 패키징",
+      "minor_topic": "제품소프트웨어 버전관리",
+      "keyword_tag": "버전 번호 체계(시맨틱 버저닝)",
+      "difficulty": "MEDIUM",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "시맨틱 버저닝(MAJOR.MINOR.PATCH) 규칙을 따르는 라이브러리의 현재 버전이 2.4.1이다. 기존 API와의 하위 호환성을 유지하면서 새로운 기능을 추가해 배포할 때의 다음 버전 번호는?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "2.4.2",
+        "2.5.0",
+        "2.5.1",
+        "3.0.0"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "하위 호환되는 기능 추가는 MINOR를 올리고, 그 아래 PATCH는 0으로 초기화합니다.",
+        "correct_reason": "시맨틱 버저닝에서 MAJOR는 하위 호환이 깨지는 변경, MINOR는 하위 호환을 유지하는 기능 추가, PATCH는 하위 호환되는 버그 수정 때 올립니다. 기능 추가이므로 MINOR를 4에서 5로 올리고 PATCH를 0으로 초기화해 2.5.0이 됩니다.",
+        "wrong_reasons": [
+          "버그 수정만 했을 때처럼 PATCH만 올린 경우입니다.",
+          "하위 호환되는 기능 추가로 MINOR를 올린 2.5.0이 정답입니다.",
+          "MINOR를 올리면서 PATCH를 0으로 초기화하지 않은 경우입니다.",
+          "하위 호환성이 깨지는 변경일 때처럼 MAJOR를 올린 경우입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S1-0017",
+      "major_topic": "8. 애플리케이션 테스트 관리",
+      "minor_topic": "애플리케이션 테스트케이스 설계",
+      "keyword_tag": "블랙박스 테스트(동치 분할)",
+      "difficulty": "MEDIUM",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "점수(0~100)에 따라 0~59점은 'F', 60~79점은 'B', 80~100점은 'A'를 출력하는 프로그램을 테스트하려 한다. 입력값을 같은 결과가 나오는 구간으로 나누고, 각 구간에서 대표값을 하나씩(예: 30, 70, 90) 골라 테스트하는 블랙박스 테스트 기법은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "경계값 분석(Boundary Value Analysis)",
+        "원인-결과 그래프(Cause-Effect Graph)",
+        "오류 예측(Error Guessing)",
+        "동치 분할(Equivalence Partitioning)"
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "입력을 같은 결과가 나오는 구간(동치 클래스)으로 나눠 구간별 대표값으로 테스트하는 기법은 동치 분할입니다.",
+        "correct_reason": "동치 분할은 프로그램이 같은 방식으로 처리할 것으로 예상되는 입력값들을 하나의 동치 클래스로 묶고, 각 클래스에서 대표값만 골라 테스트하는 기법입니다. 적은 수의 테스트 케이스로 입력 범위 전체를 고르게 확인할 수 있습니다.",
+        "wrong_reasons": [
+          "경계값 분석은 구간의 경계(59, 60, 79, 80 등)와 그 바로 옆 값을 집중적으로 테스트하는 기법입니다.",
+          "원인-결과 그래프는 입력 조건(원인)과 출력(결과)의 관계를 그래프로 분석해 효율적인 테스트 케이스를 고르는 기법입니다.",
+          "오류 예측은 테스터의 경험과 감각으로 오류가 날 만한 부분을 추측해 테스트하는 기법입니다.",
+          "구간별 대표값으로 테스트하는 동치 분할이 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S1-0018",
+      "major_topic": "8. 애플리케이션 테스트 관리",
+      "minor_topic": "애플리케이션 테스트케이스 설계",
+      "keyword_tag": "화이트박스 테스트(순환 복잡도)",
+      "difficulty": "HARD",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "기초 경로 검사를 위해 어떤 모듈의 제어 흐름 그래프를 그렸더니 노드(N)가 7개, 간선(E)이 9개였다. 이 모듈의 맥케이브(McCabe) 순환 복잡도는?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "2",
+        "4",
+        "9",
+        "16"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "순환 복잡도 V(G) = E - N + 2 이며, 기초 경로 검사에서 필요한 독립 경로(테스트 케이스)의 수를 뜻합니다.",
+        "correct_reason": "V(G) = 간선 수 - 노드 수 + 2 = 9 - 7 + 2 = 4입니다. 따라서 이 모듈의 모든 독립 경로를 한 번 이상 실행하려면 최소 4개의 테스트 케이스가 필요합니다.",
+        "wrong_reasons": [
+          "E - N만 계산하고 2를 더하지 않은 경우입니다.",
+          "E - N + 2 = 4이므로 정답입니다.",
+          "간선 수를 그대로 순환 복잡도로 쓴 경우입니다.",
+          "간선 수와 노드 수를 더한 경우입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S1-0019",
+      "major_topic": "9. 인터페이스 구현",
+      "minor_topic": "인터페이스 구현 검증",
+      "keyword_tag": "인터페이스 감시 도구(APM)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "인터페이스의 동작 상태를 감시하기 위해, 애플리케이션의 응답 시간·트랜잭션 처리량·자원 사용량 등을 실시간으로 모니터링해 성능 병목 지점을 찾아 주는 도구(예: 스카우터, 제니퍼)는?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "APM(Application Performance Management)",
+        "IDE(Integrated Development Environment)",
+        "CI 서버(Continuous Integration Server)",
+        "정적 분석 도구(Static Analysis Tool)"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "실행 중인 애플리케이션의 성능을 실시간으로 감시하는 도구는 APM입니다.",
+        "correct_reason": "APM은 애플리케이션 실행 중의 응답 시간, 처리량, CPU·메모리 사용량, 데이터베이스 호출 등을 모니터링해 지연이나 장애의 원인을 찾도록 돕습니다. 스카우터(Scouter), 제니퍼(Jennifer) 등이 대표적이며 인터페이스 동작 상태 감시에 활용됩니다.",
+        "wrong_reasons": [
+          "실행 중 성능을 감시하는 APM이 정답입니다.",
+          "IDE는 코드 편집, 컴파일, 디버깅 등을 하나의 환경에서 제공하는 개발 도구입니다.",
+          "CI 서버는 개발자가 코드를 통합할 때마다 빌드와 테스트를 자동으로 실행하는 도구입니다.",
+          "정적 분석 도구는 프로그램을 실행하지 않고 소스 코드를 분석해 결함이나 코딩 규칙 위반을 찾는 도구입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S1-0020",
+      "major_topic": "9. 인터페이스 구현",
+      "minor_topic": "인터페이스 구현 검증",
+      "keyword_tag": "인터페이스 구현 검증 도구(Selenium)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "인터페이스 구현 검증 도구 중, 웹 브라우저를 프로그램으로 자동 조작해 여러 브라우저에서 웹 애플리케이션의 화면 동작을 테스트할 수 있는 도구는?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "JUnit",
+        "STAF",
+        "Selenium",
+        "FitNesse"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "웹 브라우저를 자동으로 조작해 웹 화면을 테스트하는 도구는 Selenium입니다.",
+        "correct_reason": "Selenium은 다양한 브라우저와 개발 언어를 지원하며, 클릭·입력 같은 사용자 동작을 스크립트로 작성해 브라우저를 자동으로 조작하는 웹 애플리케이션 테스트 도구입니다.",
+        "wrong_reasons": [
+          "JUnit은 Java 코드의 단위 테스트를 작성·실행하는 프레임워크입니다.",
+          "STAF는 서비스 호출, 컴포넌트 재사용 등 다양한 환경을 지원하는 테스트 프레임워크입니다.",
+          "브라우저를 자동 조작해 웹 화면을 테스트하는 Selenium이 정답입니다.",
+          "FitNesse는 표 형식으로 테스트 케이스를 작성하는 웹 기반 인수 테스트 프레임워크입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    }
+  ]
+}

@@ -1,0 +1,613 @@
+{
+  "subject_number": 3,
+  "subject_name": "프로그래밍 언어 활용",
+  "questions": [
+    {
+      "question_id": "EIP27-R3-S3-0001",
+      "major_topic": "2. 프로그래밍 언어 활용",
+      "minor_topic": "기본문법 활용",
+      "keyword_tag": "C언어 2차원 배열",
+      "difficulty": "MEDIUM",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 C언어 프로그램의 실행 결과로 올바른 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": "c",
+        "code": "#include <stdio.h>\n\nint main() {\n    int a[3][3] = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}};\n    int i, sum = 0;\n    for (i = 0; i < 3; i++) {\n        sum += a[i][i] + a[i][2 - i];\n    }\n    printf(\"%d\", sum);\n    return 0;\n}"
+      },
+      "options": [
+        "15",
+        "25",
+        "30",
+        "45"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "a[i][i]는 왼쪽 위→오른쪽 아래 대각선, a[i][2 - i]는 오른쪽 위→왼쪽 아래 대각선 원소입니다.",
+        "correct_reason": "i = 0: a[0][0] + a[0][2] = 1 + 3, i = 1: a[1][1] + a[1][1] = 5 + 5, i = 2: a[2][2] + a[2][0] = 9 + 7입니다. 가운데 원소 5는 두 대각선에 모두 속해 두 번 더해지므로 합계는 4 + 10 + 16 = 30입니다.",
+        "wrong_reasons": [
+          "주 대각선(1 + 5 + 9)만 더한 경우입니다.",
+          "가운데 원소 5를 한 번만 더한 경우입니다. i = 1일 때 a[1][1]이 두 번 더해집니다.",
+          "두 대각선의 원소를 모두 더해 30이 되므로 정답입니다.",
+          "배열의 모든 원소(1 ~ 9)를 더한 경우입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S3-0002",
+      "major_topic": "2. 프로그래밍 언어 활용",
+      "minor_topic": "기본문법 활용",
+      "keyword_tag": "C언어 증감 연산자(전위·후위)",
+      "difficulty": "MEDIUM",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 C언어 프로그램의 실행 결과로 올바른 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": "c",
+        "code": "#include <stdio.h>\n\nint main() {\n    int x = 3;\n    int y = x++ * 2;\n    int z = ++x * 2;\n    printf(\"%d %d %d\", x, y, z);\n    return 0;\n}"
+      },
+      "options": [
+        "5 6 10",
+        "5 8 10",
+        "5 6 8",
+        "4 6 10"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "후위 x++는 현재 값을 먼저 사용한 뒤 증가하고, 전위 ++x는 먼저 증가한 뒤 그 값을 사용합니다.",
+        "correct_reason": "y = x++ * 2에서는 x의 현재 값 3을 사용해 y = 6이 되고 그 뒤 x가 4가 됩니다. z = ++x * 2에서는 x를 먼저 5로 증가시킨 뒤 사용하므로 z = 10입니다. 최종 x는 5이므로 \"5 6 10\"이 출력됩니다.",
+        "wrong_reasons": [
+          "후위·전위 증가를 바르게 적용해 x = 5, y = 6, z = 10이므로 정답입니다.",
+          "x++를 전위처럼 먼저 증가시킨 값(4)으로 y를 계산한 경우입니다.",
+          "++x를 후위처럼 증가 전 값(4)으로 z를 계산한 경우입니다.",
+          "x가 한 번만 증가한다고 본 경우입니다. x++와 ++x로 두 번 증가합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S3-0003",
+      "major_topic": "2. 프로그래밍 언어 활용",
+      "minor_topic": "기본문법 활용",
+      "keyword_tag": "C언어 반복문과 나머지 연산",
+      "difficulty": "EASY",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 C언어 프로그램의 실행 결과로 올바른 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": "c",
+        "code": "#include <stdio.h>\n\nint main() {\n    int n = 1234, sum = 0;\n    while (n > 0) {\n        sum += n % 10;\n        n /= 10;\n    }\n    printf(\"%d\", sum);\n    return 0;\n}"
+      },
+      "options": [
+        "4",
+        "10",
+        "1234",
+        "4321"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "n % 10으로 일의 자리를 꺼내 더하고, n /= 10으로 일의 자리를 없애는 과정을 반복해 각 자릿수의 합을 구합니다.",
+        "correct_reason": "반복할 때마다 4, 3, 2, 1이 차례로 sum에 더해지고 n은 123, 12, 1, 0으로 줄어듭니다. n이 0이 되면 반복이 끝나므로 sum = 4 + 3 + 2 + 1 = 10입니다.",
+        "wrong_reasons": [
+          "반복 횟수(자릿수의 개수)를 센 경우입니다.",
+          "각 자릿수의 합 10이 출력되므로 정답입니다.",
+          "n의 원래 값을 그대로 출력한다고 본 경우입니다.",
+          "자릿수를 뒤집은 수를 만든다고 착각한 경우입니다. sum에는 자릿수를 더하기만 합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S3-0004",
+      "major_topic": "2. 프로그래밍 언어 활용",
+      "minor_topic": "기본문법 활용",
+      "keyword_tag": "C언어 포인터 매개변수(값 전달·주소 전달)",
+      "difficulty": "MEDIUM",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 C언어 프로그램의 실행 결과로 올바른 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": "c",
+        "code": "#include <stdio.h>\n\nvoid f(int *p, int q) {\n    *p += q;\n    q += *p;\n}\n\nint main() {\n    int a = 3, b = 4;\n    f(&a, b);\n    printf(\"%d %d\", a, b);\n    return 0;\n}"
+      },
+      "options": [
+        "3 4",
+        "7 4",
+        "7 11",
+        "7 7"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "주소를 넘긴 a는 함수 안에서 바뀐 값이 유지되고, 값을 복사해 넘긴 b는 함수 안에서 바꿔도 원래 변수에 영향이 없습니다.",
+        "correct_reason": "p는 a의 주소를 받으므로 *p += q로 a가 3 + 4 = 7이 됩니다. q는 b의 값 4를 복사한 지역 변수이므로 q += *p로 q가 11이 되어도 main의 b는 4 그대로입니다. 따라서 \"7 4\"가 출력됩니다.",
+        "wrong_reasons": [
+          "주소를 넘긴 a도 바뀌지 않는다고 본 경우입니다. *p로 a의 값을 직접 수정합니다.",
+          "a는 주소 전달로 7이 되고 b는 값 전달이라 4 그대로이므로 정답입니다.",
+          "q를 바꾸면 b도 바뀐다고 본 경우입니다. q는 b의 값을 복사한 별도의 변수입니다.",
+          "b가 a와 같은 값으로 바뀐다고 착각한 경우입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S3-0005",
+      "major_topic": "2. 프로그래밍 언어 활용",
+      "minor_topic": "언어특성 활용",
+      "keyword_tag": "Java 메서드 오버로딩과 자동 형 변환",
+      "difficulty": "HARD",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 Java 프로그램의 실행 결과로 올바른 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": "java",
+        "code": "public class Main {\n    static String f(int x)    { return \"int\"; }\n    static String f(long x)   { return \"long\"; }\n    static String f(double x) { return \"double\"; }\n    static String f(Object x) { return \"Object\"; }\n\n    public static void main(String[] args) {\n        System.out.print(f(3) + \" \" + f(3L) + \" \" + f(3.0f) + \" \" + f('A'));\n    }\n}"
+      },
+      "options": [
+        "int long Object Object",
+        "int int double int",
+        "int long double Object",
+        "int long double int"
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "오버로딩된 메서드는 인자 타입과 정확히 일치하는 것을 먼저 찾고, 없으면 기본형 확대 변환(widening)으로 맞는 것 중 가장 가까운 메서드를 고릅니다. 박싱(Object)은 그다음입니다.",
+        "correct_reason": "f(3)은 int, f(3L)은 long과 정확히 일치합니다. f(3.0f)는 float 메서드가 없으므로 float → double 확대 변환으로 f(double)이 호출됩니다. f('A')는 char 메서드가 없으므로 char → int 확대 변환이 가능한 메서드 중 가장 구체적인 f(int)가 호출됩니다. 결과는 \"int long double int\"입니다.",
+        "wrong_reasons": [
+          "float와 char가 일치하는 메서드가 없으면 Object로 간다고 본 경우입니다. 박싱보다 기본형 확대 변환이 먼저 적용됩니다.",
+          "3L도 int로 처리된다고 본 경우입니다. long 리터럴은 f(long)과 정확히 일치합니다.",
+          "char가 Character로 박싱되어 f(Object)가 호출된다고 본 경우입니다. char는 int로 확대 변환되어 f(int)가 호출됩니다.",
+          "정확한 일치와 확대 변환 규칙에 따라 \"int long double int\"가 출력되므로 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S3-0006",
+      "major_topic": "2. 프로그래밍 언어 활용",
+      "minor_topic": "라이브러리 활용",
+      "keyword_tag": "Java 컬렉션(ArrayList)",
+      "difficulty": "MEDIUM",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 Java 코드의 실행 결과로 올바른 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": "java",
+        "code": "import java.util.*;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<Integer> list = new ArrayList<>(List.of(5, 3, 8, 1));\n        list.remove(1);\n        list.add(0, 7);\n        Collections.sort(list);\n        System.out.print(list);\n    }\n}"
+      },
+      "options": [
+        "[1, 5, 7, 8]",
+        "[3, 5, 7, 8]",
+        "[7, 5, 8, 1]",
+        "[1, 3, 5, 7, 8]"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "int 값을 넘긴 list.remove(1)은 '값 1'이 아니라 '인덱스 1'의 원소를 삭제합니다.",
+        "correct_reason": "remove(1)은 remove(int index)가 호출되어 인덱스 1의 원소 3을 삭제하므로 [5, 8, 1]이 됩니다. add(0, 7)로 맨 앞에 7을 넣어 [7, 5, 8, 1]이 되고, 오름차순 정렬하면 [1, 5, 7, 8]이 출력됩니다.",
+        "wrong_reasons": [
+          "인덱스 1의 원소 3을 삭제한 뒤 7을 추가하고 정렬한 결과이므로 정답입니다.",
+          "remove(1)이 값 1을 삭제한다고 본 경우입니다. 값으로 삭제하려면 remove(Integer.valueOf(1))처럼 객체를 넘겨야 합니다.",
+          "Collections.sort로 정렬하기 전의 리스트입니다.",
+          "remove(1)이 아무것도 삭제하지 않는다고 본 경우입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S3-0007",
+      "major_topic": "2. 프로그래밍 언어 활용",
+      "minor_topic": "라이브러리 활용",
+      "keyword_tag": "Java String 메서드",
+      "difficulty": "EASY",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 Java 코드의 실행 결과로 올바른 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": "java",
+        "code": "public class Main {\n    public static void main(String[] args) {\n        String s = \"Programming\";\n        System.out.print(s.length() + \" \" + s.indexOf(\"g\") + \" \" + s.substring(3, 6));\n    }\n}"
+      },
+      "options": [
+        "11 3 gra",
+        "11 4 gram",
+        "10 3 gra",
+        "11 3 gram"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "문자열 인덱스는 0부터 시작하고, substring(시작, 끝)은 끝 인덱스 바로 앞까지 잘라냅니다.",
+        "correct_reason": "\"Programming\"은 11글자이므로 length()는 11입니다. 인덱스는 P(0) r(1) o(2) g(3)…이므로 처음 나오는 \"g\"의 위치 indexOf(\"g\")는 3입니다. substring(3, 6)은 인덱스 3, 4, 5의 문자인 \"gra\"입니다.",
+        "wrong_reasons": [
+          "length 11, 첫 g의 인덱스 3, substring 결과 \"gra\"이므로 정답입니다.",
+          "인덱스를 1부터 센 경우입니다. 문자열 인덱스는 0부터 시작합니다.",
+          "글자 수를 하나 적게 센 경우입니다. \"Programming\"은 11글자입니다.",
+          "substring의 끝 인덱스 6에 있는 문자까지 포함한 경우입니다. 끝 인덱스의 문자는 포함되지 않습니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S3-0008",
+      "major_topic": "2. 프로그래밍 언어 활용",
+      "minor_topic": "언어특성 활용",
+      "keyword_tag": "Python 딕셔너리",
+      "difficulty": "MEDIUM",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 Python 프로그램의 실행 결과로 올바른 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": "python",
+        "code": "scores = {\"kim\": 80, \"lee\": 95, \"park\": 70}\nscores[\"choi\"] = 88\nscores[\"kim\"] += 5\ntotal = 0\nfor name, s in scores.items():\n    if s >= 85:\n        total += s\nprint(total)"
+      },
+      "options": [
+        "183",
+        "268",
+        "333",
+        "338"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "없는 키에 대입하면 새 항목이 추가되고, 있는 키에 대입하면 값이 바뀝니다.",
+        "correct_reason": "scores[\"choi\"] = 88로 새 항목이 추가되고, scores[\"kim\"] += 5로 kim의 점수가 85가 됩니다. 최종 값은 kim 85, lee 95, park 70, choi 88이며, 85 이상인 85 + 95 + 88 = 268이 출력됩니다.",
+        "wrong_reasons": [
+          "kim의 점수 변경(85)을 반영하지 않아 95 + 88만 더한 경우입니다.",
+          "85 이상인 kim, lee, choi의 점수를 더한 268이므로 정답입니다.",
+          "조건과 kim의 점수 변경을 모두 무시하고 80 + 95 + 70 + 88을 더한 경우입니다.",
+          "if 조건을 무시하고 모든 점수(85 + 95 + 70 + 88)를 더한 경우입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S3-0009",
+      "major_topic": "2. 프로그래밍 언어 활용",
+      "minor_topic": "언어특성 활용",
+      "keyword_tag": "Python 함수 기본 인자(가변 객체)",
+      "difficulty": "HARD",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 Python 프로그램의 실행 결과로 올바른 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": "python",
+        "code": "def add(x, items=[]):\n    items.append(x)\n    return items\n\na = add(1)\nb = add(2)\nc = add(3, [])\nprint(len(a), len(b), len(c))"
+      },
+      "options": [
+        "1 1 1",
+        "1 2 1",
+        "2 2 1",
+        "1 2 3"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "기본 인자 값은 함수를 정의할 때 한 번만 만들어지므로, 리스트 같은 가변 객체를 기본값으로 쓰면 호출 사이에 같은 객체가 공유됩니다.",
+        "correct_reason": "add(1)과 add(2)는 둘 다 기본값으로 만들어진 같은 리스트에 원소를 추가하므로, 두 번째 호출 후 그 리스트는 [1, 2]입니다. a와 b는 같은 리스트를 가리키므로 len(a)와 len(b)는 모두 2입니다. add(3, [])는 새 빈 리스트를 넘겼으므로 c는 [3]이고 길이는 1입니다.",
+        "wrong_reasons": [
+          "호출할 때마다 새 빈 리스트가 만들어진다고 본 경우입니다.",
+          "a가 첫 호출 시점의 결과 [1]로 고정된다고 본 경우입니다. a와 b는 같은 리스트 객체를 가리키므로 나중에 추가된 원소도 a에 보입니다.",
+          "기본 인자 리스트가 공유되어 a와 b의 길이가 모두 2이고, c는 새 리스트라 1이므로 정답입니다.",
+          "세 번째 호출도 기본 리스트를 사용한다고 본 경우입니다. 인자로 빈 리스트를 넘기면 그 리스트가 사용됩니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S3-0010",
+      "major_topic": "2. 프로그래밍 언어 활용",
+      "minor_topic": "기본문법 활용",
+      "keyword_tag": "자료구조 - 포화 이진 트리",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "루트 노드의 레벨을 1이라고 할 때, 높이(레벨의 수)가 4인 포화 이진 트리(Full Binary Tree)의 전체 노드 수는?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "8",
+        "15",
+        "16",
+        "31"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "높이가 h인 포화 이진 트리의 노드 수는 2ʰ - 1입니다.",
+        "correct_reason": "포화 이진 트리는 모든 레벨이 노드로 꽉 찬 트리로, 레벨 k에는 2ᵏ⁻¹개의 노드가 있습니다. 레벨 1 ~ 4의 노드 수는 1 + 2 + 4 + 8 = 15 = 2⁴ - 1입니다.",
+        "wrong_reasons": [
+          "마지막 레벨(레벨 4)의 노드 수 2³만 센 경우입니다.",
+          "1 + 2 + 4 + 8 = 15이므로 정답입니다.",
+          "2⁴에서 1을 빼지 않은 경우입니다.",
+          "높이가 5인 포화 이진 트리(2⁵ - 1)의 노드 수입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S3-0011",
+      "major_topic": "2. 프로그래밍 언어 활용",
+      "minor_topic": "기본문법 활용",
+      "keyword_tag": "자료구조 - 그래프 탐색(BFS)",
+      "difficulty": "MEDIUM",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "다음 무방향 그래프를 정점 A에서 시작해 너비 우선 탐색(BFS)할 때의 방문 순서로 올바른 것은? (단, 인접한 정점이 여러 개이면 알파벳 순서로 방문한다.)",
+      "context_box": "간선: A-B, A-C, B-D, B-E, C-F, E-F",
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "A B C D E F",
+        "A B D E F C",
+        "A C F E B D",
+        "A B E F C D"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "BFS는 큐를 이용해 시작 정점에서 가까운 정점부터 차례로 방문합니다.",
+        "correct_reason": "A를 방문한 뒤 A와 인접한 B, C를 큐에 넣습니다. B를 꺼내 인접한 D, E를, C를 꺼내 인접한 F를 큐에 넣습니다. 이후 D, E, F를 차례로 방문하므로 순서는 A B C D E F입니다.",
+        "wrong_reasons": [
+          "가까운 정점부터 방문한 BFS 순서이므로 정답입니다.",
+          "한 방향으로 끝까지 들어간 뒤 되돌아오는 깊이 우선 탐색(DFS)의 순서입니다.",
+          "알파벳 순서 규칙을 지키지 않고 C부터 깊이 우선으로 탐색한 순서입니다.",
+          "같은 거리의 정점을 모두 방문하기 전에 다음 단계로 넘어가 BFS 순서를 어긴 경우입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S3-0012",
+      "major_topic": "2. 프로그래밍 언어 활용",
+      "minor_topic": "기본문법 활용",
+      "keyword_tag": "자료구조 - 힙(Heap)",
+      "difficulty": "HARD",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "빈 최대 힙(Max Heap)에 10, 20, 15, 30을 차례로 삽입했다. 힙을 배열(인덱스 0부터, 레벨 순서)로 나타낸 결과로 올바른 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "[10, 20, 15, 30]",
+        "[20, 30, 15, 10]",
+        "[30, 20, 15, 10]",
+        "[10, 15, 20, 30]"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "최대 힙은 새 값을 맨 끝에 넣고, 부모보다 크면 부모와 자리를 바꾸는 과정을 루트 방향으로 반복합니다.",
+        "correct_reason": "10 삽입 → [10]. 20 삽입 → [10, 20], 부모 10보다 크므로 교환 → [20, 10]. 15 삽입 → [20, 10, 15], 부모 20보다 작아 그대로. 30 삽입 → [20, 10, 15, 30], 부모 10과 교환 → [20, 30, 15, 10], 다시 부모 20과 교환 → [30, 20, 15, 10]입니다.",
+        "wrong_reasons": [
+          "삽입한 순서대로 저장만 하고 힙 재조정을 하지 않은 경우입니다.",
+          "30을 부모 10과 한 번만 교환하고 멈춘 경우입니다. 루트 20보다도 크므로 한 번 더 교환해야 합니다.",
+          "삽입할 때마다 부모와 비교·교환해 최대 힙을 유지한 결과이므로 정답입니다.",
+          "값을 오름차순으로 정렬해 저장한 경우로, 최대 힙이 아닙니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S3-0013",
+      "major_topic": "2. 프로그래밍 언어 활용",
+      "minor_topic": "기본문법 활용",
+      "keyword_tag": "자료구조 - 삽입 정렬",
+      "difficulty": "MEDIUM",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "배열 [7, 4, 9, 2, 5]를 삽입 정렬(Insertion Sort)로 오름차순 정렬할 때, 3회전을 마친 직후의 배열은? (단, 1회전은 두 번째 원소를 알맞은 위치에 삽입하는 과정이다.)",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "[4, 7, 9, 2, 5]",
+        "[2, 4, 9, 7, 5]",
+        "[2, 4, 5, 7, 9]",
+        "[2, 4, 7, 9, 5]"
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "삽입 정렬은 앞쪽의 정렬된 부분에 다음 원소를 알맞은 위치로 끼워 넣는 과정을 반복합니다.",
+        "correct_reason": "1회전: 4를 삽입 → [4, 7, 9, 2, 5]. 2회전: 9는 7보다 커서 그대로 → [4, 7, 9, 2, 5]. 3회전: 2를 맨 앞에 삽입 → [2, 4, 7, 9, 5]입니다.",
+        "wrong_reasons": [
+          "1회전 또는 2회전 직후의 배열입니다.",
+          "가장 작은 값을 찾아 맨 앞과 교환하는 선택 정렬 1회전의 결과입니다.",
+          "정렬이 끝난 결과로, 선택 정렬이나 버블 정렬은 3회전 후 이 상태가 되지만 삽입 정렬은 아직 5를 삽입하지 않았습니다.",
+          "세 번째 삽입까지 마친 삽입 정렬의 결과이므로 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S3-0014",
+      "major_topic": "3. 응용 SW 기초 기술 활용",
+      "minor_topic": "운영체제 기초 활용",
+      "keyword_tag": "프로세스 상태 전이",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "실행(Running) 상태의 프로세스가 할당받은 CPU 시간(타임 슬라이스)을 모두 사용해 준비(Ready) 상태로 돌아가는 상태 전이는?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "디스패치(Dispatch)",
+        "블록(Block)",
+        "웨이크업(Wake-up)",
+        "타이머 런아웃(Timer Run-out)"
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "할당 시간을 다 써서 실행 → 준비로 가는 전이는 타이머 런아웃입니다.",
+        "correct_reason": "타이머 런아웃은 실행 중인 프로세스가 주어진 시간 할당량을 모두 사용했을 때 CPU를 반납하고 준비 상태로 돌아가는 전이입니다. 라운드 로빈 같은 선점형 스케줄링에서 일어납니다.",
+        "wrong_reasons": [
+          "디스패치는 준비 상태의 프로세스가 CPU를 할당받아 실행 상태가 되는 전이입니다.",
+          "블록은 실행 중인 프로세스가 입출력 등을 기다리기 위해 대기 상태가 되는 전이입니다.",
+          "웨이크업은 기다리던 입출력이 끝나 대기 상태의 프로세스가 준비 상태가 되는 전이입니다.",
+          "시간 할당량을 다 써서 실행 → 준비로 가는 타이머 런아웃이 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S3-0015",
+      "major_topic": "3. 응용 SW 기초 기술 활용",
+      "minor_topic": "운영체제 기초 활용",
+      "keyword_tag": "CPU 스케줄링(라운드 로빈)",
+      "difficulty": "MEDIUM",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "세 프로세스가 시간 0에 P1, P2, P3 순서로 준비 큐에 도착했다. 시간 할당량(Time Quantum)이 2인 라운드 로빈(RR) 스케줄링을 적용할 때 평균 대기 시간은? (단, 문맥 교환 시간은 무시한다.)",
+      "context_box": "실행 시간: P1 = 5, P2 = 2, P3 = 5",
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "3",
+        "4",
+        "5",
+        "9"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "라운드 로빈은 각 프로세스를 시간 할당량만큼 번갈아 실행하며, 대기 시간 = 완료 시간 - 도착 시간 - 실행 시간입니다.",
+        "correct_reason": "실행 순서는 P1(0~2) → P2(2~4, 완료) → P3(4~6) → P1(6~8) → P3(8~10) → P1(10~11, 완료) → P3(11~12, 완료)입니다. 완료 시간은 P1 = 11, P2 = 4, P3 = 12이므로 대기 시간은 P1 = 11 - 5 = 6, P2 = 4 - 2 = 2, P3 = 12 - 5 = 7이고 평균은 (6 + 2 + 7) / 3 = 5입니다.",
+        "wrong_reasons": [
+          "실행 시간이 짧은 순서로 처리하는 비선점 SJF(P2 → P1 → P3)로 계산한 평균 대기 시간입니다.",
+          "도착 순서대로 끝까지 처리하는 FCFS(P1 → P2 → P3)로 계산한 평균 대기 시간입니다.",
+          "라운드 로빈으로 계산한 평균 대기 시간 5이므로 정답입니다.",
+          "대기 시간이 아니라 평균 반환 시간((11 + 4 + 12) / 3)을 구한 경우입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S3-0016",
+      "major_topic": "3. 응용 SW 기초 기술 활용",
+      "minor_topic": "운영체제 기초 활용",
+      "keyword_tag": "페이징 주소 변환",
+      "difficulty": "HARD",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "페이지 크기가 4KB(4,096바이트)인 페이징 시스템에서 논리 주소 10,000이 속한 페이지 번호와 페이지 내 오프셋(변위)은? (단, 페이지 번호와 오프셋은 0부터 시작한다.)",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "페이지 1, 오프셋 5,904",
+        "페이지 2, 오프셋 1,808",
+        "페이지 2, 오프셋 2,000",
+        "페이지 3, 오프셋 1,808"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "페이지 번호 = 논리 주소 ÷ 페이지 크기의 몫, 오프셋 = 나머지입니다.",
+        "correct_reason": "10,000 ÷ 4,096의 몫은 2, 나머지는 10,000 - 8,192 = 1,808입니다. 따라서 논리 주소 10,000은 페이지 2의 1,808번째 바이트(오프셋 1,808)입니다.",
+        "wrong_reasons": [
+          "4,096을 한 번만 빼서 페이지 1로 계산한 경우입니다. 오프셋은 페이지 크기보다 작아야 합니다.",
+          "몫 2와 나머지 1,808로 계산한 정답입니다.",
+          "4KB를 4,000바이트로 잘못 계산한 경우입니다. 4KB는 4,096바이트입니다.",
+          "페이지 번호를 1부터 센 경우입니다. 조건에서 페이지 번호는 0부터 시작합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S3-0017",
+      "major_topic": "3. 응용 SW 기초 기술 활용",
+      "minor_topic": "네트워크 기초 활용",
+      "keyword_tag": "잘 알려진 포트 번호",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "응용 계층 프로토콜과 기본(잘 알려진) 포트 번호의 연결로 옳지 않은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "FTP - 21",
+        "SSH - 22",
+        "DNS - 53",
+        "HTTPS - 8080"
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "HTTPS의 기본 포트는 443입니다.",
+        "correct_reason": "대표적인 기본 포트는 FTP 21(제어), SSH 22, Telnet 23, SMTP 25, DNS 53, HTTP 80, HTTPS 443입니다. 8080은 웹 서버나 WAS를 별도로 띄울 때 관례적으로 많이 쓰는 대체 포트로, HTTPS의 기본 포트가 아닙니다.",
+        "wrong_reasons": [
+          "FTP의 제어 연결 기본 포트는 21이므로 옳은 연결입니다.",
+          "SSH의 기본 포트는 22이므로 옳은 연결입니다.",
+          "DNS의 기본 포트는 53이므로 옳은 연결입니다.",
+          "HTTPS의 기본 포트는 443이므로 옳지 않은 연결로 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S3-0018",
+      "major_topic": "3. 응용 SW 기초 기술 활용",
+      "minor_topic": "네트워크 기초 활용",
+      "keyword_tag": "IPv4 주소 클래스",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "IPv4 주소 172.16.5.10이 속한 클래스와 그 클래스의 기본 서브넷 마스크를 올바르게 짝지은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "A 클래스, 255.0.0.0",
+        "C 클래스, 255.255.255.0",
+        "B 클래스, 255.255.255.0",
+        "B 클래스, 255.255.0.0"
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "첫 옥텟이 128 ~ 191이면 B 클래스이고, 기본 서브넷 마스크는 255.255.0.0입니다.",
+        "correct_reason": "클래스는 첫 옥텟으로 구분합니다. A 클래스 1 ~ 126(마스크 255.0.0.0), B 클래스 128 ~ 191(255.255.0.0), C 클래스 192 ~ 223(255.255.255.0)입니다. 172는 B 클래스 범위이므로 기본 서브넷 마스크는 255.255.0.0입니다.",
+        "wrong_reasons": [
+          "A 클래스는 첫 옥텟이 1 ~ 126인 주소입니다.",
+          "C 클래스는 첫 옥텟이 192 ~ 223인 주소입니다.",
+          "클래스는 맞지만, B 클래스의 기본 서브넷 마스크는 255.255.0.0입니다.",
+          "B 클래스와 기본 서브넷 마스크 255.255.0.0을 바르게 짝지었으므로 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S3-0019",
+      "major_topic": "1. 서버 프로그램 구현",
+      "minor_topic": "공통 모듈 구현",
+      "keyword_tag": "ORM(Object-Relational Mapping)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "객체지향 언어의 객체와 관계형 데이터베이스의 테이블을 자동으로 연결(매핑)해, SQL을 직접 작성하지 않고도 객체를 다루듯 데이터를 저장·조회할 수 있게 하는 기술(예: JPA, Hibernate)은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "JDBC(Java Database Connectivity)",
+        "RPC(Remote Procedure Call)",
+        "ORM(Object-Relational Mapping)",
+        "DBCP(Database Connection Pool)"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "객체와 테이블을 자동으로 매핑해 주는 기술은 ORM입니다.",
+        "correct_reason": "ORM은 클래스와 테이블, 객체와 행을 대응시켜 객체를 저장·조회하면 필요한 SQL을 자동으로 만들어 실행합니다. 개발자는 SQL보다 비즈니스 로직에 집중할 수 있고, DBMS가 바뀌어도 코드 변경이 적습니다.",
+        "wrong_reasons": [
+          "JDBC는 Java 프로그램이 데이터베이스에 접속해 SQL을 직접 실행하도록 하는 표준 API입니다.",
+          "RPC는 원격 시스템의 함수(프로시저)를 로컬 함수처럼 호출하는 통신 방식입니다.",
+          "객체와 테이블을 자동으로 매핑하는 ORM이 정답입니다.",
+          "DBCP는 데이터베이스 연결을 미리 만들어 두고 재사용하는 커넥션 풀입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S3-0020",
+      "major_topic": "1. 서버 프로그램 구현",
+      "minor_topic": "배치 프로그램 구현",
+      "keyword_tag": "배치 스케줄러(cron 표현식)",
+      "difficulty": "MEDIUM",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "리눅스의 cron에 다음과 같이 배치 작업을 등록했다. 이 작업이 실행되는 시점은? (cron 표현식의 필드 순서는 '분 시 일 월 요일'이며, 요일은 0이 일요일이다.)",
+      "context_box": "30 2 * * 1 /home/batch/daily_report.sh",
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "매주 월요일 02시 30분",
+        "매월 1일 02시 30분",
+        "매일 02시 30분",
+        "매주 화요일 02시 30분"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "cron 표현식은 '분 시 일 월 요일' 순서이며, *는 모든 값을 뜻합니다.",
+        "correct_reason": "분 = 30, 시 = 2, 일 = *(매일), 월 = *(매월), 요일 = 1(월요일)이므로 매주 월요일 02시 30분에 실행됩니다.",
+        "wrong_reasons": [
+          "필드 순서와 요일 번호를 바르게 해석했으므로 정답입니다.",
+          "다섯 번째 필드(요일)를 '일'로 잘못 읽은 경우입니다. 일 필드는 세 번째이며 *입니다.",
+          "요일 필드의 1을 무시한 경우입니다.",
+          "요일 번호를 0 = 월요일로 착각한 경우입니다. cron에서 0(또는 7)은 일요일, 1은 월요일입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    }
+  ]
+}

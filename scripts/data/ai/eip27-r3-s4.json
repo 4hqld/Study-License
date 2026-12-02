@@ -1,0 +1,586 @@
+{
+  "subject_number": 4,
+  "subject_name": "정보시스템 구축 관리",
+  "questions": [
+    {
+      "question_id": "EIP27-R3-S4-0001",
+      "major_topic": "1. IT 프로젝트 정보시스템 구축 관리",
+      "minor_topic": "HW 구축 관리",
+      "keyword_tag": "서버리스 컴퓨팅(FaaS)",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "개발자가 서버를 직접 준비·관리하지 않고 함수 단위의 코드만 올려 두면, 이벤트가 발생할 때만 클라우드가 실행 환경을 할당해 코드를 실행하고 실제 실행한 시간만큼만 요금을 내는 클라우드 컴퓨팅 방식은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "온프레미스(On-premise)",
+        "IaaS(Infrastructure as a Service)",
+        "서버리스 컴퓨팅(FaaS)",
+        "가상 사설 서버(VPS)"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "서버 관리 없이 이벤트가 생길 때만 함수를 실행하고 실행한 만큼만 과금하는 방식은 서버리스(FaaS)입니다.",
+        "correct_reason": "서버리스 컴퓨팅은 서버가 없다는 뜻이 아니라 서버의 준비·확장·운영을 클라우드 사업자가 모두 맡는다는 뜻입니다. 개발자는 함수 코드만 배포하고, 요청이나 이벤트가 있을 때만 실행되어 실행 시간과 호출 횟수만큼 비용을 냅니다.",
+        "wrong_reasons": [
+          "온프레미스는 기업이 서버와 소프트웨어를 자체 시설에 직접 설치해 운영하는 방식입니다.",
+          "IaaS는 가상 서버·스토리지 같은 인프라를 빌려 쓰는 방식으로, 운영체제와 서버 운영은 사용자가 직접 관리합니다.",
+          "서버 관리 없이 함수 단위로 실행·과금되는 서버리스 컴퓨팅이 정답입니다.",
+          "가상 사설 서버는 물리 서버를 나눠 만든 가상 서버를 빌려 쓰는 방식으로, 서버를 항상 켜 두고 사용자가 관리합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S4-0002",
+      "major_topic": "1. IT 프로젝트 정보시스템 구축 관리",
+      "minor_topic": "SW 구축 관리",
+      "keyword_tag": "컨테이너 가상화",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "애플리케이션과 실행에 필요한 라이브러리를 하나로 묶어 격리된 환경에서 실행하되, 별도의 게스트 운영체제 없이 호스트 운영체제의 커널을 공유해 가상 머신보다 가볍고 빠르게 시작되는 가상화 방식(예: Docker)은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "하이퍼바이저 기반 가상 머신",
+        "컨테이너 가상화",
+        "에뮬레이션(Emulation)",
+        "듀얼 부팅(Dual Booting)"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "호스트 OS 커널을 공유하며 애플리케이션 단위로 격리하는 가볍고 빠른 가상화는 컨테이너입니다.",
+        "correct_reason": "컨테이너는 게스트 OS를 따로 올리지 않고 호스트 OS의 커널을 공유하면서, 프로세스·파일 시스템·네트워크를 격리해 애플리케이션을 실행합니다. 그래서 용량이 작고 수 초 안에 시작되며, 같은 이미지를 어느 환경에서나 똑같이 실행할 수 있습니다.",
+        "wrong_reasons": [
+          "하이퍼바이저 기반 가상 머신은 가상 머신마다 게스트 OS 전체를 설치해 실행하므로 컨테이너보다 무겁고 시작이 느립니다.",
+          "호스트 커널을 공유하는 경량 가상화인 컨테이너가 정답입니다.",
+          "에뮬레이션은 다른 하드웨어나 명령어 체계를 소프트웨어로 흉내 내어 실행하는 방식입니다.",
+          "듀얼 부팅은 한 컴퓨터에 운영체제를 여러 개 설치하고 부팅할 때 하나를 골라 실행하는 방식으로, 가상화가 아닙니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S4-0003",
+      "major_topic": "1. IT 프로젝트 정보시스템 구축 관리",
+      "minor_topic": "HW 구축 관리",
+      "keyword_tag": "하이퍼바이저 유형",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "하드웨어 위에 직접 설치되어 호스트 운영체제 없이 여러 게스트 운영체제를 실행하는 하이퍼바이저 유형(예: VMware ESXi, Xen)은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "베어메탈(Type 1) 하이퍼바이저",
+        "호스트형(Type 2) 하이퍼바이저",
+        "컨테이너 엔진",
+        "에뮬레이터"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "하드웨어 위에 바로 설치되는 하이퍼바이저는 베어메탈(Type 1) 방식입니다.",
+        "correct_reason": "베어메탈(Type 1) 하이퍼바이저는 호스트 운영체제 없이 하드웨어 위에서 직접 동작하며 게스트 운영체제들에 자원을 나눠 줍니다. 중간 계층이 적어 성능이 좋아 서버 가상화에 주로 쓰입니다.",
+        "wrong_reasons": [
+          "하드웨어 위에 직접 설치되는 베어메탈(Type 1) 하이퍼바이저가 정답입니다.",
+          "호스트형(Type 2) 하이퍼바이저는 Windows 같은 호스트 운영체제 위에 프로그램처럼 설치되는 방식(예: VirtualBox)입니다.",
+          "컨테이너 엔진은 게스트 OS 없이 호스트 커널을 공유해 컨테이너를 실행하는 소프트웨어입니다.",
+          "에뮬레이터는 다른 하드웨어 구조를 소프트웨어로 흉내 내어 프로그램을 실행합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S4-0004",
+      "major_topic": "1. IT 프로젝트 정보시스템 구축 관리",
+      "minor_topic": "SW 구축 관리",
+      "keyword_tag": "무중단 배포 전략(블루-그린)",
+      "difficulty": "HARD",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "운영 환경과 똑같은 환경을 하나 더 준비해 두고, 새 버전을 대기 중인 환경에 배포·검증한 뒤 로드밸런서의 트래픽을 한 번에 새 환경으로 전환한다. 문제가 생기면 트래픽을 이전 환경으로 즉시 되돌릴 수 있다. 이 배포 전략은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "카나리 배포(Canary Deployment)",
+        "롤링 배포(Rolling Deployment)",
+        "블루-그린 배포(Blue-Green Deployment)",
+        "빅뱅 배포(Big-bang Deployment)"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "동일한 두 환경을 번갈아 운영하며 트래픽을 한 번에 전환하는 무중단 배포 전략은 블루-그린 배포입니다.",
+        "correct_reason": "블루-그린 배포는 현재 운영 환경(블루)과 같은 새 환경(그린)에 새 버전을 배포해 검증한 뒤, 트래픽을 그린으로 한 번에 넘깁니다. 이전 환경이 그대로 남아 있어 문제가 생기면 즉시 되돌릴 수 있지만, 자원이 두 배로 필요합니다.",
+        "wrong_reasons": [
+          "카나리 배포는 새 버전을 일부 사용자에게만 먼저 제공해 문제가 없는지 확인하면서 점차 대상을 넓혀 가는 방식입니다.",
+          "롤링 배포는 여러 서버를 한 대씩(또는 일부씩) 차례로 새 버전으로 교체하는 방식으로, 배포 중에는 두 버전이 함께 운영됩니다.",
+          "두 환경 사이에서 트래픽을 한 번에 전환하는 블루-그린 배포가 정답입니다.",
+          "빅뱅 배포는 별도의 대기 환경 없이 전체를 한 번에 새 버전으로 교체하는 방식으로, 문제가 생기면 되돌리기 어렵습니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S4-0005",
+      "major_topic": "1. IT 프로젝트 정보시스템 구축 관리",
+      "minor_topic": "DB 구축 관리",
+      "keyword_tag": "OLAP 연산(드릴다운)",
+      "difficulty": "MEDIUM",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "데이터 웨어하우스의 매출 데이터를 OLAP 도구로 분석하면서, '연도별 매출'에서 출발해 '분기별 매출', '월별 매출'처럼 점점 더 상세한 수준으로 내려가며 데이터를 살펴보았다. 이 OLAP 연산은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "롤업(Roll-up)",
+        "드릴다운(Drill-down)",
+        "슬라이싱(Slicing)",
+        "피버팅(Pivoting)"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "요약된 데이터에서 더 상세한 수준으로 내려가며 분석하는 연산은 드릴다운입니다.",
+        "correct_reason": "드릴다운은 연도 → 분기 → 월처럼 분석 차원의 계층을 따라 요약 수준에서 상세 수준으로 내려가며 데이터를 보는 OLAP 연산입니다.",
+        "wrong_reasons": [
+          "롤업은 드릴다운과 반대로 월 → 분기 → 연도처럼 상세 데이터를 더 큰 단위로 요약하는 연산입니다.",
+          "더 상세한 수준으로 내려가는 드릴다운이 정답입니다.",
+          "슬라이싱은 다차원 데이터에서 '2026년'처럼 한 차원의 특정 값을 고정해 그 단면만 잘라 보는 연산입니다.",
+          "피버팅은 분석 차원의 행과 열을 바꿔 다른 관점에서 데이터를 보는 연산입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S4-0006",
+      "major_topic": "1. IT 프로젝트 정보시스템 구축 관리",
+      "minor_topic": "DB 구축 관리",
+      "keyword_tag": "데이터 마이닝(연관 규칙)",
+      "difficulty": "MEDIUM",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "대형 마트가 구매 기록을 분석해 '라면을 사는 고객의 60%는 생수도 함께 산다'와 같이 항목들이 함께 발생하는 관계를 찾아 상품 진열과 묶음 판매에 활용하고 있다. 이 데이터 마이닝 기법은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "분류(Classification)",
+        "군집화(Clustering)",
+        "연관 규칙(Association Rule)",
+        "회귀 분석(Regression)"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "함께 발생하는 항목 사이의 관계(장바구니 분석)를 찾는 기법은 연관 규칙입니다.",
+        "correct_reason": "연관 규칙은 거래 데이터에서 'A를 사면 B도 산다'처럼 항목들이 동시에 발생하는 규칙을 찾아내는 기법으로, 지지도·신뢰도·향상도로 규칙의 유용성을 평가합니다. 장바구니 분석이라고도 합니다.",
+        "wrong_reasons": [
+          "분류는 정답(레이블)이 있는 데이터로 학습해 새 데이터가 어느 그룹에 속하는지 예측하는 기법입니다.",
+          "군집화는 정답 없이 비슷한 특성을 가진 데이터끼리 묶는 기법입니다.",
+          "항목 간 동시 발생 관계를 찾는 연관 규칙이 정답입니다.",
+          "회귀 분석은 변수 사이의 관계를 함수로 모델링해 연속적인 값을 예측하는 기법입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S4-0007",
+      "major_topic": "1. IT 프로젝트 정보시스템 구축 관리",
+      "minor_topic": "네트워크 관련 신기술 및 구축 관리",
+      "keyword_tag": "근거리 무선 통신(NFC)",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "약 10cm 이내의 아주 가까운 거리에서 기기끼리 접촉하듯 대면 데이터를 주고받는 비접촉식 무선 통신 기술로, 교통카드와 모바일 간편 결제에 널리 쓰이는 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "블루투스(Bluetooth)",
+        "NFC(Near Field Communication)",
+        "Wi-Fi",
+        "지그비(Zigbee)"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "10cm 안팎의 초근거리 비접촉 통신으로 결제·교통카드에 쓰이는 기술은 NFC입니다.",
+        "correct_reason": "NFC는 13.56MHz 대역을 사용하는 근거리 무선 통신으로, 통신 거리가 약 10cm 이내로 매우 짧아 의도하지 않은 연결이 적습니다. 그래서 교통카드, 모바일 결제, 출입 인증 등에 쓰입니다.",
+        "wrong_reasons": [
+          "블루투스는 수 m ~ 수십 m 거리에서 이어폰, 키보드 같은 주변 기기를 연결하는 근거리 무선 통신입니다.",
+          "10cm 이내 초근거리 비접촉 통신인 NFC가 정답입니다.",
+          "Wi-Fi는 무선 공유기를 통해 수십 m 범위에서 인터넷에 접속하는 무선 LAN 기술입니다.",
+          "지그비는 저전력·저속으로 여러 센서를 그물망처럼 연결하는 IoT용 근거리 무선 통신입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S4-0008",
+      "major_topic": "1. IT 프로젝트 정보시스템 구축 관리",
+      "minor_topic": "네트워크 관련 신기술 및 구축 관리",
+      "keyword_tag": "IoT 통신 기술(LPWA)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "적은 전력으로 수 km 이상 떨어진 곳까지 소량의 데이터를 보낼 수 있어, 배터리 하나로 수년간 동작해야 하는 원격 검침기나 환경 센서 같은 IoT 기기에 적합한 무선 통신 기술 분류(예: LoRa, NB-IoT)는?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "LPWA(Low Power Wide Area)",
+        "Wi-Fi",
+        "NFC(Near Field Communication)",
+        "UWB(Ultra Wide Band)"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "저전력으로 넓은 지역을 커버하는 IoT용 무선 통신은 LPWA입니다.",
+        "correct_reason": "LPWA(저전력 광역 통신)는 전송 속도는 낮지만 소비 전력이 매우 적고 통신 거리가 수 km 이상이어서, 가끔 적은 양의 데이터를 보내는 원격 검침·위치 추적·환경 감시용 IoT 기기에 적합합니다. LoRa, NB-IoT, Sigfox 등이 있습니다.",
+        "wrong_reasons": [
+          "저전력·장거리 IoT 통신인 LPWA가 정답입니다.",
+          "Wi-Fi는 속도는 빠르지만 소비 전력이 크고 통신 거리가 수십 m 정도라 배터리로 수년간 동작하는 원격 센서에는 적합하지 않습니다.",
+          "NFC는 통신 거리가 약 10cm 이내인 초근거리 통신입니다.",
+          "UWB는 넓은 주파수 대역을 써서 근거리에서 정밀한 위치 측정이나 고속 전송을 하는 기술입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S4-0009",
+      "major_topic": "1. IT 프로젝트 정보시스템 구축 관리",
+      "minor_topic": "HW 구축 관리",
+      "keyword_tag": "재해 복구 지표(RTO·RPO)",
+      "difficulty": "HARD",
+      "question_type": "CONCEPT",
+      "question_text": "재해 복구 계획에서 '장애가 발생했을 때 최대 몇 분 전 시점의 데이터까지 복구해야 하는가', 즉 업무상 허용할 수 있는 최대 데이터 손실 시점을 나타내는 지표는?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "RTO(Recovery Time Objective)",
+        "RPO(Recovery Point Objective)",
+        "MTBF(Mean Time Between Failures)",
+        "MTTR(Mean Time To Repair)"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "허용 가능한 최대 데이터 손실 시점은 RPO, 허용 가능한 최대 서비스 중단 시간은 RTO입니다.",
+        "correct_reason": "RPO(목표 복구 시점)는 장애 시 데이터를 어느 시점까지 되살려야 하는지를 뜻합니다. 예를 들어 RPO가 10분이면 장애 직전 10분 이내의 데이터까지는 복구해야 하므로, 적어도 10분마다 백업이나 복제가 필요합니다.",
+        "wrong_reasons": [
+          "RTO(목표 복구 시간)는 장애 발생 후 서비스를 다시 정상 운영하기까지 허용할 수 있는 최대 시간입니다.",
+          "허용 가능한 최대 데이터 손실 시점을 나타내는 RPO가 정답입니다.",
+          "MTBF는 고장이 난 뒤 다음 고장이 날 때까지 정상적으로 동작한 평균 시간으로, 신뢰성을 나타냅니다.",
+          "MTTR은 고장이 났을 때 수리해 다시 동작하기까지 걸리는 평균 시간입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S4-0010",
+      "major_topic": "1. IT 프로젝트 정보시스템 구축 관리",
+      "minor_topic": "SW 구축 관리",
+      "keyword_tag": "마이크로서비스 아키텍처(MSA)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "하나의 애플리케이션을 주문, 결제, 회원처럼 독립적으로 개발·배포할 수 있는 작은 서비스 단위로 나누고, 각 서비스는 자체 데이터 저장소를 가지며 REST API 같은 가벼운 통신으로 서로 협력하는 소프트웨어 아키텍처는?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "모놀리식 아키텍처(Monolithic Architecture)",
+        "계층형 아키텍처(Layered Architecture)",
+        "클라이언트-서버 아키텍처(Client-Server Architecture)",
+        "마이크로서비스 아키텍처(MSA)"
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "독립 배포가 가능한 작은 서비스들의 조합으로 애플리케이션을 구성하는 아키텍처는 MSA입니다.",
+        "correct_reason": "마이크로서비스 아키텍처는 기능별로 나눈 작은 서비스를 각각 독립적으로 개발·배포·확장할 수 있게 합니다. 한 서비스의 장애나 변경이 전체에 미치는 영향을 줄일 수 있지만, 서비스 간 통신과 데이터 일관성 관리가 복잡해집니다.",
+        "wrong_reasons": [
+          "모놀리식 아키텍처는 모든 기능을 하나의 애플리케이션으로 묶어 함께 빌드·배포하는 구조입니다.",
+          "계층형 아키텍처는 표현·비즈니스·데이터 계층처럼 역할별 계층으로 나누는 구조로, 서비스 단위 독립 배포를 전제로 하지 않습니다.",
+          "클라이언트-서버 아키텍처는 서비스를 요청하는 클라이언트와 제공하는 서버로 역할을 나누는 구조입니다.",
+          "독립 배포 가능한 작은 서비스로 나누는 MSA가 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S4-0011",
+      "major_topic": "2. 소프트웨어 개발 보안 구축",
+      "minor_topic": "SW 개발 보안 구현",
+      "keyword_tag": "시큐어 코딩 - 경로 조작",
+      "difficulty": "MEDIUM",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "파일 다운로드 기능의 주소가 /download?file=report.pdf 형태인데, 공격자가 file 값을 ../../../etc/passwd로 바꿔 요청하자 서버의 시스템 파일이 내려받아졌다. 이 보안 약점과 대응 방안으로 가장 적절한 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "SQL 삽입 - SQL 문을 PreparedStatement와 바인딩 변수로 작성한다.",
+        "크로스 사이트 스크립팅 - 출력할 때 HTML 특수문자를 이스케이프 처리한다.",
+        "세션 고정 - 로그인에 성공하면 세션 ID를 새로 발급한다.",
+        "경로 조작 - 입력값에서 ../ 같은 경로 이동 문자를 걸러 내고, 허용된 디렉터리·파일 목록 안에서만 접근하게 한다."
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "외부 입력으로 파일 경로를 조작해 허가되지 않은 파일에 접근하는 것은 경로 조작(디렉터리 접근) 보안 약점입니다.",
+        "correct_reason": "경로 조작은 외부 입력값을 검증하지 않고 파일 경로에 그대로 사용할 때 ../ 같은 문자로 상위 디렉터리로 이동해 시스템 파일에 접근하게 되는 보안 약점입니다. 경로 이동 문자를 걸러 내고, 파일 이름은 미리 정한 목록에서만 고르게 하거나 다운로드 디렉터리 밖으로 벗어나지 못하게 해야 합니다.",
+        "wrong_reasons": [
+          "SQL 삽입은 입력값으로 SQL 문의 구조를 바꾸는 공격으로, 파일 경로 문제와 관련이 없습니다.",
+          "크로스 사이트 스크립팅은 악성 스크립트를 다른 사용자의 브라우저에서 실행시키는 공격입니다.",
+          "세션 고정은 미리 알고 있는 세션 ID로 인증된 세션을 가로채는 공격입니다.",
+          "경로 이동 문자로 시스템 파일에 접근한 경로 조작과 그 대응 방안이므로 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S4-0012",
+      "major_topic": "2. 소프트웨어 개발 보안 구축",
+      "minor_topic": "SW 개발 보안 설계",
+      "keyword_tag": "공개키 기반 구조(PKI)와 인증 기관",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "공개키 기반 구조(PKI)에서 사용자의 공개키와 신원 정보를 묶은 디지털 인증서를 발급하고 전자서명해, 그 공개키가 누구의 것인지 보증하는 신뢰 기관은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "CA(Certificate Authority, 인증 기관)",
+        "RA(Registration Authority, 등록 기관)",
+        "CRL(Certificate Revocation List)",
+        "OCSP(Online Certificate Status Protocol)"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "디지털 인증서를 발급·서명해 공개키의 주인을 보증하는 기관은 인증 기관(CA)입니다.",
+        "correct_reason": "CA는 공개키와 소유자 정보를 담은 인증서에 자신의 개인키로 전자서명해 발급합니다. 이용자는 CA의 공개키로 인증서의 서명을 확인해, 그 공개키가 정말 해당 소유자의 것인지 믿을 수 있습니다.",
+        "wrong_reasons": [
+          "인증서를 발급·서명해 공개키의 주인을 보증하는 CA가 정답입니다.",
+          "RA는 인증서를 신청한 사용자의 신원을 확인하고 CA에 발급을 요청하는 등록 기관으로, 인증서에 직접 서명하지 않습니다.",
+          "CRL은 유효 기간이 남았지만 분실·유출 등으로 폐지된 인증서의 목록입니다.",
+          "OCSP는 인증서가 지금 유효한지(폐지되지 않았는지)를 실시간으로 조회하는 프로토콜입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S4-0013",
+      "major_topic": "2. 소프트웨어 개발 보안 구축",
+      "minor_topic": "SW 개발 보안 구현",
+      "keyword_tag": "시큐어 코딩 - 적절하지 않은 난수 사용",
+      "difficulty": "MEDIUM",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "비밀번호 재설정 링크에 넣을 토큰을 java.util.Random으로 만들었더니, 공격자가 이전에 받은 토큰 몇 개를 분석해 다음 토큰을 예측할 수 있었다. 이 보안 약점과 대응 방안으로 가장 적절한 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "하드코딩된 암호화 키 - 암호화 키를 소스코드에서 분리해 안전하게 보관한다.",
+        "취약한 비밀번호 허용 - 비밀번호 길이와 복잡도 규칙을 적용한다.",
+        "오류 메시지 정보 노출 - 사용자에게 일반화된 오류 메시지만 보여 준다.",
+        "적절하지 않은 난수 값 사용 - java.security.SecureRandom 같은 암호학적으로 안전한 난수 생성기를 사용한다."
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "보안에 쓰이는 값은 예측할 수 없도록 암호학적으로 안전한 난수 생성기로 만들어야 합니다.",
+        "correct_reason": "java.util.Random 같은 일반 난수 생성기는 내부 계산식이 단순해, 출력값 몇 개로 다음 값을 예측할 수 있습니다. 세션 ID, 토큰, 암호화 키처럼 보안에 쓰이는 값은 SecureRandom 같은 암호학적으로 안전한 난수 생성기로 만들어야 합니다.",
+        "wrong_reasons": [
+          "하드코딩된 암호화 키는 소스코드에 키를 직접 적어 두는 보안 약점으로, 토큰 예측 문제와 관련이 없습니다.",
+          "취약한 비밀번호 허용은 사용자가 쉬운 비밀번호를 쓰게 두는 보안 약점입니다.",
+          "오류 메시지 정보 노출은 상세한 오류 정보가 화면에 드러나는 보안 약점입니다.",
+          "예측 가능한 난수로 토큰을 만든 문제와 그 대응 방안이므로 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S4-0014",
+      "major_topic": "2. 소프트웨어 개발 보안 구축",
+      "minor_topic": "SW 개발 보안 설계",
+      "keyword_tag": "비밀번호 저장(키 스트레칭)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "비밀번호를 저장할 때 해시 함수를 한 번만 적용하지 않고 수천~수만 번 반복 적용해, 해시값 하나를 계산하는 데 걸리는 시간을 늘림으로써 무차별 대입 공격을 어렵게 하는 기법(bcrypt, PBKDF2 등에서 사용)은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "솔트(Salt)",
+        "키 스트레칭(Key Stretching)",
+        "레인보우 테이블(Rainbow Table)",
+        "메시지 인증 코드(MAC)"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "해시를 여러 번 반복 적용해 계산 시간을 일부러 늘리는 기법은 키 스트레칭입니다.",
+        "correct_reason": "키 스트레칭은 해시 연산을 수많은 횟수로 반복해 비밀번호 하나를 검사하는 데 걸리는 시간을 늘립니다. 정상 로그인에는 큰 영향이 없지만, 공격자가 수많은 비밀번호를 대입해 보는 데에는 시간이 크게 늘어납니다. 보통 솔트와 함께 사용합니다.",
+        "wrong_reasons": [
+          "솔트는 비밀번호마다 임의의 값을 덧붙여 같은 비밀번호라도 해시값이 다르게 만드는 기법으로, 반복 계산과는 다릅니다.",
+          "해시를 반복 적용해 계산 시간을 늘리는 키 스트레칭이 정답입니다.",
+          "레인보우 테이블은 미리 계산해 둔 해시값 표로, 해시에서 원래 비밀번호를 찾아내는 공격에 쓰입니다.",
+          "메시지 인증 코드는 비밀키를 사용해 메시지의 무결성과 송신자를 확인하는 값입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S4-0015",
+      "major_topic": "3. 시스템 보안 구축",
+      "minor_topic": "시스템 보안 설계",
+      "keyword_tag": "통합 인증(SSO)",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "한 번의 로그인으로 사내 메일, 그룹웨어, 인사 시스템 등 서로 연결된 여러 시스템을 다시 로그인하지 않고 이용할 수 있게 하는 인증 방식은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "SSO(Single Sign-On)",
+        "OTP(One-Time Password)",
+        "CAPTCHA",
+        "생체 인증(Biometrics)"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "한 번 인증으로 여러 시스템을 이용하게 하는 방식은 SSO입니다.",
+        "correct_reason": "SSO(통합 인증)는 사용자가 한 번 로그인하면 인증 정보를 여러 시스템이 함께 신뢰해, 각 시스템에 따로 로그인하지 않아도 되게 합니다. 사용자의 편의가 높아지고 계정 관리가 단순해지지만, 하나의 계정이 탈취되면 피해가 커질 수 있습니다.",
+        "wrong_reasons": [
+          "한 번의 로그인으로 여러 시스템을 이용하는 SSO가 정답입니다.",
+          "OTP는 로그인할 때마다 한 번만 쓸 수 있는 새 비밀번호를 생성해 사용하는 인증 방식입니다.",
+          "CAPTCHA는 왜곡된 문자나 그림을 맞히게 해 사람인지 자동화 프로그램인지 구분하는 기술입니다.",
+          "생체 인증은 지문, 얼굴 등 신체 특징으로 본인을 확인하는 방식으로, 여러 시스템 통합 로그인과는 다른 개념입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S4-0016",
+      "major_topic": "3. 시스템 보안 구축",
+      "minor_topic": "시스템 보안 구현",
+      "keyword_tag": "네트워크 공격(스니핑)",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "같은 네트워크에서 오가는 패킷을 몰래 엿보아, 암호화되지 않은 아이디·비밀번호 같은 정보를 알아내는 공격은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "스니핑(Sniffing)",
+        "스푸핑(Spoofing)",
+        "피싱(Phishing)",
+        "백도어(Backdoor)"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "네트워크 패킷을 몰래 엿듣는 공격은 스니핑입니다.",
+        "correct_reason": "스니핑은 네트워크를 지나가는 패킷을 가로채 내용을 엿보는 수동적 공격입니다. 평문으로 전송되는 계정 정보가 노출될 수 있으므로 SSL/TLS, SSH 같은 암호화 통신으로 대응합니다.",
+        "wrong_reasons": [
+          "패킷을 몰래 엿보는 스니핑이 정답입니다.",
+          "스푸핑은 IP·MAC 주소나 DNS 정보를 위조해 다른 대상인 것처럼 속이는 공격입니다.",
+          "피싱은 금융기관 등을 사칭한 메일이나 메시지로 가짜 사이트에 접속하게 해 정보를 빼내는 공격입니다.",
+          "백도어는 정상적인 인증 절차를 거치지 않고 시스템에 몰래 접근할 수 있게 만든 비밀 통로입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S4-0017",
+      "major_topic": "3. 시스템 보안 구축",
+      "minor_topic": "시스템 보안 설계",
+      "keyword_tag": "악성코드 유형(트로이 목마)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "유용한 프로그램으로 위장해 사용자가 직접 설치하도록 유도하고, 스스로 복제하거나 다른 시스템으로 전파되지는 않지만 설치되면 백도어를 열어 정보를 빼내는 악성 프로그램은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "바이러스(Virus)",
+        "웜(Worm)",
+        "트로이 목마(Trojan Horse)",
+        "애드웨어(Adware)"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "정상 프로그램으로 위장하고, 자기 복제 없이 몰래 악성 기능을 수행하는 것은 트로이 목마입니다.",
+        "correct_reason": "트로이 목마는 게임, 유틸리티 같은 정상 프로그램인 척 사용자가 스스로 설치하게 만든 뒤, 숨겨진 기능으로 백도어를 열거나 정보를 빼냅니다. 바이러스나 웜과 달리 스스로 복제·전파하지 않는다는 점이 특징입니다.",
+        "wrong_reasons": [
+          "바이러스는 다른 프로그램이나 파일에 자신을 복제해 감염시키며, 감염된 파일이 실행될 때 퍼집니다.",
+          "웜은 다른 파일에 기생하지 않고 네트워크를 통해 스스로 복제·전파되는 악성코드입니다.",
+          "정상 프로그램으로 위장하고 자기 복제를 하지 않는 트로이 목마가 정답입니다.",
+          "애드웨어는 원하지 않는 광고를 반복해서 보여 주는 프로그램입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S4-0018",
+      "major_topic": "3. 시스템 보안 구축",
+      "minor_topic": "시스템 보안 구현",
+      "keyword_tag": "침입 방지 시스템(IPS)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "네트워크 트래픽을 실시간으로 분석해 공격을 탐지하는 데 그치지 않고, 탐지한 공격 패킷을 그 자리에서 차단까지 하는 능동적인 보안 시스템은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "IDS(Intrusion Detection System)",
+        "VPN(Virtual Private Network)",
+        "DLP(Data Loss Prevention)",
+        "IPS(Intrusion Prevention System)"
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "공격을 탐지하고 실시간으로 차단까지 하는 시스템은 IPS입니다.",
+        "correct_reason": "IPS(침입 방지 시스템)는 네트워크 경로 중간(인라인)에 설치되어 지나가는 트래픽을 분석하고, 공격으로 판단되면 해당 패킷이나 연결을 즉시 차단합니다.",
+        "wrong_reasons": [
+          "IDS는 침입을 탐지해 관리자에게 알리는 것이 주목적이며, 공격 패킷을 직접 차단하지는 않습니다.",
+          "VPN은 공중망에서 암호화된 터널을 만들어 전용선처럼 안전하게 통신하게 하는 기술입니다.",
+          "DLP는 내부의 중요 정보가 이메일, USB 등으로 외부에 유출되는 것을 막는 솔루션입니다.",
+          "탐지와 실시간 차단을 함께 수행하는 IPS가 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S4-0019",
+      "major_topic": "3. 시스템 보안 구축",
+      "minor_topic": "시스템 보안 구현",
+      "keyword_tag": "서비스 거부 공격(Slowloris)",
+      "difficulty": "HARD",
+      "question_type": "CONCEPT",
+      "question_text": "공격자가 웹 서버에 여러 연결을 맺은 뒤 HTTP 요청 헤더를 끝맺지 않고 아주 조금씩, 오랜 간격으로 계속 보내 서버가 각 연결을 오랫동안 열어 둔 채 기다리게 만들어, 결국 동시 연결 수가 가득 차 정상 사용자가 접속하지 못하게 하는 공격은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "SYN 플러딩(SYN Flooding)",
+        "HTTP GET 플러딩(HTTP GET Flooding)",
+        "슬로로리스(Slowloris)",
+        "스머프(Smurf)"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "요청 헤더를 끝내지 않고 천천히 보내 연결을 오래 점유하는 서비스 거부 공격은 슬로로리스(Slowloris)입니다.",
+        "correct_reason": "HTTP 요청 헤더는 빈 줄로 끝나야 완성됩니다. 슬로로리스는 이 빈 줄을 보내지 않고 헤더를 조금씩 계속 보내, 서버가 요청이 끝나기를 기다리며 연결을 붙잡고 있게 만듭니다. 적은 트래픽으로도 웹 서버의 동시 연결을 모두 차지할 수 있습니다.",
+        "wrong_reasons": [
+          "SYN 플러딩은 TCP 연결 요청(SYN)만 대량으로 보내고 연결을 완료하지 않아 서버의 연결 대기열을 가득 채우는 공격입니다.",
+          "HTTP GET 플러딩은 정상적인 HTTP GET 요청을 대량으로 빠르게 보내 웹 서버에 부하를 주는 공격입니다.",
+          "요청 헤더를 천천히 보내 연결을 점유하는 슬로로리스가 정답입니다.",
+          "스머프는 출발지를 피해자로 위조한 ICMP 요청을 브로드캐스트 주소로 보내 응답 패킷을 피해자에게 집중시키는 공격입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S4-0020",
+      "major_topic": "3. 시스템 보안 구축",
+      "minor_topic": "시스템 보안 구현",
+      "keyword_tag": "무결성 점검 도구(Tripwire)",
+      "difficulty": "HARD",
+      "question_type": "CONCEPT",
+      "question_text": "시스템의 중요 파일에 대한 해시값을 미리 데이터베이스로 만들어 두고, 주기적으로 다시 계산해 비교함으로써 파일의 무단 변경(무결성 침해)을 탐지하는 보안 도구는?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "Nmap",
+        "Wireshark",
+        "Snort",
+        "Tripwire"
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "파일 해시값을 기준값과 비교해 변조를 탐지하는 무결성 점검 도구는 Tripwire입니다.",
+        "correct_reason": "Tripwire는 설치 직후처럼 안전한 시점에 중요 파일들의 해시값과 속성을 기준 데이터베이스로 저장해 두고, 이후 주기적으로 다시 계산한 값과 비교해 변경된 파일을 알려 줍니다. 백도어 설치나 설정 파일 변조를 찾는 데 쓰입니다.",
+        "wrong_reasons": [
+          "Nmap은 네트워크의 호스트와 열린 포트, 실행 중인 서비스를 찾아내는 스캐닝 도구입니다.",
+          "Wireshark는 네트워크 패킷을 캡처해 프로토콜별로 내용을 분석하는 도구입니다.",
+          "Snort는 규칙(시그니처)을 기반으로 네트워크 침입을 탐지하는 오픈소스 IDS입니다.",
+          "해시 비교로 파일 변조를 탐지하는 Tripwire가 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    }
+  ]
+}

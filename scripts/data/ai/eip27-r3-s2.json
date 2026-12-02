@@ -1,0 +1,607 @@
+{
+  "subject_number": 2,
+  "subject_name": "데이터베이스 구축",
+  "questions": [
+    {
+      "question_id": "EIP27-R3-S2-0001",
+      "major_topic": "2. SQL 활용",
+      "minor_topic": "기본 SQL 작성",
+      "keyword_tag": "ORDER BY 다중 정렬",
+      "difficulty": "EASY",
+      "question_type": "SQL_QUERY",
+      "question_text": "다음 EMP 테이블에 아래 SQL 문을 실행했을 때 첫 번째로 출력되는 ENO는?",
+      "context_box": "| ENO | DEPT | SAL |\n| --- | --- | --- |\n| 1 | B | 300 |\n| 2 | A | 200 |\n| 3 | B | 500 |\n| 4 | A | 400 |",
+      "code_block": {
+        "language": "sql",
+        "code": "SELECT ENO\nFROM EMP\nORDER BY DEPT ASC, SAL DESC;"
+      },
+      "options": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "ORDER BY에 여러 컬럼을 쓰면 첫 번째 기준으로 정렬하고, 값이 같을 때만 두 번째 기준을 적용합니다.",
+        "correct_reason": "먼저 DEPT를 오름차순으로 정렬하므로 A 부서(ENO 2, 4)가 앞에 옵니다. A 부서 안에서는 SAL 내림차순이므로 400인 ENO 4가 200인 ENO 2보다 앞섭니다. 따라서 첫 행은 ENO 4입니다.",
+        "wrong_reasons": [
+          "정렬하지 않은 저장 순서의 첫 행입니다.",
+          "A 부서 안에서 SAL을 오름차순으로 정렬한 경우입니다. SAL DESC이므로 큰 값이 먼저 나옵니다.",
+          "DEPT 기준을 무시하고 SAL이 가장 큰 행을 고른 경우입니다. 첫 번째 정렬 기준은 DEPT입니다.",
+          "DEPT 오름차순 후 같은 부서 안에서 SAL 내림차순으로 정렬한 첫 행이므로 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S2-0002",
+      "major_topic": "1. SQL 응용",
+      "minor_topic": "응용 SQL 작성",
+      "keyword_tag": "COUNT와 DISTINCT",
+      "difficulty": "EASY",
+      "question_type": "SQL_QUERY",
+      "question_text": "STUDENT 테이블의 DEPT 컬럼에 'CS', 'EE', 'CS', NULL, 'ME', 'EE' 6개 값이 저장되어 있다. 다음 SQL 문의 실행 결과는?",
+      "context_box": null,
+      "code_block": {
+        "language": "sql",
+        "code": "SELECT COUNT(DISTINCT DEPT)\nFROM STUDENT;"
+      },
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "COUNT(DISTINCT 컬럼)은 NULL을 제외한 서로 다른 값의 개수를 셉니다.",
+        "correct_reason": "DEPT 값 중 NULL을 제외한 서로 다른 값은 'CS', 'EE', 'ME' 3가지이므로 결과는 3입니다.",
+        "wrong_reasons": [
+          "NULL을 제외한 서로 다른 값 CS, EE, ME 3개이므로 정답입니다.",
+          "NULL도 하나의 서로 다른 값으로 센 경우입니다. 집계 함수는 NULL을 제외합니다.",
+          "DISTINCT 없이 NULL이 아닌 값의 개수(COUNT(DEPT))를 센 경우입니다.",
+          "전체 행 수(COUNT(*))를 센 경우입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S2-0003",
+      "major_topic": "2. SQL 활용",
+      "minor_topic": "고급 SQL 작성",
+      "keyword_tag": "셀프 조인(Self Join)",
+      "difficulty": "HARD",
+      "question_type": "SQL_QUERY",
+      "question_text": "다음 EMP 테이블에서 MGR은 직속 상사의 ENO이다. 아래 SQL 문의 실행 결과로 출력되는 NAME을 순서대로 나열한 것은?",
+      "context_box": "| ENO | NAME | SAL | MGR |\n| --- | --- | --- | --- |\n| 1 | Kim | 500 | NULL |\n| 2 | Lee | 300 | 1 |\n| 3 | Park | 550 | 1 |\n| 4 | Choi | 250 | 2 |\n| 5 | Jung | 320 | 2 |",
+      "code_block": {
+        "language": "sql",
+        "code": "SELECT E.NAME\nFROM EMP E JOIN EMP M\n  ON E.MGR = M.ENO\nWHERE E.SAL > M.SAL\nORDER BY E.ENO;"
+      },
+      "options": [
+        "Park, Jung",
+        "Kim, Lee",
+        "Lee, Choi",
+        "Kim, Park, Jung"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "같은 테이블을 별칭 E(사원)와 M(상사)으로 두 번 사용해, 직속 상사보다 급여가 많은 사원을 찾는 셀프 조인입니다.",
+        "correct_reason": "E.MGR = M.ENO로 각 사원을 자기 상사와 연결합니다. Lee(300) < Kim(500), Park(550) > Kim(500), Choi(250) < Lee(300), Jung(320) > Lee(300)이므로 조건을 만족하는 사원은 Park과 Jung입니다. MGR이 NULL인 Kim은 조인 상대가 없어 결과에서 빠집니다.",
+        "wrong_reasons": [
+          "상사보다 급여가 많은 Park, Jung이 출력되므로 정답입니다.",
+          "E.NAME 대신 상사의 이름(M.NAME)을 출력한다고 본 경우입니다.",
+          "부등호를 반대로(E.SAL < M.SAL) 적용한 경우입니다.",
+          "MGR이 NULL인 Kim도 결과에 포함된다고 본 경우입니다. 내부 조인에서는 조인 조건을 만족하는 상대가 없는 행이 제외됩니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S2-0004",
+      "major_topic": "1. SQL 응용",
+      "minor_topic": "응용 SQL 작성",
+      "keyword_tag": "NOT IN 서브쿼리와 NULL",
+      "difficulty": "HARD",
+      "question_type": "SQL_QUERY",
+      "question_text": "테이블 A의 컬럼 X에는 1, 2, 3이, 테이블 B의 컬럼 Y에는 2, NULL이 저장되어 있다. 다음 SQL 문의 실행 결과는?",
+      "context_box": null,
+      "code_block": {
+        "language": "sql",
+        "code": "SELECT COUNT(*)\nFROM A\nWHERE X NOT IN (SELECT Y FROM B);"
+      },
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "NOT IN 목록에 NULL이 있으면 비교 결과가 참이 될 수 없어 어떤 행도 조회되지 않습니다.",
+        "correct_reason": "X NOT IN (2, NULL)은 X <> 2 AND X <> NULL과 같습니다. X <> NULL의 결과는 항상 UNKNOWN이므로 전체 조건이 참(TRUE)이 되는 행이 없습니다. 따라서 COUNT(*)는 0입니다. NULL을 제외하려면 서브쿼리에 WHERE Y IS NOT NULL을 추가하거나 NOT EXISTS를 사용해야 합니다.",
+        "wrong_reasons": [
+          "NOT IN 목록의 NULL 때문에 조건이 참이 되는 행이 없어 0이므로 정답입니다.",
+          "NOT IN을 IN으로 잘못 읽어 2와 일치하는 1개 행을 센 경우입니다.",
+          "NULL을 무시하고 2가 아닌 1, 3을 센 경우입니다. NOT IN 목록에 NULL이 있으면 결과가 달라집니다.",
+          "서브쿼리 조건을 무시하고 A의 전체 행을 센 경우입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S2-0005",
+      "major_topic": "2. SQL 활용",
+      "minor_topic": "고급 SQL 작성",
+      "keyword_tag": "집합 연산자(EXCEPT)",
+      "difficulty": "MEDIUM",
+      "question_type": "SQL_QUERY",
+      "question_text": "테이블 T1의 컬럼 C에는 1, 2, 3, 3, 4가, 테이블 T2의 컬럼 C에는 3, 5가 저장되어 있다. 다음 SQL 문의 실행 결과로 반환되는 행의 개수는? (단, Oracle에서는 EXCEPT 대신 MINUS를 사용한다.)",
+      "context_box": null,
+      "code_block": {
+        "language": "sql",
+        "code": "SELECT C FROM T1\nEXCEPT\nSELECT C FROM T2;"
+      },
+      "options": [
+        "1개",
+        "3개",
+        "4개",
+        "5개"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "EXCEPT(MINUS)는 첫 번째 결과에서 두 번째 결과에 있는 값을 뺀 차집합을 중복 없이 반환합니다.",
+        "correct_reason": "T1의 값을 중복 제거하면 {1, 2, 3, 4}이고, 여기서 T2에 있는 3을 빼면 {1, 2, 4}가 남습니다. 따라서 3개 행이 반환됩니다. T2에만 있는 5는 결과에 영향을 주지 않습니다.",
+        "wrong_reasons": [
+          "두 결과에 모두 있는 값만 남기는 INTERSECT의 결과({3})입니다.",
+          "중복을 제거한 차집합 {1, 2, 4}이므로 정답입니다.",
+          "중복을 유지하며 3을 하나만 빼는 EXCEPT ALL의 결과({1, 2, 3, 4})입니다. EXCEPT는 중복을 제거합니다.",
+          "T1의 행을 그대로 모두 센 경우입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S2-0006",
+      "major_topic": "4. 물리 데이터베이스 설계",
+      "minor_topic": "데이터베이스 물리속성 설계",
+      "keyword_tag": "제약조건(CHECK·UNIQUE·NOT NULL)",
+      "difficulty": "MEDIUM",
+      "question_type": "SQL_QUERY",
+      "question_text": "다음과 같이 MEMBER 테이블을 만들고 (1, 'Kim', 30, 'kim@a.com') 행을 입력했다. 이어서 아래 INSERT 문을 각각 실행할 때 제약조건 위반으로 실패하는 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": "sql",
+        "code": "CREATE TABLE MEMBER (\n    ID    INT PRIMARY KEY,\n    NAME  VARCHAR(20) NOT NULL,\n    AGE   INT CHECK (AGE BETWEEN 0 AND 150),\n    EMAIL VARCHAR(50) UNIQUE\n);"
+      },
+      "options": [
+        "INSERT INTO MEMBER VALUES (2, 'Lee', 0, 'lee@a.com');",
+        "INSERT INTO MEMBER VALUES (3, 'Park', 45, NULL);",
+        "INSERT INTO MEMBER VALUES (4, 'Choi', 151, 'choi@a.com');",
+        "INSERT INTO MEMBER (ID, NAME, AGE) VALUES (5, 'Jung', 150);"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "BETWEEN 0 AND 150은 양 끝값을 포함하므로 151만 CHECK 제약조건을 위반합니다.",
+        "correct_reason": "AGE에는 CHECK (AGE BETWEEN 0 AND 150)이 걸려 있어 0 이상 150 이하만 허용됩니다. 151은 범위를 벗어나므로 이 INSERT만 실패합니다.",
+        "wrong_reasons": [
+          "BETWEEN은 경계값을 포함하므로 AGE 0은 허용되고, 다른 제약조건도 만족해 성공합니다.",
+          "UNIQUE 제약조건이 있는 컬럼에도 NULL은 입력할 수 있으므로 성공합니다.",
+          "AGE 151이 CHECK 제약조건 범위를 벗어나 실패하므로 정답입니다.",
+          "생략된 EMAIL은 NULL이 되고 AGE 150은 허용 범위 안이므로 성공합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S2-0007",
+      "major_topic": "4. 물리 데이터베이스 설계",
+      "minor_topic": "데이터베이스 물리속성 설계",
+      "keyword_tag": "참조 무결성 옵션(ON DELETE CASCADE)",
+      "difficulty": "MEDIUM",
+      "question_type": "SQL_QUERY",
+      "question_text": "DEPT 테이블에는 DNO 10, 20, 30이 있고, EMP 테이블의 (ENO, DNO)에는 (1, 10), (2, 20), (3, 20), (4, 30), (5, 10)이 저장되어 있다. EMP의 DNO가 아래와 같이 정의되어 있을 때, 다음 SQL 문을 실행한 결과는?",
+      "context_box": "EMP 테이블의 외래키 정의: DNO INT REFERENCES DEPT(DNO) ON DELETE CASCADE",
+      "code_block": {
+        "language": "sql",
+        "code": "DELETE FROM DEPT WHERE DNO = 20;\n\nSELECT COUNT(*) FROM EMP;"
+      },
+      "options": [
+        "2",
+        "3",
+        "5",
+        "DELETE 문에서 오류가 발생해 부서가 삭제되지 않는다."
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "ON DELETE CASCADE는 참조되는 부모 행을 삭제하면 그 행을 참조하는 자식 행도 함께 삭제합니다.",
+        "correct_reason": "DEPT에서 DNO 20을 삭제하면 CASCADE 옵션에 따라 DNO 20을 참조하는 EMP의 ENO 2, 3도 함께 삭제됩니다. 남은 EMP 행은 ENO 1, 4, 5의 3개입니다.",
+        "wrong_reasons": [
+          "20번 부서 직원 2명만 삭제되므로 2개가 아니라 3개 행이 남습니다.",
+          "부서 20을 참조하던 직원 2명이 함께 삭제되어 3개 행이 남으므로 정답입니다.",
+          "CASCADE를 무시하고 EMP는 그대로라고 본 경우입니다.",
+          "참조하는 자식 행이 있으면 삭제를 거부하는 RESTRICT(NO ACTION)의 동작입니다. CASCADE는 자식 행을 함께 삭제합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S2-0008",
+      "major_topic": "2. SQL 활용",
+      "minor_topic": "기본 SQL 작성",
+      "keyword_tag": "DDL(ALTER TABLE ADD)",
+      "difficulty": "EASY",
+      "question_type": "SQL_QUERY",
+      "question_text": "이미 만들어진 STUDENT 테이블에 VARCHAR(20) 타입의 PHONE 컬럼을 추가하는 SQL 문으로 옳은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "UPDATE TABLE STUDENT ADD PHONE VARCHAR(20);",
+        "INSERT INTO STUDENT COLUMN PHONE VARCHAR(20);",
+        "CREATE COLUMN PHONE VARCHAR(20) ON STUDENT;",
+        "ALTER TABLE STUDENT ADD PHONE VARCHAR(20);"
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "기존 테이블의 구조를 바꾸는 DDL은 ALTER TABLE이며, 컬럼 추가는 ADD를 사용합니다.",
+        "correct_reason": "ALTER TABLE 테이블명 ADD 컬럼명 데이터타입; 형식으로 기존 테이블에 컬럼을 추가합니다. 컬럼 삭제는 DROP, 컬럼 정의 변경은 DBMS에 따라 MODIFY 또는 ALTER COLUMN을 사용합니다.",
+        "wrong_reasons": [
+          "UPDATE는 테이블에 저장된 데이터 값을 수정하는 DML로, 테이블 구조를 바꾸지 못합니다.",
+          "INSERT는 테이블에 새로운 행을 추가하는 DML로, 컬럼을 추가하지 못합니다.",
+          "CREATE COLUMN이라는 SQL 문은 없습니다. CREATE는 테이블·뷰·인덱스 같은 객체를 새로 만들 때 사용합니다.",
+          "기존 테이블에 컬럼을 추가하는 ALTER TABLE ... ADD 문이므로 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S2-0009",
+      "major_topic": "1. SQL 응용",
+      "minor_topic": "응용 SQL 작성",
+      "keyword_tag": "DCL(GRANT 문법)",
+      "difficulty": "MEDIUM",
+      "question_type": "SQL_QUERY",
+      "question_text": "사용자 USER_B에게 STUDENT 테이블을 조회(SELECT)할 수 있는 권한을 부여하는 SQL 문으로 옳은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "GRANT SELECT TO USER_B ON STUDENT;",
+        "GRANT USER_B ON STUDENT SELECT;",
+        "REVOKE SELECT ON STUDENT TO USER_B;",
+        "GRANT SELECT ON STUDENT TO USER_B;"
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "권한 부여 문법은 GRANT 권한 ON 객체 TO 사용자; 입니다.",
+        "correct_reason": "GRANT 문은 'GRANT 권한 ON 대상 객체 TO 사용자' 순서로 작성합니다. 따라서 GRANT SELECT ON STUDENT TO USER_B; 가 올바른 문장입니다. 권한을 회수할 때는 REVOKE 권한 ON 객체 FROM 사용자; 를 사용합니다.",
+        "wrong_reasons": [
+          "ON 절과 TO 절의 순서가 바뀌어 문법 오류가 발생합니다.",
+          "권한과 사용자의 위치가 잘못된 문장으로 문법 오류가 발생합니다.",
+          "REVOKE는 권한을 회수하는 명령이며, 대상 사용자를 TO가 아니라 FROM으로 지정합니다.",
+          "GRANT 권한 ON 객체 TO 사용자 형식에 맞으므로 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S2-0010",
+      "major_topic": "3. 논리 데이터베이스 설계",
+      "minor_topic": "관계데이터베이스 모델",
+      "keyword_tag": "조인의 종류(자연 조인)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "두 릴레이션에서 공통 속성의 값이 같은 튜플끼리 결합(동등 조인)한 뒤, 결과에 두 번 나타나는 공통 속성을 하나만 남기는 조인은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "세타 조인(Theta Join)",
+        "동등 조인(Equi Join)",
+        "외부 조인(Outer Join)",
+        "자연 조인(Natural Join)"
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "동등 조인 결과에서 중복되는 공통 속성을 제거한 조인은 자연 조인입니다.",
+        "correct_reason": "자연 조인은 두 릴레이션의 이름이 같은 공통 속성을 기준으로 값이 같은 튜플을 결합하고, 결과에서 공통 속성을 한 번만 남깁니다. 관계대수 기호는 ⋈ 입니다.",
+        "wrong_reasons": [
+          "세타 조인은 =, <, > 등 비교 연산자(θ)를 이용한 조건으로 두 릴레이션을 결합하는 조인입니다.",
+          "동등 조인은 = 조건으로 결합하는 세타 조인으로, 결과에 공통 속성이 중복되어 나타납니다.",
+          "외부 조인은 조인 조건에 맞는 상대가 없는 튜플도 NULL로 채워 결과에 포함하는 조인입니다.",
+          "공통 속성을 하나만 남기는 자연 조인이 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S2-0011",
+      "major_topic": "3. 논리 데이터베이스 설계",
+      "minor_topic": "데이터모델링 및 설계",
+      "keyword_tag": "E-R 모델의 관계 변환(M:N)",
+      "difficulty": "MEDIUM",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "E-R 다이어그램에서 '학생' 개체와 '과목' 개체가 '수강'이라는 다대다(M:N) 관계를 맺고 있다. 이를 관계형 데이터베이스의 릴레이션으로 변환하는 방법으로 가장 적절한 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "학생 릴레이션에 과목의 기본키를 외래키로 추가한다.",
+        "학생과 과목을 하나의 릴레이션으로 합친다.",
+        "학생과 과목의 기본키를 외래키로 갖는 별도의 '수강' 릴레이션을 새로 만든다.",
+        "관계는 릴레이션으로 표현하지 않고 응용 프로그램에서 처리한다."
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "M:N 관계는 양쪽 기본키를 외래키로 갖는 별도의 릴레이션(교차 릴레이션)으로 변환합니다.",
+        "correct_reason": "다대다 관계는 한쪽 릴레이션에 외래키 하나를 두는 방식으로는 표현할 수 없습니다. 학번과 과목코드를 외래키로 갖는 '수강' 릴레이션을 새로 만들고, 보통 두 외래키를 묶어 기본키로 삼습니다. 수강 관계의 속성(성적 등)도 이 릴레이션에 둡니다.",
+        "wrong_reasons": [
+          "한쪽에 외래키를 두는 방식은 1:N 관계의 변환 방법입니다. 학생 한 명이 여러 과목을 수강할 수 없게 됩니다.",
+          "두 개체를 합치면 데이터가 중복되고 이상 현상이 발생합니다.",
+          "M:N 관계를 별도의 교차 릴레이션으로 변환하는 방법이므로 정답입니다.",
+          "관계를 릴레이션으로 표현하지 않으면 데이터베이스가 수강 정보를 저장할 수 없습니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S2-0012",
+      "major_topic": "3. 논리 데이터베이스 설계",
+      "minor_topic": "데이터모델링 및 설계",
+      "keyword_tag": "약한 개체(Weak Entity)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "E-R 모델에서 자신의 속성만으로는 각 개체를 유일하게 식별할 수 없어, 관계를 맺은 다른 개체(소유 개체)의 키에 의존해 식별되며 이중 사각형으로 표시하는 개체는?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "강한 개체(Strong Entity)",
+        "약한 개체(Weak Entity)",
+        "연관 개체(Associative Entity)",
+        "다중값 속성(Multivalued Attribute)"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "소유 개체의 키에 의존해서만 식별되는 개체는 약한 개체입니다.",
+        "correct_reason": "약한 개체는 '직원'에 딸린 '부양가족'처럼 스스로는 기본키를 가질 수 없어 소유 개체의 키와 자신의 부분키를 합쳐 식별됩니다. E-R 다이어그램에서 이중 사각형으로, 식별 관계는 이중 마름모로 표시합니다.",
+        "wrong_reasons": [
+          "강한 개체는 자신의 속성만으로 기본키를 가질 수 있는 일반적인 개체로, 단일 사각형으로 표시합니다.",
+          "다른 개체의 키에 의존해 식별되는 약한 개체가 정답입니다.",
+          "연관 개체는 M:N 관계를 개체로 표현한 것으로, 두 개체를 연결하는 역할을 합니다.",
+          "다중값 속성은 하나의 개체가 여러 값을 가질 수 있는 속성으로, 이중 타원으로 표시합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S2-0013",
+      "major_topic": "3. 논리 데이터베이스 설계",
+      "minor_topic": "관계데이터베이스 모델",
+      "keyword_tag": "릴레이션의 특징",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "관계형 데이터베이스에서 릴레이션(Relation)의 특징으로 옳지 않은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "한 릴레이션에 똑같은 튜플이 중복해서 존재할 수 없다.",
+        "튜플 사이에는 순서가 없다.",
+        "각 속성의 값은 더 이상 나눌 수 없는 원자값이어야 한다.",
+        "튜플의 저장 순서가 바뀌면 서로 다른 릴레이션이 된다."
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "릴레이션은 튜플의 집합이므로 튜플 순서가 바뀌어도 같은 릴레이션입니다.",
+        "correct_reason": "릴레이션은 수학의 집합 개념에 기반하므로 튜플 사이에 순서가 없습니다. 튜플을 저장하거나 조회하는 순서가 바뀌어도 같은 릴레이션입니다. 이 밖에 튜플의 유일성, 속성 값의 원자성, 속성 사이의 무순서성 등의 특징이 있습니다.",
+        "wrong_reasons": [
+          "릴레이션은 튜플의 집합이므로 같은 튜플이 중복될 수 없다는 옳은 설명입니다.",
+          "튜플 사이에 순서가 없다는 옳은 설명입니다.",
+          "속성 값은 원자값이어야 한다는 옳은 설명입니다.",
+          "튜플 순서가 바뀌어도 같은 릴레이션이므로 옳지 않은 설명으로 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S2-0014",
+      "major_topic": "3. 논리 데이터베이스 설계",
+      "minor_topic": "데이터모델링 및 설계",
+      "keyword_tag": "정규화(5NF·조인 종속)",
+      "difficulty": "HARD",
+      "question_type": "CONCEPT",
+      "question_text": "정규화 과정에서 릴레이션에 존재하는 조인 종속(Join Dependency)이 후보키를 통해서만 성립하도록 분해하여 얻는 정규형은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "제3정규형(3NF)",
+        "보이스-코드 정규형(BCNF)",
+        "제5정규형(5NF)",
+        "제4정규형(4NF)"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "조인 종속을 다루는 정규형은 5NF이며, 다치 종속을 다루는 정규형은 4NF입니다.",
+        "correct_reason": "정규화 단계는 1NF(원자값) → 2NF(부분 함수 종속 제거) → 3NF(이행 함수 종속 제거) → BCNF(후보키가 아닌 결정자 제거) → 4NF(다치 종속 제거) → 5NF(후보키를 통하지 않는 조인 종속 제거) 순입니다. 조인 종속이 후보키를 통해서만 성립하면 5NF입니다.",
+        "wrong_reasons": [
+          "3NF는 이행적 함수 종속을 제거한 정규형입니다.",
+          "BCNF는 모든 결정자가 후보키가 되도록 만든 정규형입니다.",
+          "조인 종속을 다루는 5NF가 정답입니다.",
+          "4NF는 다치 종속(Multi-valued Dependency)을 제거한 정규형입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S2-0015",
+      "major_topic": "3. 논리 데이터베이스 설계",
+      "minor_topic": "데이터모델링 및 설계",
+      "keyword_tag": "데이터 독립성(논리적·물리적)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "데이터베이스의 3단계 스키마 구조에서, 개념 스키마가 변경되더라도 외부 스키마와 응용 프로그램은 영향을 받지 않도록 하는 성질은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "물리적 데이터 독립성",
+        "논리적 데이터 독립성",
+        "데이터 무결성",
+        "데이터 중복성"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "개념 스키마의 변경이 외부 스키마에 영향을 주지 않는 성질은 논리적 데이터 독립성입니다.",
+        "correct_reason": "논리적 데이터 독립성은 테이블 추가, 속성 추가처럼 개념 스키마가 바뀌어도 사용자 관점의 외부 스키마와 응용 프로그램은 바꾸지 않아도 되는 성질입니다. 외부/개념 사상(Mapping)으로 보장됩니다.",
+        "wrong_reasons": [
+          "물리적 데이터 독립성은 저장 구조나 인덱스 같은 내부 스키마가 바뀌어도 개념 스키마가 영향을 받지 않는 성질입니다.",
+          "개념 스키마 변경이 외부 스키마에 영향을 주지 않는 논리적 데이터 독립성이 정답입니다.",
+          "데이터 무결성은 데이터베이스에 저장된 값이 정확하고 일관되게 유지되는 성질입니다.",
+          "데이터 중복성은 같은 데이터가 여러 곳에 중복 저장되는 것으로, 데이터베이스가 줄이려는 문제입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S2-0016",
+      "major_topic": "4. 물리 데이터베이스 설계",
+      "minor_topic": "물리 데이터베이스 모델링",
+      "keyword_tag": "클러스터드 인덱스",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "테이블의 데이터 행 자체가 인덱스 키 순서대로 물리적으로 정렬되어 저장되므로, 테이블당 하나만 만들 수 있는 인덱스는?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "클러스터드 인덱스(Clustered Index)",
+        "넌클러스터드 인덱스(Non-clustered Index)",
+        "해시 인덱스(Hash Index)",
+        "비트맵 인덱스(Bitmap Index)"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "데이터를 인덱스 키 순서대로 물리적으로 정렬해 저장하는 인덱스는 클러스터드 인덱스입니다.",
+        "correct_reason": "클러스터드 인덱스는 인덱스 키 순서에 맞춰 실제 데이터 행을 정렬해 저장합니다. 데이터의 물리적 정렬 순서는 하나뿐이므로 테이블당 하나만 만들 수 있고, 범위 검색에 유리합니다.",
+        "wrong_reasons": [
+          "데이터 행을 키 순서대로 정렬 저장하는 클러스터드 인덱스가 정답입니다.",
+          "넌클러스터드 인덱스는 데이터 행은 그대로 두고 키와 행 위치(포인터)를 별도 구조에 저장하므로 테이블당 여러 개 만들 수 있습니다.",
+          "해시 인덱스는 키에 해시 함수를 적용해 위치를 찾는 인덱스로, 같은 값 검색에 빠르지만 범위 검색에는 적합하지 않습니다.",
+          "비트맵 인덱스는 값의 종류가 적은 컬럼에 대해 값마다 비트 배열을 만들어 저장하는 인덱스입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S2-0017",
+      "major_topic": "2. SQL 활용",
+      "minor_topic": "고급 SQL 작성",
+      "keyword_tag": "병행 제어(타임스탬프 순서)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "병행 제어 기법 중, 트랜잭션이 실행을 시작하기 전에 시스템이 고유한 시간 인장(Timestamp)을 부여하고, 그 시간 순서에 따라 트랜잭션의 실행 순서를 정해 충돌을 처리하는 기법은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "2단계 로킹(Two-Phase Locking)",
+        "타임스탬프 순서(Timestamp Ordering)",
+        "낙관적 병행 제어(Optimistic Concurrency Control)",
+        "교착상태 회피(Deadlock Avoidance)"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "트랜잭션에 시작 시점의 시간 인장을 붙이고 그 순서대로 실행 순서를 정하는 기법은 타임스탬프 순서 기법입니다.",
+        "correct_reason": "타임스탬프 순서 기법은 트랜잭션이 시작될 때 고유한 시간 인장을 부여하고, 데이터에 접근할 때 그 순서를 어기는 트랜잭션을 철회(Rollback)해 직렬 가능성을 보장합니다. 잠금을 사용하지 않으므로 교착상태가 발생하지 않습니다.",
+        "wrong_reasons": [
+          "2단계 로킹은 잠금을 획득만 하는 확장 단계와 해제만 하는 축소 단계로 나눠 직렬 가능성을 보장하는 잠금 기반 기법입니다.",
+          "시간 인장 순서로 실행 순서를 정하는 타임스탬프 순서 기법이 정답입니다.",
+          "낙관적 병행 제어는 트랜잭션 수행 중에는 아무 검사도 하지 않고, 끝날 때 충돌 여부를 검증(Validation)하는 기법입니다.",
+          "교착상태 회피는 은행원 알고리즘처럼 자원 할당 전에 안전 상태인지 검사하는 기법으로, 병행 제어 기법이 아닙니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S2-0018",
+      "major_topic": "2. SQL 활용",
+      "minor_topic": "고급 SQL 작성",
+      "keyword_tag": "로킹 단위(Locking Granularity)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "병행 제어에서 로킹(Locking) 단위에 대한 설명으로 옳은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "로킹 단위가 커질수록 병행성 수준이 높아진다.",
+        "로킹 단위가 작아질수록 로킹 오버헤드가 감소한다.",
+        "로킹 단위가 커지면 관리할 잠금의 수가 줄어 로킹 오버헤드는 감소하지만 병행성 수준은 낮아진다.",
+        "데이터베이스 전체는 로킹 단위가 될 수 없다."
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "로킹 단위가 크면 오버헤드는 줄지만 병행성이 낮아지고, 작으면 병행성은 높지만 오버헤드가 커집니다.",
+        "correct_reason": "로킹 단위가 테이블, 데이터베이스처럼 크면 잠가야 할 대상 수가 적어 관리 부담(오버헤드)이 줄지만, 한 번에 넓은 범위를 잠가 다른 트랜잭션이 기다려야 하므로 병행성이 낮아집니다. 레코드·필드처럼 작으면 그 반대입니다.",
+        "wrong_reasons": [
+          "로킹 단위가 커지면 한 번에 잠기는 범위가 넓어져 병행성은 오히려 낮아집니다.",
+          "로킹 단위가 작아지면 관리할 잠금의 수가 많아져 오버헤드가 증가합니다.",
+          "로킹 단위와 오버헤드·병행성의 관계를 바르게 설명했으므로 정답입니다.",
+          "데이터베이스, 파일, 레코드, 필드 등 모두 로킹 단위가 될 수 있습니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S2-0019",
+      "major_topic": "4. 물리 데이터베이스 설계",
+      "minor_topic": "물리요소 조사 분석",
+      "keyword_tag": "분산 트랜잭션(2단계 커밋)",
+      "difficulty": "HARD",
+      "question_type": "CONCEPT",
+      "question_text": "분산 데이터베이스에서 여러 사이트에 걸친 트랜잭션의 원자성을 보장하기 위해, 조정자(Coordinator)가 모든 참여 사이트에 커밋할 준비가 되었는지 먼저 묻고(준비 단계), 모든 사이트가 준비되었다고 응답했을 때만 최종 커밋을 지시하는 프로토콜은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "2단계 로킹(2PL, Two-Phase Locking)",
+        "2단계 커밋(2PC, Two-Phase Commit)",
+        "그림자 페이징(Shadow Paging)",
+        "검사점(Checkpoint) 기법"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "준비 단계와 커밋 단계를 거쳐 분산 트랜잭션의 원자성을 보장하는 프로토콜은 2단계 커밋입니다.",
+        "correct_reason": "2단계 커밋은 1단계(준비)에서 조정자가 모든 참여 사이트에 커밋 가능 여부를 묻고, 2단계(커밋)에서 모두 '준비 완료'라고 답하면 커밋을, 하나라도 실패하면 모든 사이트에 롤백을 지시합니다. 그래서 모든 사이트가 함께 반영되거나 함께 취소됩니다.",
+        "wrong_reasons": [
+          "2단계 로킹은 잠금 획득·해제를 두 단계로 나눠 직렬 가능성을 보장하는 병행 제어 기법으로, 분산 커밋 프로토콜이 아닙니다.",
+          "준비·커밋 단계로 원자성을 보장하는 2단계 커밋이 정답입니다.",
+          "그림자 페이징은 현재 페이지 테이블과 그림자 페이지 테이블을 두고 장애 시 되돌리는 회복 기법입니다.",
+          "검사점 기법은 로그에 주기적으로 검사점을 기록해 장애 회복 시간을 줄이는 기법입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-R3-S2-0020",
+      "major_topic": "3. 논리 데이터베이스 설계",
+      "minor_topic": "관계데이터베이스 모델",
+      "keyword_tag": "DBMS 필수 기능(정의·조작·제어)",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "DBMS의 필수 기능 중 데이터의 무결성 유지, 보안 및 권한 검사, 여러 사용자의 동시 접근에 대한 병행 제어를 담당하는 기능은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "정의 기능(Definition)",
+        "조작 기능(Manipulation)",
+        "제어 기능(Control)",
+        "저장 기능(Storage)"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "DBMS의 필수 기능은 정의·조작·제어이며, 무결성·보안·병행 제어는 제어 기능이 담당합니다.",
+        "correct_reason": "제어 기능은 데이터베이스를 접근하는 갱신·삽입·삭제 작업이 정확하게 수행되어 무결성이 유지되도록 하고, 정당한 사용자만 허가된 데이터에 접근하게 하며, 여러 사용자가 동시에 접근해도 처리 결과가 항상 정확하도록 병행 제어를 수행합니다.",
+        "wrong_reasons": [
+          "정의 기능은 데이터의 형태, 구조, 저장 방법 등을 정의하는 기능입니다.",
+          "조작 기능은 사용자와 데이터베이스 사이에서 데이터의 검색·갱신·삽입·삭제를 지원하는 기능입니다.",
+          "무결성·보안·병행 제어를 담당하는 제어 기능이 정답입니다.",
+          "저장 기능은 DBMS의 3가지 필수 기능(정의·조작·제어)에 해당하지 않습니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    }
+  ]
+}
