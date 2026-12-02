@@ -74,6 +74,9 @@ export const schedules = pgTable(
 export type ExamType = "written" | "practical";
 export const EXAM_TYPE_LABEL: Record<ExamType, string> = { written: "필기", practical: "실기" };
 
+export type QuestionDifficulty = "EASY" | "MEDIUM" | "HARD";
+export type QuestionKind = "CONCEPT" | "CODE_TRACE" | "SQL_QUERY" | "CASE_SCENARIO";
+
 export const questions = pgTable(
   "questions",
   {
@@ -99,7 +102,16 @@ export const questions = pgTable(
     // 출처/회차 (예: "2025년 1회", "AI 작성 문제")
     source: text("source"),
     // 외부에서 가져온 문항 식별자 (중복 가져오기 방지)
+    // "itce:..." = 기출 복원 문항(출제 제외) / "EIP27-S1-0001" 형식 = AI 생성 문항(scripts/data/ai/*.json)
     externalId: text("external_id").unique(),
+    // AI 생성 문항 메타데이터 (직접 작성·기출 문항은 비어 있음)
+    difficulty: text("difficulty").$type<QuestionDifficulty>(),
+    questionType: text("question_type").$type<QuestionKind>(),
+    majorTopic: text("major_topic"),
+    minorTopic: text("minor_topic"),
+    keywordTag: text("keyword_tag"),
+    // code 의 언어 (c | java | python | sql | bash)
+    codeLanguage: text("code_language"),
   },
   (t) => [index("questions_cert_idx").on(t.certId)],
 );

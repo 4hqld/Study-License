@@ -38,7 +38,7 @@ export function SampleQuestions({ items }: { items: Sample[] }) {
             <p className="mt-2 font-semibold">
               정답: {NUM[q.answer] ?? q.answer + 1} {q.choices[q.answer]}
             </p>
-            {q.explanation && <p className="mt-1 leading-relaxed text-muted">{q.explanation}</p>}
+            {q.explanation && <p className="mt-1 whitespace-pre-wrap leading-relaxed text-muted">{q.explanation}</p>}
           </details>
         </li>
       ))}

@@ -2,11 +2,13 @@ import "dotenv/config";
 import { config } from "dotenv";
 config({ path: ".env.local" });
 import { readFileSync } from "node:fs";
-import { and, eq, inArray, isNotNull, isNull, sql } from "drizzle-orm";
+import { and, eq, inArray, isNotNull, isNull, notInArray, notLike, sql } from "drizzle-orm";
 import { createDb } from "../src/db/client";
 import { certifications, questions, schedules } from "../src/db/schema";
 import { seedCerts } from "./seed-data";
 import { practicalSeeds } from "./seed-practical";
+import { AI_SOURCE, loadAiQuestions } from "./ai-questions";
+import { PAST_EXAM_ID_PREFIX } from "../src/lib/question-filter";
 
 /**
  * 외부에서 가져온 기출 문항 (자격증 slug → JSON 파일). 자격증별로 한 번만 가져온다.
@@ -25,7 +27,16 @@ type ImportRow = {
   answer: number;
   explanation: string;
 };
-const OWN_SOURCE = "AI 작성 문제";
+const OWN_SOURCE = AI_SOURCE;
+
+/**
+ * 출제기준 개정으로 바뀐 필기 과목명 (자격증 slug → 이전 과목 → 새 과목).
+ * 시드를 돌릴 때마다 DB 의 자격증 과목 목록과 필기 문항의 과목을 새 이름으로 옮긴다. (실기 문항은 그대로)
+ */
+const WRITTEN_SUBJECT_RENAMES: Record<string, Record<string, string>> = {
+  // 정보처리기사 2027 개정: 소프트웨어 설계 → 소프트웨어 개발에 통합 (5과목 → 4과목)
+  "engineer-information-processing": { "소프트웨어 설계": "소프트웨어 개발" },
+};
 /** 이전 버전에서 쓰던 AI 작성 문항의 출처 표시 */
 const LEGACY_OWN_SOURCES = ["자체 연습문제"];
 import { missingDbOnVercel, MISSING_DB_MESSAGE } from "../src/db/env";
@@ -53,6 +64,8 @@ async function main() {
   const reset = process.argv.includes("--reset");
   const update = reset || process.argv.includes("--update");
   const db = await createDb();
+  // 형식이 잘못된 AI 문항 파일이 있으면 DB 를 건드리기 전에 중단
+  const aiQuestions = loadAiQuestions(Object.fromEntries(seedCerts.map((c) => [c.slug, c.subjects])));
 
   for (const c of seedCerts) {
     const { schedules: sch, questions: qs, ...info } = c;
@@ -98,6 +111,25 @@ async function main() {
       }
     }
 
+    // 출제기준 개정에 따른 필기 과목명 변경
+    const renames = WRITTEN_SUBJECT_RENAMES[info.slug];
+    if (renames) {
+      const [cur] = await db
+        .select({ subjects: certifications.subjects })
+        .from(certifications)
+        .where(eq(certifications.id, row.id));
+      if (cur.subjects.some((s) => s in renames)) {
+        const next = [...new Set(cur.subjects.map((s) => renames[s] ?? s))];
+        await db.update(certifications).set({ subjects: next }).where(eq(certifications.id, row.id));
+      }
+      for (const [from, to] of Object.entries(renames)) {
+        await db
+          .update(questions)
+          .set({ subject: to })
+          .where(and(eq(questions.certId, row.id), eq(questions.type, "written"), eq(questions.subject, from)));
+      }
+    }
+
     // 필기/실기 각각 비어있으면 추가
     let addedQ = 0;
     const byType = {
@@ -130,6 +162,74 @@ async function main() {
         );
     }
 
+    // 시드 필기 문항의 과목이 바뀌었으면 DB 에도 반영 (예: 비용산정 → 2027 개정으로 소프트웨어 개발)
+    const seedSubject = new Map(byType.written.map((q) => [q.question, q.subject]));
+    if (seedSubject.size) {
+      const own = await db
+        .select({ id: questions.id, question: questions.question, subject: questions.subject })
+        .from(questions)
+        .where(
+          and(
+            eq(questions.certId, row.id),
+            eq(questions.type, "written"),
+            eq(questions.source, OWN_SOURCE),
+            isNull(questions.externalId),
+          ),
+        );
+      for (const r of own) {
+        const want = seedSubject.get(r.question);
+        if (want && want !== r.subject) await db.update(questions).set({ subject: want }).where(eq(questions.id, r.id));
+      }
+    }
+
+    // AI 생성 문항 (scripts/data/ai/*.json) 동기화: JSON 이 기준. 추가·수정하고, JSON 에서 빠진 문항은 삭제한다.
+    let aiSynced = 0;
+    let aiRemoved = 0;
+    const aiRows = aiQuestions[info.slug] ?? [];
+    // externalId 가 NULL 인 직접 작성 문항은 notLike 결과가 NULL 이라 포함되지 않는다.
+    const isAiRow = and(
+      eq(questions.certId, row.id),
+      eq(questions.source, OWN_SOURCE),
+      notLike(questions.externalId, `${PAST_EXAM_ID_PREFIX}%`),
+    );
+    for (let i = 0; i < aiRows.length; i += 100) {
+      const batch = aiRows.slice(i, i + 100).map((q) => ({ ...q, certId: row.id }));
+      const res = await db
+        .insert(questions)
+        .values(batch)
+        .onConflictDoUpdate({
+          target: questions.externalId,
+          set: Object.fromEntries(
+            (
+              [
+                ["subject", "subject"],
+                ["question", "question"],
+                ["code", "code"],
+                ["codeLanguage", "code_language"],
+                ["choices", "choices"],
+                ["answer", "answer"],
+                ["explanation", "explanation"],
+                ["difficulty", "difficulty"],
+                ["questionType", "question_type"],
+                ["majorTopic", "major_topic"],
+                ["minorTopic", "minor_topic"],
+                ["keywordTag", "keyword_tag"],
+              ] as const
+            ).map(([key, col]) => [key, sql.raw(`excluded."${col}"`)]),
+          ),
+        })
+        .returning({ id: questions.id });
+      aiSynced += res.length;
+    }
+    {
+      const ids = aiRows.map((q) => q.externalId);
+      const removed = await db
+        .delete(questions)
+        .where(and(isAiRow, ids.length ? notInArray(questions.externalId, ids) : undefined))
+        .returning({ id: questions.id });
+      aiRemoved = removed.length;
+    }
+
     // 이전 이름으로 표시된 AI 작성 문항의 출처 이름 변경
     await db
       .update(questions)
@@ -153,7 +253,9 @@ async function main() {
         }
       }
     }
-    console.log(`✓ ${info.name} (일정 +${addedSch} ~${updatedSch}, 문제 +${addedQ}, 기출 +${imported})`);
+    console.log(
+      `✓ ${info.name} (일정 +${addedSch} ~${updatedSch}, 문제 +${addedQ}, AI ${aiSynced}${aiRemoved ? ` -${aiRemoved}` : ""}, 기출 +${imported})`,
+    );
   }
   console.log("시드 완료");
   process.exit(0);
