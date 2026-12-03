@@ -1,0 +1,519 @@
+{
+  "exam_type": "practical",
+  "questions": [
+    {
+      "question_id": "EIP27-P-R1-0001",
+      "subject_name": "데이터베이스 구축",
+      "major_topic": "SQL 응용",
+      "minor_topic": "응용 SQL 작성",
+      "keyword_tag": "ORDER BY 정렬 방향",
+      "difficulty": "EASY",
+      "question_type": "SQL_QUERY",
+      "question_text": "[학생] 테이블을 점수가 높은 순서(내림차순)로 조회하려고 한다. 빈칸 ( ① ) 에 들어갈 키워드를 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": "sql",
+        "code": "SELECT 이름, 점수\nFROM 학생\nORDER BY 점수 ( ① );"
+      },
+      "answer_text": "DESC",
+      "accepted_answers": [
+        "DESC"
+      ],
+      "explanation": {
+        "summary": "ORDER BY 의 기본값은 오름차순(ASC)이며, 내림차순은 DESC 를 사용합니다.",
+        "correct_reason": "ORDER BY 컬럼 DESC 로 쓰면 큰 값부터 정렬됩니다. 오름차순은 ASC 이며 생략하면 오름차순이 기본입니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R1-0002",
+      "subject_name": "데이터베이스 구축",
+      "major_topic": "SQL 응용",
+      "minor_topic": "응용 SQL 작성",
+      "keyword_tag": "트랜잭션 특성(ACID)",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "트랜잭션의 특성 중, 트랜잭션의 연산이 데이터베이스에 모두 반영되거나 전혀 반영되지 않아야 한다는 성질을 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "answer_text": "원자성 (Atomicity)",
+      "accepted_answers": [
+        "원자성",
+        "Atomicity",
+        "원자성(Atomicity)"
+      ],
+      "explanation": {
+        "summary": "ACID 중 원자성(Atomicity)은 All or Nothing 성질이며 Commit 과 Rollback 으로 보장됩니다.",
+        "correct_reason": "트랜잭션의 연산 중 하나라도 실패하면 이미 수행한 연산까지 모두 취소(Rollback)하고, 모두 성공해야 반영(Commit)합니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R1-0003",
+      "subject_name": "데이터베이스 구축",
+      "major_topic": "데이터 입출력 구현",
+      "minor_topic": "논리 데이터 저장소 확인",
+      "keyword_tag": "이상(Anomaly) 현상",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "정규화가 충분히 이루어지지 않은 릴레이션에서 발생할 수 있는 이상(Anomaly) 현상 3가지를 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "answer_text": "삽입 이상, 삭제 이상, 갱신 이상",
+      "accepted_answers": [
+        "삽입 이상, 삭제 이상, 갱신 이상",
+        "삽입 이상, 갱신 이상, 삭제 이상",
+        "삭제 이상, 삽입 이상, 갱신 이상",
+        "삭제 이상, 갱신 이상, 삽입 이상",
+        "갱신 이상, 삽입 이상, 삭제 이상",
+        "갱신 이상, 삭제 이상, 삽입 이상",
+        "삽입, 삭제, 갱신",
+        "삽입, 갱신, 삭제",
+        "삭제, 삽입, 갱신",
+        "삭제, 갱신, 삽입",
+        "갱신, 삽입, 삭제",
+        "갱신, 삭제, 삽입"
+      ],
+      "explanation": {
+        "summary": "데이터 중복으로 원치 않는 데이터까지 함께 삽입·삭제되거나, 일부만 수정되어 불일치가 생기는 현상입니다.",
+        "correct_reason": "삽입 이상은 불필요한 데이터까지 함께 넣어야 하는 현상, 삭제 이상은 필요한 데이터까지 함께 지워지는 현상, 갱신 이상은 중복된 데이터 중 일부만 수정되어 불일치가 생기는 현상입니다. 순서는 상관없으며, '수정 이상'처럼 표현이 다르면 직접 채점하세요."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R1-0004",
+      "subject_name": "소프트웨어 개발",
+      "major_topic": "요구사항 확인",
+      "minor_topic": "요구사항 확인",
+      "keyword_tag": "소프트웨어 생명주기 모델(폭포수)",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "요구사항 분석 → 설계 → 구현 → 테스트 → 유지보수 단계를 순차적으로 진행하며, 이전 단계로 돌아가기 어려운 고전적 소프트웨어 생명주기 모델을 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "answer_text": "폭포수 모델 (Waterfall Model)",
+      "accepted_answers": [
+        "폭포수 모델",
+        "폭포수",
+        "Waterfall",
+        "Waterfall Model",
+        "폭포수 모형"
+      ],
+      "explanation": {
+        "summary": "폭포수 모델은 각 단계가 끝나야 다음 단계로 넘어가는 선형 순차 모델로, 요구사항 변경에 취약합니다.",
+        "correct_reason": "단계별 산출물이 명확해 관리가 쉽지만, 앞 단계로 되돌아가기 어려워 개발 도중 요구사항이 바뀌면 대응하기 어렵습니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R1-0005",
+      "subject_name": "소프트웨어 개발",
+      "major_topic": "서버 프로그램 구현",
+      "minor_topic": "공통 모듈 구현",
+      "keyword_tag": "디자인 패턴(어댑터)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "호환되지 않는 인터페이스를 가진 클래스를 클라이언트가 기대하는 인터페이스로 변환하여 함께 동작하게 해주는 GoF 구조 패턴을 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "answer_text": "어댑터 패턴 (Adapter)",
+      "accepted_answers": [
+        "어댑터",
+        "어댑터 패턴",
+        "Adapter",
+        "Adapter Pattern"
+      ],
+      "explanation": {
+        "summary": "어댑터 패턴은 기존 클래스를 수정하지 않고 래퍼(Wrapper)를 두어 인터페이스를 맞춥니다.",
+        "correct_reason": "기존 클래스(Adaptee)를 감싸는 어댑터 클래스가 클라이언트가 기대하는 인터페이스(Target)를 구현해, 서로 맞지 않는 인터페이스를 연결합니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R1-0006",
+      "subject_name": "소프트웨어 개발",
+      "major_topic": "애플리케이션 테스트 관리",
+      "minor_topic": "애플리케이션 테스트케이스 설계",
+      "keyword_tag": "블랙박스 테스트(경계값 분석)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "입력 조건의 경계에서 오류가 발생할 확률이 높다는 점을 이용하여, 경계 값과 그 주변 값을 테스트 케이스로 선정하는 블랙박스 테스트 기법을 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "answer_text": "경계값 분석 (Boundary Value Analysis)",
+      "accepted_answers": [
+        "경계값 분석",
+        "경계 값 분석",
+        "Boundary Value Analysis",
+        "BVA"
+      ],
+      "explanation": {
+        "summary": "예를 들어 입력 범위가 1~100 이면 0, 1, 100, 101 등을 테스트합니다.",
+        "correct_reason": "경계값 분석은 입력 범위의 경계값과 그 바로 안쪽·바깥쪽 값을 테스트 데이터로 선정하는 블랙박스 기법입니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R1-0007",
+      "subject_name": "정보시스템 구축 관리",
+      "major_topic": "소프트웨어 개발 보안 구축",
+      "minor_topic": "SW 개발 보안 구현",
+      "keyword_tag": "시큐어 코딩 - SQL 삽입",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "공격자가 웹 애플리케이션의 입력값에 SQL 구문을 삽입하여 데이터베이스를 비정상적으로 조회·조작하는 공격 기법을 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "answer_text": "SQL 인젝션 (SQL Injection)",
+      "accepted_answers": [
+        "SQL Injection",
+        "SQL 인젝션",
+        "SQL 삽입",
+        "SQLi",
+        "SQL 삽입 공격"
+      ],
+      "explanation": {
+        "summary": "Prepared Statement(바인딩 변수) 사용과 입력값 검증으로 방어합니다.",
+        "correct_reason": "입력값을 문자열 연결로 SQL 문에 넣으면 공격자가 ' OR '1'='1 같은 구문으로 쿼리의 의미를 바꿀 수 있습니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R1-0008",
+      "subject_name": "프로그래밍 언어 활용",
+      "major_topic": "응용 SW 기초 기술 활용",
+      "minor_topic": "네트워크 기초 활용",
+      "keyword_tag": "주소 변환 프로토콜(ARP)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "네트워크에서 IP 주소를 물리 주소(MAC 주소)로 변환해 주는 프로토콜의 영문 약어를 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "answer_text": "ARP",
+      "accepted_answers": [
+        "ARP",
+        "Address Resolution Protocol"
+      ],
+      "explanation": {
+        "summary": "IP 주소로 MAC 주소를 알아내는 프로토콜은 ARP(Address Resolution Protocol)입니다.",
+        "correct_reason": "반대로 MAC 주소로 IP 주소를 알아내는 프로토콜은 RARP 입니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R1-0009",
+      "subject_name": "프로그래밍 언어 활용",
+      "major_topic": "프로그래밍 언어 활용",
+      "minor_topic": "기본문법 활용",
+      "keyword_tag": "Python 재귀 함수 - 자릿수 합",
+      "difficulty": "EASY",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 Python 코드의 실행 결과를 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": "python",
+        "code": "def f(n):\n    if n == 0:\n        return 0\n    return n % 10 + f(n // 10)\n\nprint(f(9475))"
+      },
+      "answer_text": "25",
+      "accepted_answers": [
+        "25"
+      ],
+      "explanation": {
+        "summary": "n % 10 으로 일의 자리를 더하고 n // 10 으로 나머지 자릿수를 재귀 호출합니다.",
+        "correct_reason": "f(9475) = 5 + f(947) = 5 + 7 + f(94) = 5 + 7 + 4 + f(9) = 5 + 7 + 4 + 9 + f(0) = 25 입니다. n 이 0 이 되면 0 을 반환하며 재귀가 끝납니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R1-0010",
+      "subject_name": "프로그래밍 언어 활용",
+      "major_topic": "프로그래밍 언어 활용",
+      "minor_topic": "기본문법 활용",
+      "keyword_tag": "Python 재귀 함수 - 문자열 뒤집기",
+      "difficulty": "EASY",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 Python 코드의 실행 결과를 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": "python",
+        "code": "def rev(s):\n    if len(s) <= 1:\n        return s\n    return rev(s[1:]) + s[0]\n\nprint(rev(\"CODE\"))"
+      },
+      "answer_text": "EDOC",
+      "accepted_answers": [
+        "EDOC"
+      ],
+      "explanation": {
+        "summary": "rev(s[1:]) + s[0] 은 첫 글자를 나머지를 뒤집은 결과의 맨 뒤에 붙이므로 문자열이 뒤집힙니다.",
+        "correct_reason": "rev(\"CODE\") = rev(\"ODE\") + \"C\" = (rev(\"DE\") + \"O\") + \"C\" = ((rev(\"E\") + \"D\") + \"O\") + \"C\" 이고, rev(\"E\") 는 길이가 1 이라 \"E\" 를 그대로 반환하므로 결과는 \"EDOC\" 입니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R1-0011",
+      "subject_name": "프로그래밍 언어 활용",
+      "major_topic": "프로그래밍 언어 활용",
+      "minor_topic": "기본문법 활용",
+      "keyword_tag": "Python 재귀 함수 - 분할 정복 거듭제곱",
+      "difficulty": "MEDIUM",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 Python 코드의 실행 결과를 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": "python",
+        "code": "def power(a, n):\n    if n == 0:\n        return 1\n    half = power(a, n // 2)\n    if n % 2 == 0:\n        return half * half\n    return half * half * a\n\nprint(power(3, 5))"
+      },
+      "answer_text": "243",
+      "accepted_answers": [
+        "243"
+      ],
+      "explanation": {
+        "summary": "지수를 절반으로 나눠 재귀 호출하고, 지수가 홀수이면 밑을 한 번 더 곱합니다.",
+        "correct_reason": "power(3, 5): n // 2 = 2 이므로 half = power(3, 2) 입니다. power(3, 2): half = power(3, 1) 이고, power(3, 1): half = power(3, 0) = 1 이며 n 이 홀수라 1 × 1 × 3 = 3 을 반환합니다. power(3, 2) 는 n 이 짝수라 3 × 3 = 9, power(3, 5) 는 n 이 홀수라 9 × 9 × 3 = 243 입니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R1-0012",
+      "subject_name": "프로그래밍 언어 활용",
+      "major_topic": "프로그래밍 언어 활용",
+      "minor_topic": "기본문법 활용",
+      "keyword_tag": "Python 재귀 함수 - 리스트 처리",
+      "difficulty": "MEDIUM",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 Python 코드의 실행 결과를 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": "python",
+        "code": "def g(lst):\n    if not lst:\n        return 0\n    if lst[0] % 2 == 0:\n        return lst[0] + g(lst[1:])\n    return g(lst[1:]) - 1\n\nprint(g([4, 7, 2, 9, 6]))"
+      },
+      "answer_text": "10",
+      "accepted_answers": [
+        "10"
+      ],
+      "explanation": {
+        "summary": "첫 원소가 짝수이면 그 값을 더하고, 홀수이면 1 을 빼면서 나머지 리스트로 재귀 호출합니다.",
+        "correct_reason": "가장 안쪽부터 계산하면 g([]) = 0, g([6]) = 6 + 0 = 6, g([9, 6]) = 6 - 1 = 5, g([2, 9, 6]) = 2 + 5 = 7, g([7, 2, 9, 6]) = 7 - 1 = 6, g([4, 7, 2, 9, 6]) = 4 + 6 = 10 입니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R1-0013",
+      "subject_name": "프로그래밍 언어 활용",
+      "major_topic": "프로그래밍 언어 활용",
+      "minor_topic": "기본문법 활용",
+      "keyword_tag": "Python 재귀 함수 - 조합(파스칼 삼각형)",
+      "difficulty": "HARD",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 Python 코드의 실행 결과를 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": "python",
+        "code": "def comb(n, r):\n    if r == 0 or r == n:\n        return 1\n    return comb(n - 1, r - 1) + comb(n - 1, r)\n\nprint(comb(6, 3))"
+      },
+      "answer_text": "20",
+      "accepted_answers": [
+        "20"
+      ],
+      "explanation": {
+        "summary": "comb(n, r) = comb(n - 1, r - 1) + comb(n - 1, r) 는 파스칼 삼각형의 성질로, 결과는 조합 6C3 입니다.",
+        "correct_reason": "r 이 0 이거나 n 과 같으면 1 을 반환하고, 그 외에는 위 식으로 재귀 호출합니다. 계산하면 comb(5, 2) = 10, comb(5, 3) = 10 이므로 comb(6, 3) = 10 + 10 = 20 이며, 이는 6C3 = 6 × 5 × 4 ÷ (3 × 2 × 1) = 20 과 같습니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R1-0014",
+      "subject_name": "프로그래밍 언어 활용",
+      "major_topic": "프로그래밍 언어 활용",
+      "minor_topic": "기본문법 활용",
+      "keyword_tag": "Python 재귀 함수 - 2진수 변환",
+      "difficulty": "MEDIUM",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 Python 코드의 실행 결과를 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": "python",
+        "code": "def to_bin(n):\n    if n < 2:\n        return str(n)\n    return to_bin(n // 2) + str(n % 2)\n\nprint(to_bin(13))"
+      },
+      "answer_text": "1101",
+      "accepted_answers": [
+        "1101"
+      ],
+      "explanation": {
+        "summary": "n // 2 로 재귀 호출한 결과 뒤에 n % 2 를 붙이므로, 몫을 먼저 처리해 2진수의 위 자리부터 문자열이 만들어집니다.",
+        "correct_reason": "to_bin(13) = to_bin(6) + \"1\" = (to_bin(3) + \"0\") + \"1\" = ((to_bin(1) + \"1\") + \"0\") + \"1\" 이고, to_bin(1) 은 \"1\" 이므로 결과는 \"1101\" 입니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R1-0015",
+      "subject_name": "프로그래밍 언어 활용",
+      "major_topic": "프로그래밍 언어 활용",
+      "minor_topic": "기본문법 활용",
+      "keyword_tag": "Python 재귀 함수 - 피보나치와 호출 횟수",
+      "difficulty": "HARD",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 Python 코드의 실행 결과를 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": "python",
+        "code": "calls = 0\n\ndef fib(n):\n    global calls\n    calls += 1\n    if n <= 1:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nprint(fib(5), calls)"
+      },
+      "answer_text": "5 15",
+      "accepted_answers": [
+        "5 15"
+      ],
+      "explanation": {
+        "summary": "fib(5) 의 값은 5 이고, 같은 값을 여러 번 다시 계산하므로 fib 함수는 총 15 번 호출됩니다.",
+        "correct_reason": "fib(n) 을 한 번 계산할 때의 호출 횟수를 C(n) 이라 하면 C(0) = C(1) = 1, C(n) = C(n - 1) + C(n - 2) + 1 입니다. C(2) = 3, C(3) = 5, C(4) = 9, C(5) = 15 입니다. fib(5) = fib(4) + fib(3) = 3 + 2 = 5 이므로 '5 15' 가 출력됩니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R1-0016",
+      "subject_name": "프로그래밍 언어 활용",
+      "major_topic": "프로그래밍 언어 활용",
+      "minor_topic": "기본문법 활용",
+      "keyword_tag": "Python 재귀 함수 - 호출 전후 출력 순서",
+      "difficulty": "HARD",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 Python 코드의 실행 결과를 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": "python",
+        "code": "def p(n):\n    if n > 0:\n        print(n, end=\"\")\n        p(n - 1)\n        print(n, end=\"\")\n\np(3)"
+      },
+      "answer_text": "321123",
+      "accepted_answers": [
+        "321123"
+      ],
+      "explanation": {
+        "summary": "재귀 호출 전의 print 는 내려가면서, 호출 후의 print 는 되돌아오면서 실행됩니다.",
+        "correct_reason": "p(3) 은 3 을 출력하고 p(2) 를, p(2) 는 2 를 출력하고 p(1) 을, p(1) 은 1 을 출력하고 p(0) 을 호출하는데 p(0) 은 아무것도 하지 않습니다. 이후 되돌아오면서 p(1) 이 1, p(2) 가 2, p(3) 이 3 을 출력합니다. end=\"\" 이므로 줄바꿈 없이 '321123' 이 출력됩니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R1-0017",
+      "subject_name": "데이터베이스 구축",
+      "major_topic": "SQL 응용",
+      "minor_topic": "응용 SQL 작성",
+      "keyword_tag": "GROUP BY와 HAVING",
+      "difficulty": "MEDIUM",
+      "question_type": "SQL_QUERY",
+      "question_text": "[사원] 테이블에서 부서별 평균 급여가 400 이상인 부서만 조회하려고 한다. 빈칸 ( ① ) 에 들어갈 키워드를 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": "sql",
+        "code": "SELECT 부서, AVG(급여)\nFROM 사원\nGROUP BY 부서\n( ① ) AVG(급여) >= 400;"
+      },
+      "answer_text": "HAVING",
+      "accepted_answers": [
+        "HAVING"
+      ],
+      "explanation": {
+        "summary": "GROUP BY 로 묶은 그룹에 조건을 걸 때는 WHERE 가 아니라 HAVING 을 사용합니다.",
+        "correct_reason": "WHERE 는 그룹화하기 전의 개별 행을 거르고, HAVING 은 그룹화한 뒤 AVG, SUM 같은 집계 결과를 조건으로 그룹을 거릅니다. 집계 함수 조건은 WHERE 절에 쓸 수 없습니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R1-0018",
+      "subject_name": "데이터베이스 구축",
+      "major_topic": "SQL 응용",
+      "minor_topic": "응용 SQL 작성",
+      "keyword_tag": "IN 서브쿼리와 GROUP BY",
+      "difficulty": "HARD",
+      "question_type": "SQL_QUERY",
+      "question_text": "[사원] 테이블이 다음과 같을 때, 아래 SQL 문의 실행 결과를 쓰시오.\n\n| 사번 | 이름 | 부서 | 급여 |\n| --- | --- | --- | --- |\n| 1 | A | 영업 | 300 |\n| 2 | B | 영업 | 450 |\n| 3 | C | 개발 | 500 |\n| 4 | D | 개발 | 380 |\n| 5 | E | 개발 | 420 |\n| 6 | F | 인사 | 460 |",
+      "context_box": null,
+      "code_block": {
+        "language": "sql",
+        "code": "SELECT SUM(급여)\nFROM 사원\nWHERE 부서 IN (SELECT 부서\n               FROM 사원\n               GROUP BY 부서\n               HAVING COUNT(*) >= 2)\n  AND 급여 >= 400;"
+      },
+      "answer_text": "1370",
+      "accepted_answers": [
+        "1370"
+      ],
+      "explanation": {
+        "summary": "서브쿼리는 사원이 2명 이상인 부서(영업, 개발)를 고르고, 바깥 쿼리는 그 부서에서 급여가 400 이상인 사원의 급여를 더합니다.",
+        "correct_reason": "서브쿼리 결과는 영업(2명), 개발(3명)이며 인사(1명)는 제외됩니다. 영업·개발 부서에서 급여 400 이상인 사원은 B(450), C(500), E(420)이므로 합계는 1370 입니다. 인사 부서의 F(460)는 급여 조건은 만족하지만 부서 조건에서 빠집니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R1-0019",
+      "subject_name": "소프트웨어 개발",
+      "major_topic": "서버 프로그램 구현",
+      "minor_topic": "공통 모듈 구현",
+      "keyword_tag": "결합도(내용 결합도)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "모듈 간 결합도 중, 한 모듈이 다른 모듈의 내부 기능과 그 내부 자료를 직접 참조하거나 수정하는 경우로 결합도가 가장 강한 것을 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "answer_text": "내용 결합도 (Content Coupling)",
+      "accepted_answers": [
+        "내용 결합도",
+        "Content Coupling",
+        "내용 결합도(Content Coupling)"
+      ],
+      "explanation": {
+        "summary": "다른 모듈의 내부를 직접 참조·수정하는 가장 강한 결합도는 내용 결합도입니다.",
+        "correct_reason": "결합도는 자료 < 스탬프 < 제어 < 외부 < 공통 < 내용 결합도 순으로 강해집니다. 결합도가 약할수록 모듈의 독립성이 높아 좋은 설계입니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R1-0020",
+      "subject_name": "정보시스템 구축 관리",
+      "major_topic": "소프트웨어 개발 보안 구축",
+      "minor_topic": "SW 개발 보안 구현",
+      "keyword_tag": "시큐어 코딩 - 크로스 사이트 스크립팅",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "공격자가 게시판 등에 악성 스크립트를 삽입해, 해당 페이지를 열람한 다른 사용자의 웹 브라우저에서 스크립트가 실행되도록 하는 공격 기법을 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "answer_text": "XSS (Cross Site Scripting)",
+      "accepted_answers": [
+        "XSS",
+        "크로스 사이트 스크립팅",
+        "Cross Site Scripting",
+        "Cross-Site Scripting",
+        "크로스 사이트 스크립팅(XSS)"
+      ],
+      "explanation": {
+        "summary": "다른 사용자의 브라우저에서 악성 스크립트를 실행시키는 공격은 크로스 사이트 스크립팅(XSS)입니다.",
+        "correct_reason": "사용자 입력을 검증하지 않고 그대로 페이지에 출력하면 <script> 같은 코드가 실행되어 쿠키·세션 탈취 등이 일어납니다. 출력 시 HTML 특수문자를 이스케이프해 방어합니다."
+      },
+      "source_type": "AI_GENERATED"
+    }
+  ]
+}
