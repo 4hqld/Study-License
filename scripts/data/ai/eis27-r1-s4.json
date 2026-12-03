@@ -1,0 +1,586 @@
+{
+  "subject_number": 4,
+  "subject_name": "정보보안 일반",
+  "questions": [
+    {
+      "question_id": "EIS27-R1-S4-0001",
+      "major_topic": "1. 보안요소 기술",
+      "minor_topic": "인증",
+      "keyword_tag": "다중 인증(MFA) 요소 판별",
+      "difficulty": "EASY",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "사내 업무 시스템의 보안을 강화하기 위해 서로 다른 두 가지 이상의 인증 요소를 결합한 다중 인증(MFA)을 도입하려고 한다. 다음 중 다중 인증(MFA)에 해당하는 조합은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "비밀번호 입력 후 등록된 스마트폰 앱의 일회용 인증번호(OTP) 입력",
+        "비밀번호 입력 후 사전에 설정한 6자리 숫자의 PIN 번호 입력",
+        "지문 인식 스캔 후 홍채 인식 스캔 수행",
+        "사원증(스마트카드) 태그 후 하드웨어 보안 토큰(USB 키) 삽입"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "다중 인증(MFA)은 지식·소유·생체 등 서로 다른 범주의 인증 요소를 2가지 이상 결합해야 합니다.",
+        "correct_reason": "비밀번호는 사용자가 기억하는 지식(Something you know) 요소이고, 스마트폰 앱 OTP는 사용자가 가진 단말 기반의 소유(Something you have) 요소입니다. 서로 다른 두 범주의 요소를 결합했으므로 다중 인증(MFA)에 해당합니다.",
+        "wrong_reasons": [
+          "지식 요소(비밀번호)와 소유 요소(스마트폰 OTP)를 결합한 다중 인증이므로 정답입니다.",
+          "비밀번호와 PIN 번호는 모두 지식 요소에 해당하므로 동일 범주의 이중 확인일 뿐 다중 인증이 아닙니다.",
+          "지문 인식과 홍채 인식은 모두 생체(Something you are) 요소에 해당하므로 서로 다른 요소의 결합이 아닙니다.",
+          "스마트카드와 하드웨어 보안 토큰은 모두 소유 요소에 해당하므로 다중 인증으로 볼 수 없습니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S4-0002",
+      "major_topic": "1. 보안요소 기술",
+      "minor_topic": "인증",
+      "keyword_tag": "HOTP와 TOTP의 동작 원리",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "일회용 비밀번호(OTP) 표준인 HOTP(RFC 4226)와 TOTP(RFC 6238)의 동작 방식에 대한 설명으로 옳은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "HOTP는 현재 시각을 일정 간격으로 나눈 값을 기반으로 매 30초마다 비밀번호를 자동 갱신한다.",
+        "TOTP는 공유 비밀키와 현재 유닉스 타임스탬프를 시간 간격으로 나눈 값을 HMAC 입력으로 사용한다.",
+        "HOTP는 비대칭키 암호 알고리즘(RSA)을 이용해 서명값을 생성한 뒤 6자리 숫자로 절단한다.",
+        "TOTP는 서버와 클라이언트 간 카운터 값이 어긋날 경우 재동기화를 위해 시간 정보 대신 난수를 사용한다."
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "TOTP는 공유 비밀키와 현재 시각(타임스탬프/시간 간격)을 입력으로 하여 HMAC 기반 OTP를 생성합니다.",
+        "correct_reason": "TOTP(Time-based One-Time Password)는 HOTP의 카운터 입력 대신 현재 유닉스 타임스탬프를 정해진 시간 간격(보통 30초)으로 나눈 정수값을 이동 인자로 삼아 HMAC 연산을 수행하고, 동적 절단(Dynamic Truncation)을 거쳐 OTP를 생성합니다.",
+        "wrong_reasons": [
+          "일정 시간 간격으로 자동 갱신되는 방식은 HOTP가 아니라 TOTP입니다. HOTP는 인증 시도마다 증가하는 이벤트 카운터를 사용합니다.",
+          "공유 비밀키와 시간 간격 기반 카운터를 HMAC에 입력하는 TOTP의 설명이 옳습니다.",
+          "HOTP와 TOTP 모두 RSA 같은 비대칭키가 아니라 대칭키 기반 메시지 인증 코드인 HMAC(주로 HMAC-SHA-1 등)을 사용합니다.",
+          "카운터 동기화 문제가 발생하는 것은 이벤트 동기화 방식인 HOTP이며, TOTP는 시간 동기화 방식을 사용하므로 카운터 어긋남이 아니라 시계 오차(Clock Skew)를 보정합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S4-0003",
+      "major_topic": "1. 보안요소 기술",
+      "minor_topic": "키 분배 프로토콜",
+      "keyword_tag": "커버로스(Kerberos) 티켓 발급",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "대칭키 기반 인증 및 키 분배 프로토콜인 커버로스(Kerberos)에서 클라이언트가 실제 응용 서버(서비스 서버)에 접근하기 위해 수행하는 절차에 대한 설명으로 옳은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "클라이언트는 인증 서버(AS)로부터 모든 응용 서버에 공통으로 사용할 수 있는 최종 서비스 티켓을 직접 발급받는다.",
+        "티켓 부여 서버(TGS)는 클라이언트의 공개키로 세션키를 암호화하여 반환함으로써 중간자 공격을 방어한다.",
+        "클라이언트는 AS로부터 받은 TGT(Ticket Granting Ticket)를 TGS에 제시해 특정 서비스 접근용 티켓을 발급받는다.",
+        "커버로스는 재전송 공격을 방지하기 위해 티켓 내부에 일련번호만 포함하며 타임스탬프는 사용하지 않는다."
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "커버로스 클라이언트는 AS에서 TGT를 발급받은 뒤 TGS에 제시해 서비스 티켓을 얻습니다.",
+        "correct_reason": "커버로스에서는 먼저 인증 서버(AS)가 사용자 인증 후 티켓 부여 티켓(TGT)과 TGS용 세션키를 발급합니다. 이후 클라이언트는 이 TGT와 인증자(Authenticator)를 티켓 부여 서버(TGS)에 제출하여 원하는 응용 서버용 서비스 티켓을 발급받습니다.",
+        "wrong_reasons": [
+          "AS는 특정 응용 서버의 서비스 티켓이 아니라 TGS에 접근하기 위한 TGT를 발급합니다.",
+          "커버로스는 공개키 기반이 아니라 KDC가 각 주체와 사전에 공유한 대칭키(비밀키)를 기반으로 동작합니다.",
+          "AS에서 받은 TGT를 TGS에 제시해 서비스 티켓을 발급받는 절차가 정확합니다.",
+          "커버로스는 재전송 공격을 막기 위해 인증자(Authenticator)와 티켓에 타임스탬프를 포함하므로 참여 시스템 간 시각 동기화가 중요합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S4-0004",
+      "major_topic": "1. 보안요소 기술",
+      "minor_topic": "인증",
+      "keyword_tag": "HMAC 보안 서비스 한계",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "대칭 비밀키와 해시함수를 결합한 HMAC(Hash-based Message Authentication Code)을 사용해 메시지를 송수신할 때, HMAC이 제공할 수 있는 보안 서비스에 해당하지 않는 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "메시지 무결성 검증",
+        "송신자 인증",
+        "메시지 위변조 탐지",
+        "제3자에 대한 부인 방지"
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "HMAC은 송·수신자가 같은 비밀키를 공유하므로 제3자에게 송신 사실을 입증하는 부인 방지를 제공하지 못합니다.",
+        "correct_reason": "HMAC은 송신자와 수신자가 동일한 비밀키를 공유하여 생성하고 검증합니다. 따라서 수신자도 송신자와 똑같은 HMAC 값을 만들어 낼 수 있으므로, 송신자가 보냈다는 사실을 제3자에게 증명하는 부인 방지(Non-repudiation) 기능은 제공하지 못합니다.",
+        "wrong_reasons": [
+          "메시지 내용이 전송 중 변경되면 HMAC 값이 달라지므로 무결성 검증을 제공합니다.",
+          "공유 비밀키를 아는 주체만 올바른 HMAC을 생성할 수 있으므로 송신자 인증을 제공합니다.",
+          "무결성 검증을 통해 공격자의 메시지 위변조 여부를 탐지할 수 있습니다.",
+          "비밀키 공유 구조 때문에 수신자 역시 태그를 생성할 수 있어 제3자에 대한 부인 방지는 제공하지 못합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S4-0005",
+      "major_topic": "1. 보안요소 기술",
+      "minor_topic": "접근통제",
+      "keyword_tag": "강제적 접근통제(MAC) 적용",
+      "difficulty": "MEDIUM",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "다음 설명과 같은 보안 정책을 적용할 때 가장 적합한 접근통제 모델은?",
+      "context_box": "국방 연구기관의 문서 관리 시스템에서는 모든 문서에 '1급 비밀', '2급 비밀', '일반' 등급을 부여하고, 모든 직원에게도 비밀취급인가 등급을 부여한다. 문서를 작성한 직원이라 하더라도 시스템이 정한 등급 규칙을 어겨 상위 등급 문서를 열람하거나 임의로 타인에게 열람 권한을 위임할 수 없다.",
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "강제적 접근통제(MAC)",
+        "임의적 접근통제(DAC)",
+        "역할 기반 접근통제(RBAC)",
+        "속성 기반 접근통제(ABAC)"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "주체의 인가 등급과 객체의 보안 등급을 비교해 시스템이 중앙에서 강제하고 소유자 임의 위임을 막는 모델은 MAC입니다.",
+        "correct_reason": "강제적 접근통제(MAC, Mandatory Access Control)는 주체(사용자)의 보안 인가 등급과 객체(문서)의 보안 등급을 비교해 접근을 허용하며, 객체 소유자라도 시스템 보안 정책을 우회해 권한을 임의로 부여할 수 없는 중앙 통제 방식입니다.",
+        "wrong_reasons": [
+          "등급 기반 중앙 통제와 임의 권한 위임 금지는 강제적 접근통제(MAC)의 핵심 특징이므로 정답입니다.",
+          "임의적 접근통제(DAC)는 객체의 소유자가 자신의 판단으로 다른 사용자에게 접근 권한을 부여하거나 철회할 수 있는 방식입니다.",
+          "역할 기반 접근통제(RBAC)는 직무·역할에 권한을 할당하고 사용자에게 역할을 부여하는 방식으로, 주체·객체 보안 등급 비교 중심이 아닙니다.",
+          "속성 기반 접근통제(ABAC)는 사용자·자원·환경의 다양한 속성과 조건식을 조합해 동적으로 접근을 통제하는 방식입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S4-0006",
+      "major_topic": "1. 보안요소 기술",
+      "minor_topic": "접근통제",
+      "keyword_tag": "벨-라파둘라와 비바 모델 비교",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "접근통제 보안 모델 중 벨-라파둘라(Bell-LaPadula) 모델과 비바(Biba) 모델의 핵심 규칙을 바르게 짝지은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "벨-라파둘라: 무결성 보장(No Read Down) / 비바: 기밀성 보장(No Write Up)",
+        "벨-라파둘라: 기밀성 보장(No Read Up, No Write Down) / 비바: 무결성 보장(No Read Down, No Write Up)",
+        "벨-라파둘라: 기밀성 보장(No Read Down, No Write Up) / 비바: 무결성 보장(No Read Up, No Write Down)",
+        "벨-라파둘라: 가용성 보장(No Read Up) / 비바: 부인방지 보장(No Write Down)"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "벨-라파둘라 모델은 기밀성(No Read Up, No Write Down), 비바 모델은 무결성(No Read Down, No Write Up)을 보장합니다.",
+        "correct_reason": "벨-라파둘라(BLP) 모델은 기밀성 유지를 위해 상위 등급 자료 읽기 금지(Simple Security Property: No Read Up)와 하위 등급으로 쓰기 금지(*-Property: No Write Down)를 적용합니다. 반면 비바(Biba) 모델은 무결성 유지를 위해 하위 무결성 자료 읽기 금지(No Read Down)와 상위 무결성 영역 쓰기 금지(No Write Up)를 적용합니다.",
+        "wrong_reasons": [
+          "벨-라파둘라는 기밀성 모델이고 비바는 무결성 모델이므로 두 모델의 목적이 뒤바뀌었습니다.",
+          "벨-라파둘라(기밀성: No Read Up, No Write Down)와 비바(무결성: No Read Down, No Write Up)의 설명이 정확합니다.",
+          "읽기·쓰기 방향 규칙이 벨-라파둘라와 비바 사이에서 서로 반대로 연결되어 있습니다.",
+          "벨-라파둘라는 가용성이 아니라 기밀성, 비바는 부인방지가 아니라 무결성에 초점을 둔 모델입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S4-0007",
+      "major_topic": "1. 보안요소 기술",
+      "minor_topic": "접근통제",
+      "keyword_tag": "클락-윌슨과 만리장성 모델",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "상업용 환경에서 요구되는 접근통제 모델인 클락-윌슨(Clark-Wilson) 모델과 만리장성(Chinese Wall) 모델에 대한 설명으로 옳은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "클락-윌슨 모델은 군사 기밀의 유출을 막기 위해 상·하위 등급 간 정보 흐름만 통제한다.",
+        "만리장성 모델은 무결성 검증을 위해 비제약 데이터 항목(UDI)을 직접 수정하도록 허용한다.",
+        "클락-윌슨 모델은 잘 정의된 트랜잭션(TP)과 직무 분리를 통해 데이터 무결성을 보장한다.",
+        "만리장성 모델은 한 번 특정 회사의 자료에 접근하더라도 같은 업종의 경쟁사 자료에 자유롭게 접근할 수 있다."
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "클락-윌슨 모델은 잘 정의된 트랜잭션(TP)과 직무 분리로 상업용 무결성을 보장하고, 만리장성 모델은 이해 충돌을 방지합니다.",
+        "correct_reason": "클락-윌슨 모델은 상업 환경의 데이터 무결성을 위해 제약 데이터 항목(CDI)을 잘 정의된 트랜잭션(TP)으로만 변경하도록 제한하고, 무결성 검증 절차(IVP)와 직무 분리(Separation of Duty)를 핵심 원칙으로 삼습니다.",
+        "wrong_reasons": [
+          "군사 기밀의 상·하위 등급 간 정보 흐름 통제는 벨-라파둘라 모델의 특징입니다.",
+          "UDI와 CDI 개념은 만리장성 모델이 아니라 클락-윌슨 모델에 속하며, 비제약 데이터 항목(UDI)은 변환 절차(TP)를 거쳐 CDI로 전환·검증됩니다.",
+          "클락-윌슨 모델이 잘 정의된 트랜잭션(TP)과 직무 분리로 무결성을 보장한다는 설명이 옳습니다.",
+          "만리장성(Brewer-Nash) 모델은 이해 충돌을 방지하기 위해 한 회사의 자료에 접근하면 동일 이해 충돌 그룹 내 경쟁사 자료 접근을 차단합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S4-0008",
+      "major_topic": "1. 보안요소 기술",
+      "minor_topic": "키 분배 프로토콜",
+      "keyword_tag": "디피-헬만(Diffie-Hellman) 키 교환 계산",
+      "difficulty": "HARD",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "디피-헬만(Diffie-Hellman) 키 교환 프로토콜에서 두 사용자 A와 B가 공개 소수 p = 23, 생성자(원시근) g = 5를 공유하고 있다. A의 비밀키가 a = 6이고 B의 비밀키가 b = 15일 때, 두 사용자가 최종적으로 공유하게 되는 비밀키 K의 값은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "4",
+        "14",
+        "21",
+        "2"
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "A와 B가 교환한 공개값(8, 19)에 각자의 비밀키를 거듭제곱하여 mod 23 연산을 하면 공유 비밀키 K = 2를 얻습니다.",
+        "correct_reason": "A의 공개값은 A_pub = 5^6 mod 23 = 15625 mod 23 = 8이고, B의 공개값은 B_pub = 5^15 mod 23 = 19입니다. A는 K = 19^6 mod 23 = 2를 계산하고, B는 K = 8^15 mod 23 = 2를 계산하므로 두 사용자가 공유하는 비밀키 K는 2입니다.",
+        "wrong_reasons": [
+          "4는 두 공개값을 더한 뒤 모듈러 연산한 값((8 + 19) mod 23 = 4)으로 잘못된 계산입니다.",
+          "14는 g^(a+b) mod p = 5^21 mod 23을 계산할 때 나오는 값으로, 지수를 곱하는 것이 아니라 더하는 실수를 한 경우입니다.",
+          "21은 (a * b) mod p = 90 mod 23을 계산한 오답입니다.",
+          "B_pub^a mod p = 19^6 mod 23 = 2(또는 A_pub^b mod p = 8^15 mod 23 = 2)이므로 2가 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S4-0009",
+      "major_topic": "1. 보안요소 기술",
+      "minor_topic": "디지털서명",
+      "keyword_tag": "X.509 인증서 구성 필드",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "공개키 기반 구조(PKI)에서 사용하는 X.509 v3 디지털 인증서의 표준 구조에 포함되는 내용에 대한 설명으로 옳은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "인증서 일련번호, 발급자(CA) 식별명, 주체의 공개키 정보, 유효기간, 발급자의 전자서명이 포함된다.",
+        "인증서 주체가 전자서명을 생성할 때 사용할 개인키(Private Key)가 암호화되지 않은 평문으로 저장된다.",
+        "인증서 버전 정보와 서명 알고리즘 식별자는 선택 사항이며 실제 발급 시 대부분 생략된다.",
+        "X.509 v3에서는 확장 필드(Extensions)의 추가가 금지되어 있어 키 용도(Key Usage)를 지정할 수 없다."
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "X.509 v3 인증서에는 일련번호, 발급자, 주체의 공개키 정보, 유효기간, 확장 필드 및 CA의 전자서명이 포함됩니다.",
+        "correct_reason": "X.509 v3 인증서는 버전, 일련번호, 서명 알고리즘, 발급자(Issuer), 유효기간(Validity), 주체(Subject), 주체의 공개키 정보(Subject Public Key Info), 확장 필드(Extensions) 및 이를 발급자(CA)의 개인키로 서명한 값으로 구성됩니다.",
+        "wrong_reasons": [
+          "일련번호, 발급자, 주체의 공개키 정보, 유효기간, 발급자 전자서명이 포함된다는 설명이 옳습니다.",
+          "주체의 개인키는 소유자만 안전하게 보관해야 하는 비밀 정보이므로 공개되는 인증서 내부에는 절대 포함되지 않습니다.",
+          "버전(Version)과 서명 알고리즘(Signature Algorithm) 식별자는 X.509 인증서의 기본 필수 필드입니다.",
+          "확장 필드(Extensions)가 본격 도입되어 키 용도(Key Usage), 주체 대체 이름(SAN) 등을 지정할 수 있게 된 것이 X.509 v3의 핵심 특징입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S4-0010",
+      "major_topic": "1. 보안요소 기술",
+      "minor_topic": "디지털서명",
+      "keyword_tag": "CRL과 OCSP 상태 검증",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "PKI 환경에서 인증서의 폐기 여부를 확인하기 위한 CRL(인증서 폐기 목록)과 OCSP(온라인 인증서 상태 프로토콜)에 대한 설명으로 옳은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "CRL은 클라이언트가 인증서 1건의 상태를 질의할 때마다 CA가 실시간으로 단일 응답을 생성해 준다.",
+        "OCSP는 클라이언트의 상태 질의에 대해 응답자가 실시간으로 유효(good)·폐기(revoked)·알 수 없음(unknown) 상태를 반환한다.",
+        "CRL은 시간이 지나 폐기 인증서가 늘어나더라도 파일 크기가 항상 고정되어 있어 네트워크 부하가 없다.",
+        "OCSP 응답에는 무결성 검증을 위한 전자서명이 포함되지 않으므로 신뢰할 수 없는 네트워크에서 사용할 수 없다."
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "OCSP는 실시간 질의·응답으로 인증서 상태(good/revoked/unknown)를 즉시 검증하는 프로토콜입니다.",
+        "correct_reason": "OCSP(Online Certificate Status Protocol)는 CRL이 주기적으로 배포되어 실시간성이 떨어지고 목록 크기가 커지는 단점을 보완하기 위해, 클라이언트가 특정 인증서의 상태를 질의하면 OCSP 응답자가 실시간으로 good, revoked, unknown 중 하나의 상태를 전자서명과 함께 회신합니다.",
+        "wrong_reasons": [
+          "실시간 단일 질의·응답 방식은 CRL이 아니라 OCSP의 동작입니다. CRL은 폐기된 인증서 목록 전체를 주기적으로 게시합니다.",
+          "OCSP 응답자가 실시간으로 good, revoked, unknown 상태를 반환한다는 설명이 정확합니다.",
+          "CRL은 폐기된 인증서가 누적될수록 목록 크기가 커져 다운로드 부하가 증가하는 단점이 있습니다.",
+          "OCSP 응답에는 위변조를 방지하기 위해 OCSP 응답자(또는 CA)의 전자서명이 포함됩니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S4-0011",
+      "major_topic": "1. 보안요소 기술",
+      "minor_topic": "디지털서명",
+      "keyword_tag": "은닉서명과 이중서명의 특징",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "특수 전자서명 기법인 은닉서명(Blind Signature)과 이중서명(Dual Signature)의 활용 목적을 바르게 설명한 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "은닉서명은 서명자가 문서의 원문을 모두 열람한 뒤 기밀성을 유지하기 위해 문서를 암호화하는 서명이다.",
+        "이중서명은 동일한 문서에 두 명의 서명자가 동시에 서명하여 책임 소재를 절반씩 나누기 위한 기법이다.",
+        "은닉서명은 서명자가 메시지 내용을 보지 못한 채 서명하도록 하여 전자투표나 전자화폐에서 익명성을 보장한다.",
+        "이중서명은 상점과 은행 모두에게 고객의 주문 내역과 카드 결제 내역을 전부 공개하기 위해 사용된다."
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "은닉서명은 서명자에게 원문을 숨겨 익명성을 보장하고, 이중서명은 주문정보와 지불정보를 분리해 각각 필요한 정보만 제공합니다.",
+        "correct_reason": "은닉서명은 송신자가 원문에 블라인딩 인자(임의의 값)를 곱해 서명자에게 전달함으로써 서명자가 내용을 알지 못한 상태로 서명하게 하며, 이후 블라인딩 인자를 제거해 유효한 서명을 얻습니다. 주로 전자화폐나 전자투표의 익명성 보장에 활용됩니다.",
+        "wrong_reasons": [
+          "은닉서명은 서명자가 원문을 열람할 수 없도록 은닉(Blinding)한 상태에서 서명을 받는 기법입니다.",
+          "두 명의 서명자가 동시에 서명하는 기법은 다중서명(Multi-signature)이며, 이중서명은 두 개의 연관된 메시지를 분리 서명하는 기법입니다.",
+          "은닉서명이 서명자에게 내용을 숨긴 채 서명하여 익명성을 보장한다는 설명이 옳습니다.",
+          "이중서명(SET 프로토콜 등)은 상점에는 주문정보(OI)만, 은행에는 지불정보(PI)만 확인 가능하도록 하면서 두 정보의 연결성을 증명하기 위해 사용됩니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S4-0012",
+      "major_topic": "2. 암호학",
+      "minor_topic": "암호 알고리즘",
+      "keyword_tag": "암호 공격 모델(COA·KPA·CPA·CCA)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "암호 해독 공격 유형 중 공격자가 자신이 임의로 선택한 암호문을 복호화 장치(오라클)에 입력하여 그에 대응하는 평문을 얻을 수 있는 가정 아래에서 비밀키나 추가 평문 정보를 찾아내는 공격 모델은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "암호문 단독 공격(COA)",
+        "기지 평문 공격(KPA)",
+        "선택 평문 공격(CPA)",
+        "선택 암호문 공격(CCA)"
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "공격자가 임의의 암호문에 대한 복호화 결과(평문)를 얻을 수 있는 공격 모델은 선택 암호문 공격(CCA)입니다.",
+        "correct_reason": "선택 암호문 공격(CCA, Chosen-Ciphertext Attack)은 공격자가 자신이 원하는 암호문을 선택해 복호화 오라클에 질의하고 그에 대응하는 평문을 획득할 수 있는 가장 강력한 공격 모델 중 하나입니다.",
+        "wrong_reasons": [
+          "암호문 단독 공격(COA)은 공격자가 암호문만 확보한 상태에서 평문이나 키를 추론하는 가장 제한적인 공격 모델입니다.",
+          "기지 평문 공격(KPA)은 공격자가 임의로 선택할 수는 없지만 이미 짝을 아는 일부 평문·암호문 쌍을 이용해 분석하는 공격입니다.",
+          "선택 평문 공격(CPA)은 공격자가 임의의 평문을 선택해 암호화 장치로부터 대응 암호문을 얻어 분석하는 공격입니다.",
+          "임의의 암호문에 대응하는 평문을 복호화 장치로부터 얻어 분석하는 모델은 선택 암호문 공격(CCA)입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S4-0013",
+      "major_topic": "2. 암호학",
+      "minor_topic": "암호 알고리즘",
+      "keyword_tag": "블록 암호 운영 모드 특성",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "블록 암호 운영 모드(ECB, CBC, CFB, OFB, CTR)의 특성에 대한 설명으로 옳은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "CTR 모드는 카운터 값을 블록 암호로 암호화한 뒤 평문과 XOR하므로 암호화와 복호화 모두 병렬 처리가 가능하다.",
+        "CBC 모드는 이전 암호문 블록에 의존하므로 암호화와 복호화 모두 병렬 처리를 전혀 할 수 없다.",
+        "ECB 모드는 초기화 벡터(IV)를 사용하여 동일한 평문 블록이라도 항상 서로 다른 암호문 블록을 생성한다.",
+        "OFB 모드는 암호문 블록 중 1비트에 전송 오류가 발생하면 해당 블록과 바로 다음 블록까지 오류가 전파된다."
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "CTR 모드는 각 블록의 카운터를 독립적으로 암호화해 XOR하므로 암·복호화 모두 병렬 처리와 임의 접근이 가능합니다.",
+        "correct_reason": "CTR(Counter) 모드는 블록마다 1씩 증가하는 카운터 값을 블록 암호 알고리즘으로 암호화해 키 스트림을 만들고 평문과 XOR합니다. 각 블록 연산이 서로 독립적이므로 암호화·복호화 모두 병렬 처리가 가능하며 패딩도 필요하지 않습니다.",
+        "wrong_reasons": [
+          "CTR 모드가 카운터를 암호화해 평문과 XOR하므로 암·복호화 모두 병렬 처리가 가능하다는 설명이 옳습니다.",
+          "CBC 모드는 암호화 과정은 이전 암호문 블록이 필요해 순차적이지만, 복호화 과정은 인접한 두 암호문 블록만 있으면 되므로 병렬 처리가 가능합니다.",
+          "ECB 모드는 초기화 벡터(IV)를 사용하지 않으며 동일한 평문 블록이 항상 동일한 암호문 블록으로 변환되어 패턴이 노출되는 단점이 있습니다.",
+          "OFB 모드는 출력 피드백으로 생성된 키 스트림과 평문을 XOR하므로, 암호문의 1비트 오류는 복호화 시 정확히 해당 위치의 1비트에만 영향을 미치고 다음 블록으로 전파되지 않습니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S4-0014",
+      "major_topic": "2. 암호학",
+      "minor_topic": "암호 알고리즘",
+      "keyword_tag": "Feistel과 SPN 구조 비교",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "대칭키 블록 암호 설계 구조인 Feistel 구조와 SPN(Substitution-Permutation Network) 구조에 대한 설명으로 옳지 않은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "Feistel 구조는 입력 블록을 좌우 두 부분으로 나누어 한쪽에만 라운드 함수를 적용한 뒤 다른 쪽과 XOR한다.",
+        "Feistel 구조에서 복호화를 수행하려면 라운드 함수 F의 역함수가 수학적으로 반드시 존재해야 한다.",
+        "SPN 구조는 한 라운드 안에서 S-Box 치환과 P-Box 순열을 통해 입력 블록 전체를 변환한다.",
+        "SPN 구조를 사용하는 대표적인 암호 알고리즘으로는 AES가 있고, Feistel 구조의 대표 알고리즘으로는 DES가 있다."
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "Feistel 구조는 XOR의 자기 역원 성질 덕분에 라운드 함수 F의 역함수가 존재하지 않아도 복호화가 가능합니다.",
+        "correct_reason": "Feistel 구조에서는 암호화 시 라운드 키 순서만 반대로 적용하면 동일한 라운드 함수 F를 그대로 사용해 복호화할 수 있으므로, 라운드 함수 F 자체가 가역적(역함수 존재)일 필요가 없습니다. 반면 SPN 구조는 복호화 시 각 연산의 역변환(InvSubBytes 등)이 필요합니다.",
+        "wrong_reasons": [
+          "Feistel 구조는 블록을 절반으로 나누어 한쪽 절반에 라운드 함수를 적용하고 반대쪽 절반과 XOR한 뒤 좌우를 교환합니다.",
+          "Feistel 구조는 라운드 함수 F의 역함수가 필요 없다는 것이 핵심 장점이므로 '반드시 존재해야 한다'는 설명은 옳지 않습니다.",
+          "SPN 구조는 치환(S-Box)과 순열(P-Box) 계층을 조합해 라운드마다 블록 전체에 혼돈과 확산을 적용합니다.",
+          "DES는 대표적인 Feistel 구조 암호이고, AES는 대표적인 SPN 구조 암호입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S4-0015",
+      "major_topic": "2. 암호학",
+      "minor_topic": "암호 알고리즘",
+      "keyword_tag": "RSA 개인키 지수 계산",
+      "difficulty": "HARD",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "소인수분해의 어려움에 기반한 RSA 공개키 암호에서 두 소수 p = 11, q = 13을 선택하고 공개키 지수 e = 7을 사용하기로 하였다. 이때 복호화 및 서명 생성에 사용되는 개인키 지수 d의 값은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "41",
+        "83",
+        "103",
+        "113"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "오일러 파이 함수 φ(n) = (11-1)(13-1) = 120에 대해 7d ≡ 1 (mod 120)을 만족하는 d는 103입니다.",
+        "correct_reason": "먼저 모듈러스 n = p * q = 11 * 13 = 143이고, φ(n) = (p - 1)(q - 1) = 10 * 12 = 120입니다. 개인키 지수 d는 e * d ≡ 1 (mod φ(n)), 즉 7 * d ≡ 1 (mod 120)을 만족해야 합니다. 7 * 103 = 721 = 6 * 120 + 1이므로 d = 103입니다.",
+        "wrong_reasons": [
+          "41은 φ(n) = 120 대신 n = 143을 기준으로 7 * 41 = 287 = 2 * 143 + 1을 계산할 때 나오는 대표적인 실수입니다.",
+          "83은 7 * 83 = 581 = 4 * 120 + 101로, 모듈러 120에 대한 나머지가 1이 되지 않습니다.",
+          "φ(143) = 120에 대해 7 * 103 mod 120 = 1이므로 103이 정답입니다.",
+          "113은 7 * 113 = 791 = 6 * 120 + 71로, 7의 역원이 아닙니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S4-0016",
+      "major_topic": "2. 암호학",
+      "minor_topic": "해시함수",
+      "keyword_tag": "암호학적 해시함수 3대 요구사항",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "암호학적 해시함수 H가 만족해야 하는 안전성 요구사항 중 '주어진 메시지 m1과 같은 해시값을 갖는 서로 다른 메시지 m2(m2 ≠ m1)를 계산적으로 찾기 어려워야 한다'는 특성은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "역상 저항성(Preimage Resistance)",
+        "선형 저항성(Linear Resistance)",
+        "충돌 저항성(Collision Resistance)",
+        "제2역상 저항성(Second Preimage Resistance)"
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "특정 메시지 m1이 주어졌을 때 H(m1) = H(m2)인 다른 메시지 m2를 찾기 어려운 성질은 제2역상 저항성입니다.",
+        "correct_reason": "제2역상 저항성(약한 충돌 저항성)은 메시지 m1이 먼저 주어졌을 때, H(m1) = H(m2)를 만족하는 또 다른 메시지 m2(m2 ≠ m1)를 찾는 것이 계산적으로 불가능해야 한다는 요구사항입니다.",
+        "wrong_reasons": [
+          "역상 저항성(일방향성)은 해시값 h만 주어졌을 때 H(m) = h인 입력 메시지 m을 찾기 어려운 성질입니다.",
+          "선형 저항성은 해시함수의 3대 안전성 요구사항이 아니라 블록 암호의 선형 해독법과 관련된 혼동용 용어입니다.",
+          "충돌 저항성(강한 충돌 저항성)은 특정 메시지가 주어지지 않은 상태에서 H(m1) = H(m2)인 임의의 두 다른 메시지 쌍 (m1, m2)를 찾기 어려운 성질입니다.",
+          "주어진 m1과 동일한 해시값을 갖는 다른 메시지 m2를 찾기 어려운 성질은 제2역상 저항성입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S4-0017",
+      "major_topic": "2. 암호학",
+      "minor_topic": "해시함수",
+      "keyword_tag": "생일 공격(Birthday Attack) 연산량",
+      "difficulty": "HARD",
+      "question_type": "CONCEPT",
+      "question_text": "출력 길이가 256비트인 암호학적 해시함수(예: SHA-256)에 대해 생일 공격(Birthday Attack)을 수행하여 약 50% 이상의 확률로 해시 충돌쌍을 찾기 위해 필요한 기대 해시 연산 횟수는?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "약 2^128 회",
+        "약 2^64 회",
+        "약 2^255 회",
+        "약 2^256 회"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "n비트 해시함수에 대한 생일 공격의 충돌 탐색 복잡도는 O(2^(n/2))이므로 256비트 해시는 약 2^128회가 필요합니다.",
+        "correct_reason": "생일 역설(Birthday Paradox)에 따르면 가능한 출력 공간 크기가 N = 2^n일 때 약 sqrt(N) = 2^(n/2)개의 무작위 입력을 평가하면 약 50% 확률로 충돌쌍이 발견됩니다. 따라서 n = 256비트 해시함수의 충돌 공격 복잡도는 약 2^(256/2) = 2^128회입니다.",
+        "wrong_reasons": [
+          "256비트 해시함수의 생일 공격 기대 연산 횟수는 2^(256/2) = 2^128회이므로 정답입니다.",
+          "2^64회는 128비트 해시함수(예: MD5)에 생일 공격을 수행할 때 필요한 연산량입니다.",
+          "2^255회는 전체 출력 공간의 절반을 전수 탐색하는 경우를 가정한 잘못된 값입니다.",
+          "2^256회는 역상 저항성이나 제2역상 저항성을 깨기 위한 전수 조사 수준의 복잡도입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S4-0018",
+      "major_topic": "2. 암호학",
+      "minor_topic": "해시함수",
+      "keyword_tag": "블록체인 작업증명(PoW) 난이도",
+      "difficulty": "HARD",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "작업증명(PoW) 합의 알고리즘을 사용하는 블록체인에서 블록 헤더의 SHA-256 해시값(16진수 64자리로 표현)의 앞 4자리가 모두 0(즉, '0000'으로 시작)이어야 블록 채굴이 인정되는 난이도가 설정되었다. 채굴자가 논스(Nonce)를 무작위로 변경하며 해시 연산을 반복할 때, 조건을 만족하는 블록을 찾을 때까지의 평균 기대 시도 횟수는?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "256회",
+        "65,536회",
+        "4,096회",
+        "4,294,967,296회"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "16진수 1자리는 4비트이므로 앞 4자리가 0이 되려면 상위 16비트가 0이어야 하며, 평균 기대 시도 횟수는 2^16 = 65,536회입니다.",
+        "correct_reason": "SHA-256 출력이 균등 분포를 따른다고 가정하면 16진수 1자리(4비트)가 '0'일 확률은 1/16 = 2^(-4)입니다. 앞 4자리가 모두 '0'이 될 확률은 (1/16)^4 = 1/2^16 = 1/65,536이므로, 평균 기대 시도 횟수는 2^16 = 65,536회입니다.",
+        "wrong_reasons": [
+          "256회(2^8)는 16진수 앞 2자리가 '00'으로 시작하는 조건(8비트)일 때의 기대 횟수입니다.",
+          "16진수 앞 4자리가 '0000'으로 시작하려면 16비트가 모두 0이어야 하므로 2^16 = 65,536회가 정답입니다.",
+          "4,096회(2^12)는 16진수 앞 3자리가 '000'으로 시작하는 조건(12비트)일 때의 기대 횟수입니다.",
+          "4,294,967,296회(2^32)는 16진수 앞 8자리가 '00000000'으로 시작하는 조건(32비트)일 때의 기대 횟수입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S4-0019",
+      "major_topic": "3. 최신 보안 동향",
+      "minor_topic": "보안 동향 일반",
+      "keyword_tag": "NIST 양자내성암호(PQC) 표준화",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "미국 국립표준기술연구소(NIST)의 양자내성암호(PQC) 표준화 동향에 대한 설명으로 옳지 않은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "ML-KEM(FIPS 203)은 CRYSTALS-Kyber를 기반으로 한 모듈 격자 기반 키 캡슐화 메커니즘 표준이다.",
+        "ML-DSA(FIPS 204)는 CRYSTALS-Dilithium을 기반으로 한 모듈 격자 기반 전자서명 표준이다.",
+        "SLH-DSA(FIPS 205)는 코드 기반 암호를 채택해 키 캡슐화와 전자서명을 모두 수행하는 단일 표준이다.",
+        "NIST는 격자 기반 외 대안으로 코드 기반 알고리즘인 HQC를 제4라운드에서 추가 선정하고, FN-DSA(FALCON 기반, FIPS 206) 표준화를 추진하고 있다."
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "SLH-DSA(FIPS 205)는 코드 기반이 아니라 SPHINCS+ 기반의 무상태 해시 기반 전자서명 표준입니다.",
+        "correct_reason": "2024년 8월 NIST가 발표한 FIPS 205(SLH-DSA)는 SPHINCS+를 기반으로 한 무상태 해시 기반 전자서명(Stateless Hash-Based Digital Signature) 표준입니다. 키 캡슐화 표준이 아니며 코드 기반 알고리즘도 아닙니다.",
+        "wrong_reasons": [
+          "FIPS 203(ML-KEM)은 CRYSTALS-Kyber 기반 모듈 격자 키 캡슐화 메커니즘 표준입니다.",
+          "FIPS 204(ML-DSA)는 CRYSTALS-Dilithium 기반 모듈 격자 전자서명 표준입니다.",
+          "SLH-DSA(FIPS 205)를 코드 기반 및 키 캡슐화 겸용 표준으로 설명한 선지가 옳지 않으므로 정답입니다.",
+          "NIST는 2025년 3월 제4라운드에서 코드 기반 KEM 대안으로 HQC를 선정했고, FALCON 기반 FN-DSA(FIPS 206) 표준화를 진행하고 있습니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S4-0020",
+      "major_topic": "3. 최신 보안 동향",
+      "minor_topic": "보안 동향 일반",
+      "keyword_tag": "딥페이크 AI 대응 및 C2PA 표준",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "생성형 AI 기반 딥페이크(Deepfake) 콘텐츠의 진위 판별과 악용 방지를 위한 기술·표준·제도적 대응에 대한 설명으로 옳은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "C2PA 표준은 콘텐츠 파일의 모든 픽셀을 암호화하여 권한 없는 사용자가 이미지를 아예 열람하지 못하게 막는 DRM 전용 규격이다.",
+        "비가시적 AI 워터마크는 사람의 눈에 뚜렷하게 보이는 텍스트 배너를 영상 모서리에 강제 삽입하는 방식만을 의미한다.",
+        "2026년 1월 시행된 국내 인공지능기본법은 딥페이크 생성물에 대해 어떠한 표시나 고지 의무도 부과하지 않고 자율 규제에만 맡긴다.",
+        "C2PA(Content Credentials)는 디지털 콘텐츠의 생성·편집 이력과 출처 메타데이터에 암호학적 전자서명을 결합해 위변조 여부를 검증한다."
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "C2PA는 콘텐츠의 생성·편집 이력 메타데이터에 전자서명을 결합해 출처와 진위를 검증하는 개방형 표준입니다.",
+        "correct_reason": "C2PA(Coalition for Content Provenance and Authenticity)는 이미지·영상·오디오 등에 언제, 어떤 도구로 생성·편집되었는지에 대한 메타데이터와 암호학적 전자서명(Content Credentials)을 부착해 콘텐츠 출처와 무결성을 검증할 수 있도록 하는 글로벌 표준입니다.",
+        "wrong_reasons": [
+          "C2PA는 콘텐츠 열람을 차단하는 DRM 규격이 아니라, 누구나 출처와 편집 이력을 검증할 수 있게 하는 콘텐츠 출처·진위 증명 표준입니다.",
+          "비가시적 워터마크는 사람 눈이나 귀로 식별할 수 없도록 데이터 신호에 탐지 가능한 패턴을 삽입하는 기술이며, 화면 모서리 배너는 가시적 표시 방식입니다.",
+          "2026년 1월 시행된 「인공지능 발전과 신뢰 기반 조성 등에 관한 기본법(AI 기본법)」은 생성형 AI 이용 사실 고지 의무와 함께 특히 실제와 구분하기 어려운 딥페이크 결과물에 대해 이용자가 명확히 인지할 수 있는 표시 의무를 규정하고 있습니다.",
+          "C2PA가 생성·편집 이력 메타데이터에 전자서명을 결합해 출처와 위변조 여부를 검증한다는 설명이 옳습니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    }
+  ]
+}

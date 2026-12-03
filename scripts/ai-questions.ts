@@ -68,6 +68,7 @@ const PRACTICAL_FILE_NAME = /^([a-z0-9]+)-practical-r(\d+)\.json$/;
 /** 파일 이름 접두사 → 자격증 slug */
 const FILE_PREFIX_TO_CERT: Record<string, string> = {
   eip27: "engineer-information-processing",
+  eis27: "engineer-information-security",
 };
 
 const DIFFICULTIES: QuestionDifficulty[] = ["EASY", "MEDIUM", "HARD"];

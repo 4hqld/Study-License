@@ -1,0 +1,646 @@
+{
+  "subject_number": 1,
+  "subject_name": "시스템 보안",
+  "questions": [
+    {
+      "question_id": "EIS27-R1-S1-0001",
+      "major_topic": "1. 정보 시스템의 범위 및 이해",
+      "minor_topic": "단말 및 서버 시스템",
+      "keyword_tag": "IoT 기본 계정(Default Credential)",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "가정이나 사무실에 설치되는 IP 카메라, 무선 공유기 등 IoT 단말기를 출고 시 설정된 초기 관리자 계정(Default Credential) 그대로 외부 네트워크에 연결할 때 발생하는 보안 위협 및 대응으로 가장 적절한 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "단말기 하드웨어 사양이 낮아 암호화 통신이 불가능하므로 인증 기능 자체를 비활성화한다.",
+        "공격자의 자동화된 스캔에 의해 장악되어 대규모 DDoS 봇넷에 악용될 수 있으므로 초기 비밀번호를 즉시 변경한다.",
+        "내부 사설 IP를 할당받은 장비는 외부에서 접근할 수 없으므로 기본 비밀번호를 유지해도 안전하다.",
+        "펌웨어 업데이트를 수행하면 공장 초기화 비밀번호가 자동으로 안전한 난수로 변경된다."
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "IoT 장비의 기본 계정을 방치하면 자동화된 침투를 통해 봇넷 등에 악용될 수 있으므로 초기 비밀번호 변경이 필수입니다.",
+        "correct_reason": "출고 시 설정된 기본 계정은 공개되어 있어 공격자가 자동화 도구로 대량 탐색 및 로그인을 시도할 수 있습니다. 장악된 IoT 기기는 DDoS 봇넷이나 내부망 침투 거점으로 악용되므로 설치 즉시 비밀번호를 변경하고 불필요한 원격 관리 포트를 차단해야 합니다.",
+        "wrong_reasons": [
+          "사양이 낮더라도 기본 인증을 비활성화하면 누구나 접근할 수 있어 위험이 커집니다.",
+          "기본 계정 방치 시 봇넷 악용 위험과 초기 비밀번호 변경 필요성을 정확히 설명한 선지입니다.",
+          "포트 포워딩, UPnP, 내부망 침투 등을 통해 사설 IP 장비도 공격 대상이 될 수 있습니다.",
+          "펌웨어 업데이트가 기존 관리자 비밀번호를 임의의 난수로 자동 변경해 주지는 않습니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S1-0002",
+      "major_topic": "1. 정보 시스템의 범위 및 이해",
+      "minor_topic": "단말 및 서버 시스템",
+      "keyword_tag": "클라우드 책임 공유 모델(IaaS/PaaS/SaaS)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "클라우드 서비스 모델(IaaS, PaaS, SaaS)에 따른 클라우드 서비스 제공자(CSP)와 이용자(고객) 간의 보안 책임 공유 모델(Shared Responsibility Model)에 대한 설명으로 옳지 않은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "데이터센터의 물리적 출입 통제와 하드웨어 장비 유지보수 책임은 IaaS, PaaS, SaaS 모두 CSP에 있다.",
+        "IaaS 환경에서는 이용자가 가상머신(VM) 내부의 운영체제 보안 패치와 호스트 방화벽 설정을 책임진다.",
+        "SaaS 환경에서는 이용자가 웹 애플리케이션 소스코드의 취약점을 직접 수정하고 런타임 환경을 패치해야 한다.",
+        "클라우드 내 저장되는 고객 데이터의 분류, 접근 권한 관리 및 암호화 적용 여부에 대한 책임은 기본적으로 이용자에게 있다."
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "SaaS 환경에서는 애플리케이션과 런타임 환경의 보안 패치 책임을 CSP가 담당합니다.",
+        "correct_reason": "SaaS(Software as a Service)는 완성된 소프트웨어를 서비스로 제공받는 모델이므로 애플리케이션 코드 관리, 취약점 패치, 런타임 및 인프라 보안은 CSP가 담당하고, 이용자는 계정·접근 권한 관리와 데이터 관리를 책임집니다.",
+        "wrong_reasons": [
+          "데이터센터의 물리 보안과 물리 서버·스토리지·네트워크 하드웨어 관리는 모든 서비스 모델에서 CSP의 책임입니다.",
+          "IaaS는 가상화된 인프라만 제공받으므로 게스트 OS 패치, 방화벽, 미들웨어 관리는 이용자 책임입니다.",
+          "SaaS 애플리케이션의 코드 수정 및 런타임 패치는 이용자가 아니라 CSP의 책임이므로 옳지 않은 설명입니다.",
+          "IaaS, PaaS, SaaS 전반에서 데이터 자체의 소유권과 접근 통제·분류 책임은 이용자에게 있습니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S1-0003",
+      "major_topic": "1. 정보 시스템의 범위 및 이해",
+      "minor_topic": "운영체제",
+      "keyword_tag": "Windows SAM과 NTLM 인증",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "Windows 로컬 계정의 비밀번호 해시 관리 및 NTLM 인증 구조에 대한 설명으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "로컬 계정의 비밀번호 해시는 SAM 데이터베이스에 저장되며, 운영체제 가동 중에는 커널이 잠금을 유지해 일반 파일 복사를 차단한다.",
+        "NTLM 해시는 비밀번호마다 무작위 솔트(Salt)를 결합하여 생성하므로 같은 비밀번호라도 해시값이 항상 다르다.",
+        "SAM 파일은 시스템 부팅 후 누구나 읽을 수 있도록 C:\\Windows\\Temp 경로에 평문 백업으로 보관된다.",
+        "Active Directory 도메인 계정의 비밀번호 해시는 각 클라이언트 PC의 로컬 SAM 파일에만 저장된다."
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "Windows 로컬 계정 해시는 System32\\config\\SAM에 저장되며, OS 실행 중에는 잠겨 있어 직접 복사가 차단됩니다.",
+        "correct_reason": "Windows 로컬 계정의 인증 정보는 %SystemRoot%\\System32\\config\\SAM 파일에 저장되고 SYSKEY로 추가 암호화됩니다. 시스템이 실행 중인 동안에는 커널이 이 파일을 배타적으로 잠가 일반 프로세스의 접근을 막습니다.",
+        "wrong_reasons": [
+          "SAM 데이터베이스의 저장 방식과 OS 실행 중 파일 잠금 특성을 정확히 설명한 선지입니다.",
+          "NTLM(NT 해시)은 비밀번호에 솔트를 사용하지 않는 MD4 기반 해시이므로 동일한 비밀번호는 같은 해시값을 가집니다.",
+          "SAM 파일은 %SystemRoot%\\System32\\config\\SAM에 위치하며 평문으로 보관되지 않습니다.",
+          "도메인 계정의 비밀번호 해시는 도메인 컨트롤러의 NTDS.dit 데이터베이스에 저장됩니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S1-0004",
+      "major_topic": "1. 정보 시스템의 범위 및 이해",
+      "minor_topic": "시스템 정보",
+      "keyword_tag": "/etc/shadow 필드 구조",
+      "difficulty": "MEDIUM",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음은 리눅스 시스템의 /etc/shadow 파일에 기록된 특정 계정의 한 줄이다. 이에 대한 해석으로 가장 옳은 것은? (단, 기준일 0은 1970년 1월 1일이며, 19723일은 2024년 1월 1일에 해당한다.)",
+      "context_box": null,
+      "code_block": {
+        "language": "bash",
+        "code": "devuser:$6$k9xP2mQ1$...:19723:0:90:7:14::"
+      },
+      "options": [
+        "비밀번호 해시 생성에 사용된 알고리즘은 MD5($1$)이다.",
+        "비밀번호를 변경한 후 최소 7일이 지나야 다시 비밀번호를 변경할 수 있다.",
+        "비밀번호 만료 14일 전부터 사용자에게 변경 경고 메시지가 출력된다.",
+        "비밀번호 최대 사용 기간은 90일이며, 만료 후에도 14일 동안은 계정 비활성화 전 유예 기간이 부여된다."
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "/etc/shadow의 필드는 계정명:해시:최종변경일:최소일:최대일:경고일:유예일:만료일:예약 순으로 해석합니다.",
+        "correct_reason": "콜론(:)으로 구분된 9개 필드에서 네 번째 0은 최소 변경 일수(제한 없음), 다섯 번째 90은 최대 사용 기간(90일), 여섯 번째 7은 만료 전 경고 기간(7일), 일곱 번째 14는 만료 후 계정 비활성화까지의 유예 기간(14일)을 의미합니다.",
+        "wrong_reasons": [
+          "두 번째 필드의 $6$ 접두사는 SHA-512 알고리즘을 의미하며, MD5는 $1$입니다.",
+          "네 번째 필드가 0이므로 최소 사용 기간 제한 없이 언제든 비밀번호를 변경할 수 있습니다. 7은 경고 기간입니다.",
+          "만료 전 경고 기간은 여섯 번째 필드인 7일이며, 14는 만료 후 유예 기간(Inactive)입니다.",
+          "최대 사용 기간 90일과 만료 후 유예 기간 14일을 정확히 해석한 선지입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S1-0005",
+      "major_topic": "1. 정보 시스템의 범위 및 이해",
+      "minor_topic": "운영체제",
+      "keyword_tag": "리눅스 umask 권한 계산",
+      "difficulty": "EASY",
+      "question_type": "CODE_TRACE",
+      "question_text": "리눅스 셸에서 다음과 같이 umask 값을 설정한 뒤 새 디렉터리(backup)와 일반 파일(report.txt)을 생성하였다. 생성된 backup 디렉터리와 report.txt 파일의 기본 접근 권한으로 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": "bash",
+        "code": "$ umask 027\n$ mkdir backup\n$ touch report.txt"
+      },
+      "options": [
+        "backup: drwxr-x--- (750) / report.txt: -rw-r----x (641)",
+        "backup: drwxr-x--- (750) / report.txt: -rw-r----- (640)",
+        "backup: drwxr-x--x (751) / report.txt: -rw-r--r-- (644)",
+        "backup: drwx--x--- (710) / report.txt: -rw-r----- (640)"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "umask 027 적용 시 디렉터리는 777 & ~027 = 750, 일반 파일은 666 & ~027 = 640 권한을 가집니다.",
+        "correct_reason": "리눅스에서 새로 생성되는 디렉터리의 기본 최대 권한은 777, 일반 파일은 666입니다. umask 027(000 010 111)의 비트를 반전(111 101 000 = 750)하여 비트 AND 연산을 수행하면, 디렉터리는 777 & 750 = 750(drwxr-x---), 일반 파일은 666 & 750 = 640(-rw-r-----)이 됩니다.",
+        "wrong_reasons": [
+          "일반 파일은 기본 최대 권한 666에 실행 비트(x)가 없으므로 기타 사용자(others) 권한이 1(x)이 될 수 없습니다.",
+          "디렉터리 750(drwxr-x---)과 일반 파일 640(-rw-r-----)을 정확히 계산한 선지입니다.",
+          "umask 027은 기타 사용자의 모든 권한(7)을 제거하므로 끝자리가 1이나 4가 될 수 없습니다.",
+          "그룹 권한 마스크가 2(쓰기 제거)이므로 디렉터리 그룹 권한은 r-x(5)가 됩니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S1-0006",
+      "major_topic": "1. 정보 시스템의 범위 및 이해",
+      "minor_topic": "운영체제",
+      "keyword_tag": "Sticky Bit 특수 권한",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "리눅스 시스템의 /tmp 디렉터리에 drwxrwxrwt (1777) 권한이 설정되어 있다. 이때 적용된 특수 권한 Sticky Bit의 동작 방식으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "해당 디렉터리 내의 실행 파일을 실행할 때 항상 디렉터리 소유자의 권한으로 실행된다.",
+        "디렉터리 내에 새로 생성되는 모든 파일의 소유 그룹이 디렉터리의 소유 그룹으로 자동 상속된다.",
+        "누구나 파일을 생성할 수 있지만, 생성된 파일을 삭제하거나 이름을 변경하는 행위는 파일 소유자, 디렉터리 소유자, root만 가능하다.",
+        "일반 사용자가 해당 디렉터리의 내용을 조회(ls)할 수 없도록 디렉터리 목록 출력을 차단한다."
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "Sticky Bit가 설정된 공용 디렉터리에서는 소유자, 디렉터리 소유자, root만 파일을 삭제하거나 이름을 바꿀 수 있습니다.",
+        "correct_reason": "Sticky Bit(8진수 1000)는 /tmp처럼 모든 사용자에게 쓰기 권한이 열린 공용 디렉터리에서 타인이 만든 파일을 임의로 삭제하거나 이름을 변경하지 못하도록 보호하는 특수 권한입니다.",
+        "wrong_reasons": [
+          "실행 시 파일 소유자 권한으로 동작하는 것은 SetUID(4000)에 대한 설명입니다.",
+          "디렉터리 내 새 파일의 그룹을 디렉터리 그룹으로 상속하는 것은 디렉터리에 설정된 SetGID(2000)입니다.",
+          "Sticky Bit의 파일 삭제 및 이름 변경 제한 기능을 정확히 설명한 선지입니다.",
+          "디렉터리 목록 조회를 막으려면 읽기 권한(r)을 제거해야 하며, Sticky Bit와는 무관합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S1-0007",
+      "major_topic": "1. 정보 시스템의 범위 및 이해",
+      "minor_topic": "시스템 정보",
+      "keyword_tag": "리눅스 로그인 로그(wtmp/btmp/lastlog)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "리눅스 시스템에서 침해사고 분석을 위해 사용자 로그인 이력을 점검하려 할 때, 로그 파일의 용도와 확인 명령어의 연결이 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "/var/log/btmp — 실패한 로그인 시도 이력 기록 — lastb",
+        "/var/log/wtmp — 현재 로그인 중인 사용자 정보만 기록 — who",
+        "/var/run/utmp — 모든 사용자의 전체 로그인·로그아웃 누적 이력 기록 — last",
+        "/var/log/lastlog — 실패한 sudo 명령 실행 이력 기록 — lastlog"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "btmp는 로그인 실패 기록(lastb), wtmp는 성공 로그인·재부팅 이력(last), utmp는 현재 로그인 상태(who), lastlog는 계정별 마지막 로그인 시간(lastlog)을 저장합니다.",
+        "correct_reason": "/var/log/btmp 파일은 잘못된 비밀번호 입력 등으로 실패한 로그인 시도 이력을 바이너리 형태로 저장하며, lastb 명령어로 조회할 수 있습니다.",
+        "wrong_reasons": [
+          "btmp 파일의 용도와 확인 명령어(lastb)가 정확히 연결되어 있습니다.",
+          "wtmp는 과거부터의 로그인·로그아웃 및 시스템 재부팅 이력을 누적 저장하며 last 명령어로 확인합니다.",
+          "utmp는 현재 시스템에 로그인해 있는 사용자 상태만 유지하며 who 또는 w 명령어로 확인합니다.",
+          "lastlog는 각 계정의 가장 최근 로그인 시각과 접속 호스트 정보를 저장하며, sudo 이력은 주로 /var/log/secure 또는 /var/log/auth.log에 기록됩니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S1-0008",
+      "major_topic": "1. 정보 시스템의 범위 및 이해",
+      "minor_topic": "시스템 정보",
+      "keyword_tag": "Windows 보안 이벤트 로그 ID",
+      "difficulty": "MEDIUM",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "보안 관제 담당자가 Windows Server의 이벤트 뷰어 '보안(Security)' 로그에서 외부 공격자의 원격 데스크톱(RDP) 무차별 대입(Brute Force) 공격 시도를 탐지하려 한다. 짧은 시간 내 대량 발생 여부를 우선 확인해야 할 이벤트 ID는?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "4624",
+        "4672",
+        "4720",
+        "4625"
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "Windows 보안 이벤트 로그에서 로그인 실패는 이벤트 ID 4625로 기록됩니다.",
+        "correct_reason": "무차별 대입 공격이 발생하면 잘못된 자격 증명으로 인한 인증 실패가 반복되므로, 계정 로그온 실패를 나타내는 이벤트 ID 4625가 짧은 시간에 다수 기록됩니다.",
+        "wrong_reasons": [
+          "4624는 계정이 정상적으로 로그온에 성공했을 때 기록되는 이벤트 ID입니다.",
+          "4672는 관리자 등 특수 권한이 새 로그온 세션에 할당될 때 기록되는 이벤트 ID입니다.",
+          "4720은 새로운 사용자 계정이 생성될 때 기록되는 이벤트 ID입니다.",
+          "4625는 로그온 실패 이벤트 ID로, 무차별 대입 공격 탐지의 핵심 지표입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S1-0009",
+      "major_topic": "1. 정보 시스템의 범위 및 이해",
+      "minor_topic": "시스템 정보",
+      "keyword_tag": "클라우드 IMDSv2와 SSRF 방어",
+      "difficulty": "HARD",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "클라우드 가상머신(VM) 내부에서 실행 중인 웹 애플리케이션에 SSRF(Server-Side Request Forgery) 취약점이 존재해, 공격자가 인스턴스 메타데이터 주소(169.254.169.254)에 접근해 임시 IAM 자격 증명을 탈취할 위험이 있다. 이를 방어하기 위해 IMDSv2(Instance Metadata Service Version 2)를 강제 적용할 때의 보안 메커니즘으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "메타데이터 서비스의 IP 주소를 매시간 동적으로 변경해 공격자가 주소를 예측하지 못하게 한다.",
+        "PUT 요청으로 세션 토큰을 먼저 발급받고, 이후 메타데이터 조회 요청 헤더에 해당 토큰을 포함해야 응답하도록 강제한다.",
+        "169.254.169.254로의 모든 아웃바운드 트래픽을 보안 그룹에서 영구 차단하여 애플리케이션의 역할 사용을 중단한다.",
+        "메타데이터 응답을 Base64로 인코딩해 전송함으로써 SSRF 응답 파싱을 불가능하게 만든다."
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "IMDSv2는 PUT 요청으로 세션 토큰을 발급받아 커스텀 헤더에 실어 보내야만 메타데이터를 조회할 수 있도록 하여 단순 GET 기반 SSRF를 방어합니다.",
+        "correct_reason": "IMDSv1은 단순 HTTP GET 요청만으로 자격 증명을 반환해 SSRF에 취약했습니다. IMDSv2는 세션 기반 인증을 도입하여 PUT 메서드와 TTL 헤더로 토큰을 발급받고, 이후 GET 요청 시 커스텀 헤더(X-aws-ec2-metadata-token)를 요구하며, IP 패킷 홉 제한(기본 1)까지 적용해 SSRF 및 오픈 프록시 악용을 완화합니다.",
+        "wrong_reasons": [
+          "링크-로컬 주소인 169.254.169.254는 표준 주소로 고정되어 있으며 동적으로 변경되지 않습니다.",
+          "IMDSv2의 세션 토큰 발급(PUT) 및 커스텀 헤더 전달 방식을 정확히 설명한 선지입니다.",
+          "메타데이터 접근을 완전히 차단하면 인스턴스에 부여된 IAM 역할 기반의 정상적인 API 호출도 불가능해집니다.",
+          "Base64는 인코딩일 뿐 보안 통제가 아니며, IMDSv2의 방어 메커니즘이 아닙니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S1-0010",
+      "major_topic": "1. 정보 시스템의 범위 및 이해",
+      "minor_topic": "시스템 정보",
+      "keyword_tag": "클라우드 감사 로그 무결성 및 중앙 집중 관리",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "클라우드 환경에서 API 호출 및 자원 변경 이력을 기록하는 감사 로그(Audit Log)의 안전한 운영 및 관리 방안으로 옳지 않은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "특정 리전만 사용할 계획이더라도 미사용 리전을 악용한 자원 생성을 탐지하기 위해 모든 리전에서 감사 로그를 활성화한다.",
+        "감사 로그 파일이 생성된 후 변조되지 않았는지 검증할 수 있도록 로그 파일 무결성 검증(해시 다이제스트) 기능을 활성화한다.",
+        "로그 조회 속도를 높이기 위해 감사 로그를 운영용 웹 서버 인스턴스의 로컬 디스크에만 저장하고 스토리지 백업은 생략한다.",
+        "침해사고 발생 시 공격자가 로그를 삭제하지 못하도록 별도의 보안 전용 계정으로 로그를 중앙 집중 전송하고 변경 불가(WORM) 정책을 적용한다."
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "클라우드 감사 로그는 휘발성 인스턴스 내부가 아닌 별도 보안 계정의 중앙 스토리지에 무결성 검증 및 삭제 방지 정책과 함께 보관해야 합니다.",
+        "correct_reason": "인스턴스가 삭제되거나 공격자에게 장악되면 로컬 디스크의 로그는 유실되거나 위변조될 수 있습니다. 클라우드 감사 로그는 중앙 집중식 오브젝트 스토리지에 저장하고, 별도 계정 격리 및 객체 잠금(WORM)으로 보호해야 합니다.",
+        "wrong_reasons": [
+          "공격자가 감시를 피하기 위해 미사용 리전에 자원을 생성하는 경우가 많으므로 전 리전 로깅 활성화가 필수입니다.",
+          "다이제스트 파일을 이용한 무결성 검증은 감사 로그의 신뢰성과 법적 증거 능력 확보에 중요합니다.",
+          "운영 인스턴스 로컬에만 로그를 저장하면 장애나 침해 시 로그가 소실·삭제될 수 있어 옳지 않습니다.",
+          "별도 보안 계정 이관과 WORM 정책은 관리자 계정 탈취 시에도 로그 삭제를 막는 핵심 대책입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S1-0011",
+      "major_topic": "2. 시스템 보안위협 및 공격기법",
+      "minor_topic": "시스템 보안위협",
+      "keyword_tag": "컨테이너 특권 모드와 docker.sock 마운트 위협",
+      "difficulty": "HARD",
+      "question_type": "CODE_TRACE",
+      "question_text": "운영 환경에서 다음과 같은 명령어로 컨테이너를 실행하였다. 이 구성에서 발생할 수 있는 가장 심각한 보안 위협과 적절한 대응 방안은?",
+      "context_box": null,
+      "code_block": {
+        "language": "bash",
+        "code": "docker run -d --privileged -v /var/run/docker.sock:/var/run/docker.sock app-image"
+      },
+      "options": [
+        "컨테이너 내부에서 호스트의 모든 장치 접근 및 도커 데몬 제어가 가능해져 호스트 탈출(Container Escape)로 이어질 수 있으므로, --privileged 제거 및 소켓 마운트를 금지한다.",
+        "컨테이너의 메모리 사용량이 무제한으로 증가하는 문제만 발생하므로 --memory 옵션만 추가하면 소켓 마운트는 안전하다.",
+        "호스트의 /var/run/docker.sock 파일은 읽기 전용으로만 동작하므로 컨테이너가 호스트의 다른 컨테이너를 생성하거나 조작할 수 없다.",
+        "--privileged 옵션은 컨테이너 내부 네트워크 속도만 높이는 성능 옵션이므로 보안 위협과는 무관하다."
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "--privileged 옵션과 /var/run/docker.sock 마운트는 컨테이너가 호스트 루트 권한과 도커 데몬 제어권을 갖게 해 호스트 장악 위험을 초래합니다.",
+        "correct_reason": "--privileged 옵션은 컨테이너에 호스트의 거의 모든 커널 Capability와 장치 접근 권한을 부여해 격리를 약화시킵니다. 또한 /var/run/docker.sock을 마운트하면 컨테이너 내부에서 호스트 도커 데몬에 직접 명령을 내려 호스트 루트 파일시스템을 마운트한 새 컨테이너를 띄우는 등 호스트 전체를 장악할 수 있습니다.",
+        "wrong_reasons": [
+          "특권 모드와 도커 소켓 마운트의 호스트 탈출 위험 및 제거 대책을 정확히 설명한 선지입니다.",
+          "메모리 제한을 걸더라도 커널 권한 상승과 도커 데몬 API 제어 위험은 그대로 남습니다.",
+          "docker.sock에 접근 가능하면 도커 데몬을 통해 새로운 특권 컨테이너 생성, 기존 컨테이너 조작 등이 모두 가능합니다.",
+          "--privileged는 성능 옵션이 아니라 커널 보안 격리(Capabilities, cgroup 등)를 해제하는 고위험 권한 옵션입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S1-0012",
+      "major_topic": "2. 시스템 보안위협 및 공격기법",
+      "minor_topic": "시스템 보안위협",
+      "keyword_tag": "클라우드 IAM 최소 권한 원칙",
+      "difficulty": "MEDIUM",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "신규 배치 프로그램용 클라우드 서비스 계정에 아래와 같은 IAM 정책이 적용되어 있다. 감사 결과 '과도한 권한 부여' 취약점으로 지적되었을 때, 최소 권한 원칙(Least Privilege)에 부합하는 개선 방안으로 가장 적절한 것은?",
+      "context_box": "{\n  \"Effect\": \"Allow\",\n  \"Action\": \"*\",\n  \"Resource\": \"*\"\n}",
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "Action은 \"*\"로 유지하되, 서비스 계정의 비밀번호 길이만 20자 이상으로 강화한다.",
+        "Resource는 \"*\"로 두어 향후 다른 서비스가 추가될 때 정책 수정 없이 자동으로 접근되도록 유지한다.",
+        "기존 정책은 그대로 두고, 동일 계정에 모든 작업을 거부하는 Deny 정책을 추가로 연결한다.",
+        "배치 작업이 실제로 수행하는 특정 API 행위(Action)와 대상 버킷·테이블 ARN(Resource)만 명시적으로 허용하도록 정책을 세분화한다."
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "최소 권한 원칙에 따라 와일드카드(*)를 제거하고 필요한 Action과 Resource만 명시적으로 허용해야 합니다.",
+        "correct_reason": "Action과 Resource가 모두 \"*\"인 정책은 사실상 관리자 전체 권한을 부여한 것과 같아, 해당 서비스 계정의 자격 증명이 유출되면 클라우드 환경 전체가 침해될 수 있습니다. 실제 업무에 필요한 최소한의 API와 특정 리소스 경로만 지정해야 합니다.",
+        "wrong_reasons": [
+          "비밀번호를 강화해도 프로그램 코드나 키 유출 시 과도한 권한으로 인한 피해 범위를 줄일 수 없습니다.",
+          "편의성을 이유로 리소스를 전체 허용하면 횡적 이동(Lateral Movement)과 대량 데이터 유출 위험이 커집니다.",
+          "모든 작업을 Deny하면 배치 프로그램 자체가 정상 동작할 수 없게 됩니다.",
+          "필요한 Action과 Resource만 구체적으로 제한하는 것이 최소 권한 원칙에 부합합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S1-0013",
+      "major_topic": "2. 시스템 보안위협 및 공격기법",
+      "minor_topic": "시스템 공격기법",
+      "keyword_tag": "사회공학적 공격(스피어 피싱/프리텍스팅)",
+      "difficulty": "EASY",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "공격자가 특정 기업의 재무팀 직원 정보를 사전에 수집한 뒤, 대표이사의 이메일 주소와 유사한 도메인을 이용해 '긴급 인수합병 계약금 송금 요청'이라는 제목의 맞춤형 메일을 보내 송금을 유도하였다. 이와 같은 표적형 사회공학 공격 기법은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "워터링 홀(Watering Hole)",
+        "덤스터 다이빙(Dumpster Diving)",
+        "스피어 피싱(Spear Phishing)",
+        "숄더 서핑(Shoulder Surfing)"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "특정 개인이나 조직을 표적으로 사전에 수집한 정보를 바탕으로 맞춤형 위장 이메일을 보내는 기법은 스피어 피싱입니다.",
+        "correct_reason": "스피어 피싱(Spear Phishing)은 불특정 다수를 노리는 일반 피싱과 달리, 특정 표적(임직원, 재무 담당자 등)의 업무 문맥과 직책 정보를 악용해 정교하게 위장한 이메일로 악성 행위나 송금(BEC)을 유도합니다.",
+        "wrong_reasons": [
+          "워터링 홀은 표적이 자주 방문하는 웹사이트를 미리 감염시켜 접속 시 악성코드에 감염되게 하는 기법입니다.",
+          "덤스터 다이빙은 조직의 쓰레기통이나 폐기 문서에서 민감한 정보를 찾아내는 물리적 사회공학 기법입니다.",
+          "특정 대상을 겨냥한 맞춤형 이메일 공격인 스피어 피싱이 정답입니다.",
+          "숄더 서핑은 사용자의 어깨 너머로 화면이나 키보드 입력을 몰래 훔쳐보는 기법입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S1-0014",
+      "major_topic": "2. 시스템 보안위협 및 공격기법",
+      "minor_topic": "시스템 공격기법",
+      "keyword_tag": "APT(지능형 지속 위협) 공격 단계",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "APT(Advanced Persistent Threat, 지능형 지속 위협) 공격의 일반적인 수행 단계 중, 초기 침투에 성공한 공격자가 목표 데이터나 핵심 서버에 접근하기 위해 내부 네트워크를 정찰하고 다른 시스템으로 이동하며 권한을 확장해 나가는 단계는?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "외부 정찰 및 무기화(Reconnaissance & Weaponization)",
+        "내부 탐색 및 측면 이동(Internal Discovery & Lateral Movement)",
+        "데이터 유출 및 흔적 삭제(Exfiltration & Covering Tracks)",
+        "서비스 거부 유발(Denial of Service)"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "초기 침투 이후 내부망을 탐색하고 다른 호스트로 이동해 권한을 높여 가는 과정은 내부 탐색 및 측면 이동 단계입니다.",
+        "correct_reason": "APT 공격은 주로 '정찰·침투(Infiltration) -> 내부 탐색·권한 상승 및 측면 이동(Lateral Movement) -> 데이터 수집 및 유출(Exfiltration)' 흐름으로 장기간 은밀하게 진행됩니다. 목표 시스템에 도달하기 위해 내부 망을 가로질러 이동하는 단계가 측면 이동입니다.",
+        "wrong_reasons": [
+          "외부 정찰 및 무기화는 초기 침투 이전에 공개 정보를 수집하고 악성 문서를 제작하는 준비 단계입니다.",
+          "내부 탐색 및 측면 이동 단계에 대한 설명으로 가장 정확합니다.",
+          "데이터 유출 및 흔적 삭제는 목표 자산을 탈취한 뒤 공격을 마무리하는 최종 단계입니다.",
+          "APT는 장기간 은밀하게 정보를 탈취하는 것이 목적이며, 가시적인 서비스 거부 유발은 일반적 목표가 아닙니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S1-0015",
+      "major_topic": "2. 시스템 보안위협 및 공격기법",
+      "minor_topic": "시스템 공격기법",
+      "keyword_tag": "버퍼 오버플로 메모리 보호 기법",
+      "difficulty": "HARD",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 C 코드는 입력 길이 검증 없이 문자열을 복사하여 스택 버퍼 오버플로 취약점이 존재한다. 이를 완화하기 위한 컴파일러 및 운영체제 메모리 보호 기법의 설명으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": "c",
+        "code": "#include <stdio.h>\n#include <string.h>\n\nvoid copy_input(const char *src) {\n    char buf[32];\n    strcpy(buf, src);\n}"
+      },
+      "options": [
+        "스택 카나리(Stack Canary)는 버퍼와 반환 주소(RET) 사이에 임의의 값을 배치하고 함수 반환 직전에 변조 여부를 검사하여 제어 흐름 탈취를 탐지한다.",
+        "DEP/NX(Data Execution Prevention)는 스택과 힙 영역의 주소를 실행 시마다 무작위로 배치하여 공격자의 주소 예측을 어렵게 한다.",
+        "ASLR(Address Space Layout Randomization)은 스택 영역에 쓰기 권한을 부여하되 실행 권한을 제거해 셸코드 실행을 막는다.",
+        "스택 카나리를 활성화하면 strcpy 함수가 자동으로 입력 길이를 32바이트로 잘라주므로 시큐어 코딩이 필요 없다."
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "스택 카나리는 반환 주소 앞의 카나리 값 변조 여부를 확인하고, DEP/NX는 데이터 영역 실행 차단, ASLR은 메모리 주소 무작위화를 수행합니다.",
+        "correct_reason": "스택 카나리(StackGuard 등)는 지역 변수 버퍼와 저장된 프레임 포인터/반환 주소 사이에 검증용 값(카나리)을 삽입하여, 버퍼 오버플로로 반환 주소가 덮여 쓰이기 전에 카나리가 손상되었는지 확인해 프로그램을 즉시 종료시킵니다.",
+        "wrong_reasons": [
+          "스택 카나리의 동작 원리와 목적을 정확히 설명한 선지입니다.",
+          "메모리 주소를 실행 시마다 무작위 배치하는 기법은 DEP/NX가 아니라 ASLR입니다.",
+          "데이터 영역(스택, 힙)의 실행 권한을 제거해 코드 실행을 막는 기법은 ASLR이 아니라 DEP/NX입니다.",
+          "스택 카나리는 오버플로 발생 시 탐지하여 종료할 뿐 입력 길이를 잘라주지 않으며, strncpy/snprintf 등 안전한 함수 사용이 근본 대책입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S1-0016",
+      "major_topic": "2. 시스템 보안위협 및 공격기법",
+      "minor_topic": "시스템 공격기법",
+      "keyword_tag": "TOCTOU 레이스 컨디션",
+      "difficulty": "MEDIUM",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 C 코드 조각에서 발생할 수 있는 보안 취약점과 이를 해결하기 위한 근본적인 대응 방안으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": "c",
+        "code": "if (access(path, W_OK) == 0) {\n    FILE *fp = fopen(path, \"w\");\n    /* 파일 기록 처리 */\n}"
+      },
+      "options": [
+        "정수 오버플로(Integer Overflow) — 부호 없는 정수형(unsigned int)으로 형변환한다.",
+        "포맷 스트링(Format String) — fprintf 함수 대신 printf 함수를 사용한다.",
+        "힙 스프레이(Heap Spray) — 동적 메모리 할당 후 즉시 free()를 호출한다.",
+        "레이스 컨디션(TOCTOU) — 검사 시점과 사용 시점 사이의 시간차를 없애기 위해 파일을 먼저 연 뒤 파일 디스크립터(fstat 등) 기반으로 검증한다."
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "access() 검사 후 fopen() 호출 사이의 시간차(TOCTOU)를 노리는 레이스 컨디션은 원자적 파일 열기와 파일 디스크립터 검증으로 대응합니다.",
+        "correct_reason": "access()로 쓰기 권한을 확인한 뒤 fopen()으로 파일을 여는 짧은 틈을 이용해 공격자가 심볼릭 링크 등으로 대상 파일을 바꿔치기할 수 있습니다(TOCTOU: Time-of-Check to Time-of-Use). open()에 O_CREAT | O_EXCL, O_NOFOLLOW 옵션을 사용하거나 열린 파일 디스크립터에 fstat()을 수행해 원자적으로 처리해야 합니다.",
+        "wrong_reasons": [
+          "제시된 코드는 정수 연산이 아니라 파일 접근 검사(access)와 열기(fopen)의 분리에서 비롯된 문제입니다.",
+          "포맷 스트링 취약점은 사용자 입력을 서식 문자열 인자로 직접 전달할 때 발생합니다.",
+          "힙 스프레이는 힙 영역에 특정 데이터를 대량 배치하는 기법으로 이 코드와 무관합니다.",
+          "TOCTOU 레이스 컨디션의 원인과 파일 디스크립터 기반 원자적 검증 대책을 정확히 연결한 선지입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S1-0017",
+      "major_topic": "3. 시스템 보안위협 및 공격에 대한 예방과 대응",
+      "minor_topic": "시스템 분석 도구",
+      "keyword_tag": "Nmap 스캔 옵션(-sS/-sV/-O/-Pn)",
+      "difficulty": "MEDIUM",
+      "question_type": "CODE_TRACE",
+      "question_text": "보안 점검자가 내부 서버 대역의 열린 포트와 서비스 버전을 확인하기 위해 다음과 같이 Nmap 명령어를 실행하였다. 사용된 옵션에 대한 설명으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": "bash",
+        "code": "nmap -sS -sV -Pn -p 22,80,443 192.168.10.0/24"
+      },
+      "options": [
+        "-sS는 TCP 3-Way Handshake를 끝까지 완료하는 Full Connect 스캔을 수행한다.",
+        "-sS는 TCP SYN 하프오픈 스캔을, -sV는 열린 포트에서 동작 중인 서비스 및 버전 탐지를, -Pn은 사전 Ping(호스트 탐색) 생략을 의미한다.",
+        "-Pn은 운영체제 핑거프린팅(OS Detection)을 수행하는 옵션이다.",
+        "-sV는 UDP 포트의 상태만 선별적으로 스캔하는 옵션이다."
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "Nmap에서 -sS는 SYN 스캔, -sV는 서비스 버전 탐지, -Pn은 호스트 생존 확인(Ping) 생략 옵션입니다.",
+        "correct_reason": "-sS(TCP SYN Scan)는 SYN 패킷만 보내고 응답(SYN/ACK 또는 RST)을 확인한 뒤 연결을 완료하지 않아 스텔스 스캔이라고도 합니다. -sV는 배너 및 프로토콜 응답을 분석해 서비스 버전을 식별하며, -Pn은 방화벽이 ICMP Ping을 차단해 호스트가 다운된 것으로 오인하는 것을 막기 위해 호스트 디스커버리를 생략합니다.",
+        "wrong_reasons": [
+          "TCP 3-Way Handshake를 끝까지 완료하는 것은 -sT(TCP Connect Scan)입니다.",
+          "-sS, -sV, -Pn 세 옵션의 역할을 모두 정확하게 설명한 선지입니다.",
+          "운영체제 종류를 탐지하는 OS 핑거프린팅 옵션은 -O입니다.",
+          "UDP 포트 스캔 옵션은 -sU이며, -sV는 서비스 버전 탐지입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S1-0018",
+      "major_topic": "3. 시스템 보안위협 및 공격에 대한 예방과 대응",
+      "minor_topic": "시스템 분석 도구",
+      "keyword_tag": "컨테이너·클라우드 분석 도구(Trivy/ScoutSuite)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "클라우드 네이티브 환경의 취약점 점검에 활용되는 오픈소스 도구 Trivy와 ScoutSuite의 주요 용도를 가장 바르게 비교한 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "Trivy는 네트워크 패킷을 실시간 캡처해 복호화하고, ScoutSuite는 C 언어 소스코드를 컴파일한다.",
+        "Trivy는 방화벽 정책을 자동 차단하는 IPS 솔루션이고, ScoutSuite는 악성코드 정적 분석용 디버거다.",
+        "Trivy는 컨테이너 이미지·파일시스템·IaC의 패키지 취약점(CVE) 및 설정 오류를 스캔하고, ScoutSuite는 멀티 클라우드 계정의 API를 조회해 IAM·스토리지 등의 구성 오류(CSPM)를 감사한다.",
+        "Trivy는 Windows 레지스트리 백업 전용 도구이며, ScoutSuite는 리눅스 커널 패치 자동 적용 도구다."
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "Trivy는 컨테이너 이미지와 IaC 등의 취약점 스캐너이고, ScoutSuite는 멀티 클라우드 환경의 보안 구성 감사 도구입니다.",
+        "correct_reason": "Trivy는 컨테이너 이미지, 파일시스템, Git 저장소, IaC(Terraform 등)에 포함된 OS 패키지 및 라이브러리 CVE 취약점과 시크릿 노출을 탐지합니다. ScoutSuite는 AWS, Azure, GCP 등 클라우드 제공자 API를 통해 IAM 과도한 권한, 공개 버킷, 보안 그룹 개방 등 구성 오류를 점검하는 멀티 클라우드 감사 도구입니다.",
+        "wrong_reasons": [
+          "패킷 캡처 도구는 Wireshark/tcpdump 등이며, Trivy와 ScoutSuite의 역할과 다릅니다.",
+          "두 도구 모두 실시간 차단(IPS)이나 디버거가 아니라 사전 점검·감사 용도의 분석 도구입니다.",
+          "Trivy(컨테이너·IaC 취약점 스캔)와 ScoutSuite(클라우드 구성 감사)의 용도를 정확히 비교한 선지입니다.",
+          "두 도구 모두 레지스트리 백업이나 커널 자동 패치 도구가 아닙니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S1-0019",
+      "major_topic": "3. 시스템 보안위협 및 공격에 대한 예방과 대응",
+      "minor_topic": "시스템 보안 솔루션",
+      "keyword_tag": "EDR(Endpoint Detection and Response)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "단말 보안 솔루션인 EDR(Endpoint Detection and Response)의 특징 및 활용 방안에 대한 설명으로 옳지 않은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "알려진 악성코드의 해시값이나 파일 시그니처만 비교하여 일치하는 파일이 없으면 모든 위협을 안전한 것으로 간주한다.",
+        "프로세스 실행, 레지스트리 변경, 네트워크 연결 등 단말의 행위(Telemetry)를 지속적으로 수집·분석한다.",
+        "파일리스(Fileless) 악성코드나 변종 랜섬웨어처럼 기존 백신으로 탐지하기 어려운 이상 행위를 식별할 수 있다.",
+        "침해 징후가 확인되면 관리자 콘솔에서 해당 단말을 네트워크로부터 즉시 격리하거나 악성 프로세스를 종료해 확산을 차단한다."
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "EDR은 단순 시그니처 비교에 의존하지 않고 단말의 행위 텔레메트리를 수집해 변종·파일리스 위협을 탐지하고 격리·대응합니다.",
+        "correct_reason": "파일 해시나 시그니처 일치 여부만으로 차단하는 것은 전통적인 시그니처 기반 안티바이러스(AV)의 방식입니다. EDR은 알려지지 않은 위협과 침해 후 행위까지 가시성을 확보하고 신속하게 대응하기 위해 행위 기반 모니터링과 텔레메트리 분석을 수행합니다.",
+        "wrong_reasons": [
+          "시그니처만 비교하고 일치하지 않으면 안전하다고 간주하는 것은 기존 AV의 한계이며 EDR의 특징이 아니므로 옳지 않습니다.",
+          "단말의 프로세스·레지스트리·네트워크 텔레메트리를 지속 수집해 위협 헌팅과 사후 추적을 지원합니다.",
+          "메모리 상에서 동작하는 파일리스 공격이나 신·변종 위협 탐지에 강점이 있습니다.",
+          "단말 네트워크 격리, 프로세스 강제 종료 등 즉각적인 대응(Response) 기능을 제공합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S1-0020",
+      "major_topic": "3. 시스템 보안위협 및 공격에 대한 예방과 대응",
+      "minor_topic": "시스템보안 대응기술",
+      "keyword_tag": "리눅스 PAM 계정 잠금 정책(pam_faillock)",
+      "difficulty": "HARD",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음은 리눅스 시스템의 PAM(Pluggable Authentication Modules) 인증 설정 일부이다. 이 설정이 적용된 시스템의 계정 잠금 정책에 대한 해석으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": "bash",
+        "code": "auth required pam_faillock.so preauth silent deny=5 unlock_time=600\nauth [default=die] pam_faillock.so authfail deny=5 unlock_time=600"
+      },
+      "options": [
+        "인증에 5회 연속 실패하면 해당 계정은 관리자가 수동으로 해제할 때까지 영구 잠금 상태가 된다.",
+        "일반 사용자 계정이 인증에 5회 연속 실패하면 600초(10분) 동안 계정이 잠기며, even_deny_root 옵션이 없으므로 root 계정은 잠금 대상에서 제외된다.",
+        "unlock_time=600은 비밀번호 최소 사용 기간이 600일임을 의미한다.",
+        "silent 옵션은 인증 실패 횟수를 로그 파일에 전혀 기록하지 않도록 비활성화하는 옵션이다."
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "pam_faillock.so에서 deny=5는 5회 실패 시 잠금, unlock_time=600은 600초(10분) 후 자동 해제를 의미하며 even_deny_root가 없으면 root는 제외됩니다.",
+        "correct_reason": "pam_faillock.so 모듈에서 deny=5는 연속 인증 실패 허용 횟수(5회)를 지정하고, unlock_time=600은 잠금 후 600초(10분)가 지나면 자동으로 잠금을 해제함을 뜻합니다. 또한 root 계정까지 잠그려면 even_deny_root 옵션을 명시해야 하므로, 제시된 설정에서는 일반 계정만 잠깁니다.",
+        "wrong_reasons": [
+          "unlock_time=0으로 설정하면 영구 잠금이 되지만, 여기서는 600초로 지정되어 10분 후 자동 해제됩니다.",
+          "연속 실패 횟수(5회), 잠금 시간(600초), root 계정 제외(even_deny_root 미지정)를 모두 정확히 해석한 선지입니다.",
+          "unlock_time은 일(day) 단위가 아니라 계정 잠금이 유지되는 초(second) 단위입니다.",
+          "silent 옵션은 preauth 단계에서 계정이 잠겨 있을 때 사용자 화면에 안내 메시지를 출력하지 않도록 하는 옵션이며, 로그 기록을 끄는 기능이 아닙니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    }
+  ]
+}

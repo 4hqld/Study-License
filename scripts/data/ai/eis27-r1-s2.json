@@ -1,0 +1,586 @@
+{
+  "subject_number": 2,
+  "subject_name": "네트워크 보안",
+  "questions": [
+    {
+      "question_id": "EIS27-R1-S2-0001",
+      "major_topic": "1. 네트워크 일반",
+      "minor_topic": "네트워크 개념 이해",
+      "keyword_tag": "TCP 3-way handshake 순서번호",
+      "difficulty": "MEDIUM",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "클라이언트가 서버의 443 포트로 TCP 연결을 시작한다. 1단계에서 클라이언트가 보낸 SYN 세그먼트의 순서번호(Seq)가 1000이었고, 2단계에서 서버가 보낸 SYN+ACK 세그먼트의 Seq는 3000, 확인응답번호(Ack)는 1001이었다. 3단계에서 클라이언트가 보내는 ACK 세그먼트의 Seq와 Ack 값으로 옳은 것은? (단, 연결 수립 중 별도의 응용 데이터 전송은 없다.)",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "Seq=1000, Ack=3000",
+        "Seq=1001, Ack=3000",
+        "Seq=1001, Ack=3001",
+        "Seq=1002, Ack=3001"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "SYN 플래그는 순서번호를 1 소비하므로 3단계 ACK 세그먼트는 Seq=1001, Ack=3001이 됩니다.",
+        "correct_reason": "TCP에서 SYN과 FIN 플래그는 각각 순서번호 1을 차지합니다. 클라이언트의 초기 SYN(Seq=1000)에 대해 서버는 Ack=1001로 응답했고, 서버의 SYN(Seq=3000)에 대해 클라이언트는 다음 기대 번호인 Ack=3001을 보냅니다. 클라이언트의 다음 순서번호는 서버가 확인응답한 1001이 됩니다.",
+        "wrong_reasons": [
+          "SYN 플래그가 순서번호를 1씩 증가시키므로 Seq는 1001, Ack는 3001이어야 합니다.",
+          "서버의 SYN(Seq=3000)을 확인응답하려면 Ack는 3000이 아니라 3001이어야 합니다.",
+          "SYN 플래그의 순서번호 증가 규칙에 따라 Seq=1001, Ack=3001이 정답입니다.",
+          "3단계의 순수 ACK 플래그 전송 자체는 순서번호를 소비하지 않으므로 Seq는 1002가 아니라 1001입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S2-0002",
+      "major_topic": "1. 네트워크 일반",
+      "minor_topic": "네트워크 개념 이해",
+      "keyword_tag": "CIDR 서브넷 브로드캐스트 주소",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "IPv4 주소 172.16.45.200/26이 속한 서브넷의 네트워크 주소와 브로드캐스트 주소의 조합으로 옳은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "네트워크 주소 172.16.45.128, 브로드캐스트 주소 172.16.45.255",
+        "네트워크 주소 172.16.45.192, 브로드캐스트 주소 172.16.45.223",
+        "네트워크 주소 172.16.45.192, 브로드캐스트 주소 172.16.45.254",
+        "네트워크 주소 172.16.45.192, 브로드캐스트 주소 172.16.45.255"
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "/26 프리픽스의 블록 크기는 64이므로 200이 포함된 대역은 172.16.45.192~255입니다.",
+        "correct_reason": "프리픽스 /26은 마지막 옥텟에서 상위 2비트를 네트워크 비트로, 하위 6비트를 호스트 비트로 사용합니다. 호스트 비트 6개에 해당하는 블록 크기는 2의 6제곱인 64입니다. 따라서 마지막 옥텟은 0~63, 64~127, 128~191, 192~255로 나뉘며, 200은 192~255 구간에 속합니다. 이 구간의 시작인 172.16.45.192가 네트워크 주소, 끝인 172.16.45.255가 브로드캐스트 주소입니다.",
+        "wrong_reasons": [
+          "172.16.45.128~255는 블록 크기가 128인 /25 프리픽스 기준의 대역입니다.",
+          "172.16.45.192~223은 블록 크기가 32인 /27 프리픽스 기준의 대역입니다.",
+          "172.16.45.254는 브로드캐스트 주소가 아니라 해당 서브넷에서 사용 가능한 마지막 호스트 주소입니다.",
+          "/26 서브넷의 네트워크 주소 172.16.45.192와 브로드캐스트 주소 172.16.45.255가 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S2-0003",
+      "major_topic": "1. 네트워크 일반",
+      "minor_topic": "네트워크 개념 이해",
+      "keyword_tag": "RFC 1918 사설 IPv4 대역",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "RFC 1918에 정의된 IPv4 사설(Private) IP 주소 대역에 해당하지 않는 주소는?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "10.254.1.10",
+        "172.32.10.5",
+        "172.20.0.1",
+        "192.168.100.25"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "B클래스 사설 대역은 172.16.0.0~172.31.255.255이므로 172.32.10.5는 공인 IP입니다.",
+        "correct_reason": "RFC 1918 사설 IPv4 주소 대역은 10.0.0.0/8(10.0.0.0~10.255.255.255), 172.16.0.0/12(172.16.0.0~172.31.255.255), 192.168.0.0/16(192.168.0.0~192.168.255.255)입니다. 172.32.10.5는 172.31.255.255를 벗어나므로 사설 IP가 아닙니다.",
+        "wrong_reasons": [
+          "10.254.1.10은 10.0.0.0/8 사설 IP 대역에 포함됩니다.",
+          "172.32.10.5는 172.16.0.0/12 범위를 벗어난 공인 IP이므로 정답입니다.",
+          "172.20.0.1은 172.16.0.0~172.31.255.255 사설 IP 대역에 포함됩니다.",
+          "192.168.100.25는 192.168.0.0/16 사설 IP 대역에 포함됩니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S2-0004",
+      "major_topic": "1. 네트워크 일반",
+      "minor_topic": "네트워크 개념 이해",
+      "keyword_tag": "SDN 평면 분리 및 OpenFlow",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "소프트웨어 정의 네트워크(SDN)의 구조 및 OpenFlow 프로토콜에 대한 설명으로 옳지 않은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "제어 평면(Control Plane)과 데이터 평면(Data Plane)을 논리적으로 분리하여 중앙 집중식 제어를 수행한다.",
+        "SDN 컨트롤러는 사우스바운드(Southbound) 인터페이스로 OpenFlow 등을 사용해 스위치의 플로우 테이블을 제어한다.",
+        "OpenFlow 스위치는 패킷을 수신하면 플로우 테이블과 대조해 일치하는 규칙이 없을 때 컨트롤러로 패킷을 전달할 수 있다.",
+        "데이터 평면의 스위치가 라우팅 경로 계산과 전역 네트워크 토폴로지 관리를 직접 전담한다."
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "SDN에서는 제어 평면(컨트롤러)이 경로 계산과 토폴로지 관리를 담당하고, 데이터 평면은 패킷 전달에 집중합니다.",
+        "correct_reason": "SDN은 기존 네트워크 장비에 결합되어 있던 제어 평면과 데이터 평면을 분리한 구조입니다. 전역 토폴로지 파악과 경로 계산은 중앙의 SDN 컨트롤러(제어 평면)가 수행하며, 데이터 평면의 스위치는 컨트롤러가 내려준 플로우 테이블 규칙에 따라 패킷을 빠르게 포워딩하는 역할만 맡습니다.",
+        "wrong_reasons": [
+          "제어 평면과 데이터 평면의 논리적 분리와 중앙 제어는 SDN의 핵심 특징입니다.",
+          "OpenFlow는 컨트롤러와 데이터 평면 스위치 간 통신을 담당하는 대표적인 사우스바운드 프로토콜입니다.",
+          "스위치는 플로우 테이블 미스(Table-miss) 발생 시 Packet-In 메시지로 컨트롤러에 질의할 수 있습니다.",
+          "경로 계산과 토폴로지 관리를 데이터 평면 스위치가 전담한다는 설명이 틀렸으므로 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S2-0005",
+      "major_topic": "1. 네트워크 일반",
+      "minor_topic": "네트워크의 활용",
+      "keyword_tag": "SMB 445번 포트 및 보안 위협",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "파일·프린터 공유에 사용되는 SMB(Server Message Block) 프로토콜이 NetBIOS 계층 없이 TCP/IP 위에서 직접 동작할 때 주로 사용하는 포트 번호와 관련 보안 조치로 옳은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "TCP 445번 포트를 사용하며, 인터넷 경계 방화벽에서 외부 접근을 차단하고 취약한 SMBv1을 비활성화한다.",
+        "TCP 139번 포트만 단독으로 사용하며, 별도의 인증 절차 없이 익명 공유를 기본으로 허용한다.",
+        "UDP 69번 포트를 사용하며, 대용량 파일 전송 시 암호화가 기본 적용되므로 외부에 개방해도 안전하다.",
+        "TCP 22번 포트를 사용하며, 랜섬웨어 전파를 막기 위해 SSH 터널링을 비활성화한다."
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "Direct Hosting SMB는 TCP 445번 포트를 사용하며, 랜섬웨어 등 위협 예방을 위해 외부 차단 및 SMBv1 비활성화가 필요합니다.",
+        "correct_reason": "SMB는 NetBIOS 세션 서비스(TCP 139) 위에서도 동작하지만, TCP/IP 직접 호스팅 방식에서는 TCP 445번 포트를 사용합니다. 과거 WannaCry 랜섬웨어처럼 SMBv1 취약점(EternalBlue)을 노린 웜 전파 사례가 많으므로 경계 방화벽에서 TCP 445를 차단하고 구형 SMBv1을 비활성화해야 합니다.",
+        "wrong_reasons": [
+          "TCP 445번 포트 사용 및 외부 차단·SMBv1 비활성화 조치가 정답입니다.",
+          "TCP 139는 NetBIOS over TCP/IP 세션 서비스 포트이며, 익명 공유 허용은 심각한 보안 위협입니다.",
+          "UDP 69번 포트는 인증과 암호화가 없는 TFTP(Trivial FTP)가 사용하는 포트입니다.",
+          "TCP 22번 포트는 원격 터미널 및 파일 전송용 SSH 프로토콜의 기본 포트입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S2-0006",
+      "major_topic": "1. 네트워크 일반",
+      "minor_topic": "네트워크의 활용",
+      "keyword_tag": "tcpdump 패킷 캡처 필터",
+      "difficulty": "MEDIUM",
+      "question_type": "CODE_TRACE",
+      "question_text": "리눅스 서버에서 eth0 인터페이스를 지나는 트래픽 중 출발지 또는 목적지 IP가 192.168.10.50이고 TCP 80번 또는 443번 포트에 해당하는 패킷을, 호스트 이름 변환(DNS 역조회) 없이 실시간으로 출력하는 tcpdump 명령어로 옳은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "tcpdump -i eth0 -n \"host 192.168.10.50 and tcp and (port 80 or port 443)\"",
+        "tcpdump -i eth0 -v \"src 192.168.10.50 and (port 80 and port 443)\"",
+        "tcpdump -i eth0 -n \"net 192.168.10.50 or udp port 80 or 443\"",
+        "tcpdump -r eth0 -n \"host 192.168.10.50 and port 80-443\""
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "-i eth0, -n 옵션과 host, tcp, (port 80 or port 443) 필터 조합이 조건에 정확히 맞습니다.",
+        "correct_reason": "tcpdump에서 -i eth0은 캡처할 인터페이스를 지정하고, -n은 IP 주소를 도메인 이름으로 변환하지 않도록 합니다. 필터 표현식에서 host는 출발지 또는 목적지 IP를 모두 포함하며, tcp and (port 80 or port 443)는 TCP 80 또는 443번 포트를 정확히 선택합니다.",
+        "wrong_reasons": [
+          "인터페이스 지정(-i), 이름 해석 비활성화(-n), 조건식 문법이 모두 올바른 정답입니다.",
+          "-v는 상세 출력 옵션(이름 해석 유지)이며, src는 출발지만 보고, port 80 and port 443은 동시에 두 포트를 만족할 수 없어 패킷이 잡히지 않습니다.",
+          "net은 네트워크 대역 지정이며, or로 연결되어 다른 호스트의 UDP 80/443 패킷까지 모두 캡처됩니다.",
+          "-r은 실시간 인터페이스가 아니라 저장된 pcap 파일을 읽는 옵션이며, portrange가 아닌 port 80-443은 문법 오류입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S2-0007",
+      "major_topic": "2. 네트워크 기반 공격기술의 이해 및 대응",
+      "minor_topic": "서비스 거부(DoS), 분산 서비스 거부(DDoS) 공격",
+      "keyword_tag": "SYN Flooding 및 SYN Cookie 대응",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "TCP SYN Flooding 공격과 이를 완화하는 SYN Cookie 기법에 대한 설명으로 옳은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "공격자가 3-way handshake를 완료한 뒤 대량의 HTTP GET 요청을 보내 웹 서버의 애플리케이션 스레드를 고갈시킨다.",
+        "SYN Cookie는 서버가 SYN 수신 시 즉시 백로그 큐에 연결 상태를 저장하고 타임아웃을 10분 이상으로 늘려 대응한다.",
+        "SYN Cookie는 서버가 연결 상태를 저장하지 않고 초기 순서번호(ISN)에 암호학적 해시 값을 담아 SYN+ACK로 응답한 뒤, 클라이언트의 ACK 응답을 검증해 연결을 수립한다.",
+        "SYN Flooding은 출발지 IP 주소를 위조할 수 없으므로 단순 IP 블랙리스트만으로 모든 공격을 완벽히 차단할 수 있다."
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "SYN Cookie는 백로그 큐에 Half-open 상태를 저장하지 않고 ISN에 검증 정보를 인코딩해 SYN Flooding을 완화합니다.",
+        "correct_reason": "SYN Flooding은 다수의 SYN 패킷만 보내고 마지막 ACK를 보내지 않아 서버의 Half-open 연결 큐(Backlog Queue)를 고갈시키는 공격입니다. SYN Cookie는 서버가 SYN 수신 시 큐에 상태를 할당하지 않고, 연결 정보의 해시 값을 SYN+ACK의 초기 순서번호(ISN)에 넣어 보낸 뒤 정상 클라이언트가 돌려주는 ACK 번호(ISN+1)를 검증할 때 비로소 소켓을 생성합니다.",
+        "wrong_reasons": [
+          "3-way handshake 완료 후 대량의 GET 요청을 보내는 것은 HTTP GET Flooding(애플리케이션 계층 공격)입니다.",
+          "타임아웃을 늘리면 오히려 Half-open 연결이 오래 남아 백로그 큐 고갈이 더 심해집니다.",
+          "백로그 큐 고갈을 방지하는 SYN Cookie 동작 원리에 대한 설명이 정답입니다.",
+          "SYN Flooding은 주로 출발지 IP를 무작위로 위조(Spoofing)해 전송하므로 단순 IP 차단만으로는 한계가 있습니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S2-0008",
+      "major_topic": "2. 네트워크 기반 공격기술의 이해 및 대응",
+      "minor_topic": "서비스 거부(DoS), 분산 서비스 거부(DDoS) 공격",
+      "keyword_tag": "Teardrop Land Ping of Death 비교",
+      "difficulty": "EASY",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "보안관제팀이 다음과 같은 패킷 이상 징후를 탐지했다. 각 사례(가, 나, 다)에 해당하는 서비스 거부 공격 유형을 순서대로 바르게 짝지은 것은?",
+      "context_box": "(가) 분할된 IP 단편들의 오프셋(Offset) 값이 서로 겹치거나 비정상적인 간격을 가져 수신 측 재조합 과정에서 시스템 오류를 유발한다.\n(나) 패킷의 출발지 IP 주소와 목적지 IP 주소를 모두 피해자 시스템의 주소로 동일하게 설정해 전송한다.\n(다) IP 패킷의 최대 크기(65,535바이트)를 초과하는 거대한 ICMP Echo Request를 여러 단편으로 나누어 전송해 재조합 시 버퍼 오버플로우 등을 일으킨다.",
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "(가) Teardrop - (나) Land - (다) Ping of Death",
+        "(가) Ping of Death - (나) Teardrop - (다) Land",
+        "(가) Land - (나) Ping of Death - (다) Teardrop",
+        "(가) Teardrop - (나) Ping of Death - (다) Land"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "오프셋 중첩은 Teardrop, 출발지=목적지 IP는 Land, 최대 IP 크기 초과는 Ping of Death입니다.",
+        "correct_reason": "(가) IP 단편화 오프셋(Fragment Offset)을 조작해 패킷이 겹치도록 만들어 재조합 오류를 일으키는 공격은 Teardrop입니다. (나) 출발지 IP와 목적지 IP를 모두 피해자 IP로 동일하게 설정해 자기 자신에게 응답하도록 만드는 공격은 Land 공격입니다. (다) IP 패킷 최대 크기(65,535바이트)를 초과하는 큰 패킷을 단편화해 보내는 공격은 Ping of Death입니다.",
+        "wrong_reasons": [
+          "(가) Teardrop, (나) Land, (다) Ping of Death 순서가 정답입니다.",
+          "(가)는 Teardrop, (나)는 Land, (다)는 Ping of Death에 해당합니다.",
+          "각 공격의 특징(오프셋 조작, IP 동일 설정, 최대 크기 초과)과 매칭이 어긋납니다.",
+          "(나)가 Land이고 (다)가 Ping of Death이므로 순서가 바뀌었습니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S2-0009",
+      "major_topic": "2. 네트워크 기반 공격기술의 이해 및 대응",
+      "minor_topic": "서비스 거부(DoS), 분산 서비스 거부(DDoS) 공격",
+      "keyword_tag": "DRDoS 반사 및 증폭 공격 원리",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "분산 반사 서비스 거부(DRDoS) 공격의 동작 원리와 대응 방안에 대한 설명으로 옳지 않은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "공격자는 출발지 IP를 피해자 IP로 위조한 작은 요청 패킷을 다수의 반사 서버(Reflector)에 전송한다.",
+        "주로 연결 지향형 프로토콜인 TCP의 3-way handshake를 이용해 별도의 IP 위조 없이도 높은 증폭률을 얻는다.",
+        "DNS(ANY 질의), NTP(monlist) 등 요청 대비 응답 크기가 훨씬 큰 프로토콜을 악용해 트래픽을 증폭시킨다.",
+        "네트워크 경계에서 출발지 IP 위조 패킷을 차단하는 Ingress/Egress 필터링(BCP 38)을 적용하면 공격 원천을 줄일 수 있다."
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "DRDoS는 3-way handshake가 없는 UDP 기반 프로토콜과 출발지 IP 위조를 결합해 반사·증폭을 일으킵니다.",
+        "correct_reason": "DRDoS(Distributed Reflection DoS)는 공격자가 피해자의 IP로 출발지 주소를 위조한 뒤, 연결 확인 절차가 없는 UDP 기반 서비스(DNS, NTP, SSDP, Memcached 등)에 작은 요청을 보내 대용량 응답이 피해자에게 쏟아지도록 유도합니다. TCP는 3-way handshake 때문에 출발지 IP를 위조해 대량 응답을 반사·증폭시키기가 어렵습니다.",
+        "wrong_reasons": [
+          "출발지 IP를 피해자로 위조해 반사 서버로 요청을 보내는 것이 DRDoS의 기본 동작입니다.",
+          "UDP 기반 비연결형 프로토콜과 IP 위조를 주로 활용하므로 TCP 3-way handshake 기반이라는 설명이 틀려 정답입니다.",
+          "DNS ANY 질의나 NTP monlist 명령 등은 대표적인 고배율 증폭 벡터로 악용됩니다.",
+          "BCP 38 기반의 출발지 주소 검증 필터링은 IP 스푸핑을 막아 DRDoS를 예방하는 핵심 대책입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S2-0010",
+      "major_topic": "2. 네트워크 기반 공격기술의 이해 및 대응",
+      "minor_topic": "서비스 거부(DoS), 분산 서비스 거부(DDoS) 공격",
+      "keyword_tag": "Slow HTTP POST(RUDY) 공격",
+      "difficulty": "MEDIUM",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "웹 서버에 대한 저대역폭(Low-bandwidth) 애플리케이션 계층 공격 중, HTTP 요청 헤더의 Content-Length 값을 매우 크게 지정한 뒤 실제 메시지 본문(Body) 데이터를 1바이트씩 매우 느린 간격으로 전송해 서버의 연결 자원을 점유하는 공격은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "Slowloris",
+        "Slow HTTP POST (RUDY)",
+        "HTTP GET Flooding",
+        "UDP Flooding"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "Content-Length를 크게 설정하고 본문 데이터를 아주 느리게 쪼개 보내는 공격은 Slow HTTP POST(RUDY)입니다.",
+        "correct_reason": "Slow HTTP POST(RUDY, R-U-Dead-Yet) 공격은 HTTP POST 요청 헤더를 정상적으로 보낸 뒤 Content-Length를 매우 큰 값으로 지정하고, 실제 본문 데이터를 1바이트 수준으로 아주 느리게 전송하여 서버가 전체 데이터를 기다리는 동안 세션을 계속 점유하게 만듭니다.",
+        "wrong_reasons": [
+          "Slowloris는 HTTP 요청 헤더의 끝을 알리는 빈 줄(CRLF)을 보내지 않고 헤더 조각을 느리게 보내 연결을 유지하는 공격입니다.",
+          "본문 데이터를 1바이트씩 느리게 보내는 Slow HTTP POST(RUDY)가 정답입니다.",
+          "HTTP GET Flooding은 정상적인 GET 요청을 대량으로 빠르게 반복 전송해 대역폭이나 서버 처리량을 고갈시키는 공격입니다.",
+          "UDP Flooding은 대량의 UDP 패킷을 무차별 전송하는 네트워크·전송 계층의 대역폭 소진 공격입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S2-0011",
+      "major_topic": "2. 네트워크 기반 공격기술의 이해 및 대응",
+      "minor_topic": "스캐닝",
+      "keyword_tag": "TCP 스텔스 스캔(FIN/NULL/Xmas) 응답",
+      "difficulty": "HARD",
+      "question_type": "CONCEPT",
+      "question_text": "RFC 793 표준 TCP 구현을 따르는 리눅스/유닉스 대상 호스트에 FIN, NULL, Xmas 스캔 패킷을 전송했을 때, 포트 상태별 응답 해석으로 옳은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "포트가 열려(Open) 있으면 SYN+ACK 패킷을 반환하고, 닫혀(Closed) 있으면 응답이 없다.",
+        "포트가 열려(Open) 있으면 RST 패킷을 반환하고, 닫혀(Closed) 있으면 FIN+ACK 패킷을 반환한다.",
+        "포트가 열려(Open) 있으면 응답이 없고(무응답), 닫혀(Closed) 있으면 RST(+ACK) 패킷을 반환한다.",
+        "포트 상태와 무관하게 모든 경우에 ICMP Port Unreachable 메시지를 반환한다."
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "RFC 793 기반 FIN/NULL/Xmas 스캔에서 열린 포트는 무응답이고, 닫힌 포트는 RST를 반환합니다.",
+        "correct_reason": "RFC 793에 따르면 SYN, RST, ACK 비트가 모두 설정되지 않은 패킷(FIN, NULL, Xmas 등)을 수신했을 때, 대상 포트가 열려 있으면 해당 패킷을 무시해 아무 응답을 보내지 않고(Open|Filtered), 포트가 닫혀 있으면 RST(또는 RST+ACK) 패킷으로 응답합니다.",
+        "wrong_reasons": [
+          "SYN+ACK 응답은 SYN 스캔이나 TCP Connect 스캔처럼 SYN 플래그가 설정된 요청을 보냈을 때 열려 있는 포트의 응답입니다.",
+          "열린 포트가 RST를 반환한다는 설명은 표준 동작과 반대입니다.",
+          "열린 포트 무응답, 닫힌 포트 RST 반환이 정답입니다.",
+          "ICMP Port Unreachable(Type 3 Code 3)은 주로 UDP 스캔에서 포트가 닫혀 있을 때 반환되는 메시지입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S2-0012",
+      "major_topic": "2. 네트워크 기반 공격기술의 이해 및 대응",
+      "minor_topic": "스푸핑 공격",
+      "keyword_tag": "ARP 스푸핑 탐지 및 DAI 대응",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "동일 서브넷(LAN) 내에서 발생하는 ARP 스푸핑(ARP Spoofing) 공격에 대한 대응 방안으로 가장 거리가 먼 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "중요 서버나 게이트웨이의 MAC 주소를 정적(Static) ARP 테이블로 등록한다.",
+        "L2/L3 스위치에서 DHCP 스누핑(Snooping)과 연동한 DAI(Dynamic ARP Inspection) 기능을 활성화한다.",
+        "arpwatch 등의 도구를 이용해 IP-MAC 매핑 변경 이력을 상시 모니터링한다.",
+        "웹 서버의 HTTP 응답 헤더에 HSTS(HTTP Strict Transport Security)를 설정해 ARP 요청 자체를 암호화한다."
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "HSTS는 브라우저의 HTTPS 접속을 강제하는 웹 보안 헤더이며, 2계층 ARP 프로토콜을 암호화하지 않습니다.",
+        "correct_reason": "ARP는 동일 LAN 내 2계층(데이터링크)과 3계층(네트워크) 주소를 매핑하는 프로토콜로 인증이나 암호화 기능이 없습니다. 이를 막기 위해 정적 ARP 등록, 스위치의 DAI(Dynamic ARP Inspection), arpwatch 모니터링 등을 사용합니다. 반면 HSTS는 애플리케이션 계층(HTTP) 헤더로 HTTPS 연결을 강제할 뿐 ARP 패킷과는 무관합니다.",
+        "wrong_reasons": [
+          "정적 ARP 등록(arp -s 등)은 위조된 ARP Reply로 캐시가 덮어써지는 것을 방지합니다.",
+          "DAI는 DHCP Snooping 바인딩 테이블을 기준으로 비정상 ARP 패킷을 스위치 포트에서 차단합니다.",
+          "arpwatch는 네트워크 내 IP-MAC 주소 쌍의 변화를 감지해 관리자에게 알려줍니다.",
+          "HSTS로 ARP 요청을 암호화한다는 설명이 거리가 가장 멀어 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S2-0013",
+      "major_topic": "2. 네트워크 기반 공격기술의 이해 및 대응",
+      "minor_topic": "스니핑 공격",
+      "keyword_tag": "무차별 모드(Promiscuous Mode) 스니핑 탐지",
+      "difficulty": "HARD",
+      "question_type": "CONCEPT",
+      "question_text": "동일 네트워크 대역에서 NIC를 무차별 모드(Promiscuous Mode)로 설정해 스니핑을 수행하는 호스트를 탐지하는 기법과 원리에 대한 설명으로 옳지 않은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "ARP 기반 탐지는 존재하지 않는 위조된 MAC 주소(예: FF:FF:FF:FF:FF:FE)로 ARP Request를 보내 응답 여부를 확인한다.",
+        "Ping 기반 탐지는 대상 호스트의 IP 주소에 의도적으로 잘못된 MAC 주소를 담아 ICMP Echo Request를 전송해 응답이 오면 무차별 모드로 판단한다.",
+        "DNS 기반 탐지는 네트워크에 위조 트래픽을 흘린 뒤 역방향 DNS 조회(PTR 질의)가 발생하는지 관찰한다.",
+        "스위치 환경에서 포트 미러링(SPAN)이 비활성화된 상태라면 일반 단말은 TCP 3-way handshake 없이도 타인의 유니캐스트 트래픽을 항상 수신할 수 있다."
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "스위치 환경에서는 프레임이 목적지 MAC 포트로만 전달되므로 미러링이나 ARP 스푸핑 등 없이 타인의 유니캐스트를 직접 수신할 수 없습니다.",
+        "correct_reason": "더미 허브 환경과 달리 스위치 환경에서는 MAC 주소 테이블을 기반으로 목적지 포트에만 유니캐스트 프레임을 전달합니다. 따라서 포트 미러링(SPAN)이 없다면 일반 단말이 NIC를 무차별 모드로 켜더라도 타인의 유니캐스트 트래픽이 해당 포트로 들어오지 않으며, 스니핑을 위해 ARP 스푸핑이나 MAC Flooding 같은 선행 기법이 필요합니다.",
+        "wrong_reasons": [
+          "일반 NIC는 브로드캐스트(FF:FF:FF:FF:FF:FF)가 아닌 위조 MAC을 무시하지만, 무차별 모드 NIC는 이를 커널로 올려 ARP 응답을 보낼 수 있습니다.",
+          "잘못된 목적지 MAC과 대상 IP를 조합한 Ping 패킷에 응답하면 무차별 모드가 활성화된 것으로 의심할 수 있습니다.",
+          "스니퍼가 캡처한 IP 주소를 호스트명으로 변환하려 할 때 역방향 DNS 질의를 보내는 특성을 이용하는 탐지 기법입니다.",
+          "스위치 환경에서 미러링 없이 타인 유니캐스트를 항상 수신할 수 있다는 설명이 틀렸으므로 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S2-0014",
+      "major_topic": "2. 네트워크 기반 공격기술의 이해 및 대응",
+      "minor_topic": "원격접속 공격",
+      "keyword_tag": "리버스 셸(Reverse Shell) 동작 및 차단",
+      "difficulty": "MEDIUM",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "내부 웹 서버가 외부 공격자의 C2(명령·제어) 서버(203.0.113.10:4444)로 직접 TCP 연결을 맺어 셸을 제공하는 리버스 셸(Reverse Shell)이 실행되었다. 바인드 셸(Bind Shell)과 비교한 리버스 셸의 특징 및 효과적인 네트워크 대응 방안으로 옳은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "피해 서버가 아웃바운드 연결을 먼저 시도하므로 인바운드 방화벽 정책만 엄격히 적용한 환경에서도 우회될 수 있어, 불필요한 아웃바운드(Egress) 트래픽 화이트리스트 통제가 필요하다.",
+        "공격자 PC가 피해 서버의 열린 포트로 직접 인바운드 접속을 시도하는 방식이므로 서버 측 인바운드 방화벽만으로 완전히 차단된다.",
+        "내부망에서 외부로 나가는 트래픽은 항상 안전하므로 리버스 셸 탐지를 위해 아웃바운드 연결 로그는 수집할 필요가 없다.",
+        "리버스 셸은 UDP 프로토콜만 사용하므로 TCP 상태 기반 방화벽(Stateful Firewall)에서는 전혀 기록되지 않는다."
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "리버스 셸은 피해 시스템이 외부로 아웃바운드 연결을 여는 방식이므로 인바운드 방화벽을 우회할 수 있어 Egress 통제가 중요합니다.",
+        "correct_reason": "바인드 셸은 피해 서버가 특정 포트를 열어 대기하고 공격자가 인바운드로 접속하므로 인바운드 방화벽에 차단되기 쉽습니다. 반면 리버스 셸은 침해된 내부 서버가 공격자 서버로 아웃바운드(Outbound) 연결을 시작하기 때문에, 인바운드 중심 방화벽을 우회하기 쉽습니다. 따라서 불필요한 외부 발신 포트를 차단하는 Egress 필터링과 아웃바운드 로그 모니터링이 필요합니다.",
+        "wrong_reasons": [
+          "아웃바운드 연결 특성상 인바운드 방화벽을 우회하므로 Egress 화이트리스트 통제가 필요하다는 설명이 정답입니다.",
+          "공격자가 피해 서버의 열린 포트로 직접 접속하는 방식은 리버스 셸이 아니라 바인드 셸(Bind Shell)입니다.",
+          "침해사고 시 내부 서버에서 외부 C2로 나가는 아웃바운드 연결 로그가 핵심 탐지 단서가 됩니다.",
+          "리버스 셸은 주로 TCP(예: 4444, 443, 80 등)를 사용하며 상태 기반 방화벽 세션 로그에 기록됩니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S2-0015",
+      "major_topic": "3. 네트워크 보안 기술",
+      "minor_topic": "보안 프로토콜 이해",
+      "keyword_tag": "IPSec AH/ESP 및 전송/터널 모드",
+      "difficulty": "HARD",
+      "question_type": "CONCEPT",
+      "question_text": "IPSec의 보안 프로토콜(AH, ESP)과 동작 모드(전송 모드, 터널 모드)에 대한 설명으로 옳은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "AH(Authentication Header)는 페이로드 기밀성(암호화)과 무결성을 모두 제공하며 NAT 환경에서 문제없이 동작한다.",
+        "ESP(Encapsulating Security Payload)는 기밀성을 제공하지만 데이터 발신지 인증과 무결성 검증 기능은 전혀 지원하지 않는다.",
+        "터널 모드(Tunnel Mode)는 원래의 IP 헤더와 페이로드를 모두 캡슐화하고 새로운 외부 IP 헤더를 추가하므로 게이트웨이 간(Site-to-Site) VPN에 적합하다.",
+        "전송 모드(Transport Mode)는 원래 IP 헤더를 완전히 암호화해 숨기므로 중간 라우터가 새로운 IP 헤더를 참조해 라우팅한다."
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "IPSec 터널 모드는 원본 IP 헤더까지 보호하며 새 외부 IP 헤더를 붙여 게이트웨이 간 VPN에 사용됩니다.",
+        "correct_reason": "터널 모드는 원래의 IP 패킷 전체(원본 IP 헤더 + 페이로드)를 캡슐화해 보호하고 바깥쪽에 새로운 IP 헤더를 붙입니다. 이로써 내부 네트워크 사설 IP 주소까지 숨길 수 있어 보안 게이트웨이 간(Site-to-Site) VPN 구성에 적합합니다.",
+        "wrong_reasons": [
+          "AH는 무결성과 인증만 제공하며 암호화(기밀성)는 제공하지 않습니다. 또한 IP 헤더의 주소 필드까지 무결성 검증 대상에 포함해 NAT 환경과 충돌합니다.",
+          "ESP는 기밀성(암호화)뿐만 아니라 선택적으로 데이터 발신지 인증, 무결성 검증, 재전송 방지 기능도 제공합니다.",
+          "원본 IP 헤더와 페이로드를 모두 캡슐화하고 새 외부 IP 헤더를 추가하는 터널 모드 설명이 정답입니다.",
+          "전송 모드는 원래의 IP 헤더를 그대로 두고 페이로드만 보호하며, 주로 종단 간(Host-to-Host) 통신에 사용됩니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S2-0016",
+      "major_topic": "3. 네트워크 보안 기술",
+      "minor_topic": "보안 프로토콜 이해",
+      "keyword_tag": "TLS 1.3(RFC 8446) 보안 및 핸드셰이크",
+      "difficulty": "HARD",
+      "question_type": "CONCEPT",
+      "question_text": "TLS 1.3(RFC 8446)이 이전 버전(TLS 1.2)과 비교해 달라진 특징으로 옳은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "정적 RSA 키 교환 방식을 기본으로 채택해 핸드셰이크 단계를 2-RTT로 유지한다.",
+        "완전 순방향 비밀성(PFS)을 보장하는 임시 키 교환(ECDHE/DHE)을 필수로 적용하고, AEAD 암호 스위트만 허용하며, 기본 핸드셰이크를 1-RTT로 단축했다.",
+        "0-RTT 세션 재개 시 전송되는 초기 데이터는 서버의 챌린지를 거치므로 재전송 공격(Replay Attack)으로부터 완전히 안전해 모든 POST 결제 요청에 기본 권장된다.",
+        "하위 호환성을 위해 RC4, 3DES, CBC 모드 및 SHA-1 해시 기반 암호 스위트를 표준 목록에 그대로 유지한다."
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "TLS 1.3은 정적 키 교환과 취약한 구형 암호를 제거하고, PFS 필수·AEAD 전용·1-RTT 핸드셰이크를 도입했습니다.",
+        "correct_reason": "RFC 8446 기반 TLS 1.3은 정적 RSA 및 정적 DH 키 교환을 제거해 모든 전체 핸드셰이크에서 ECDHE/DHE 기반의 완전 순방향 비밀성(PFS)을 강제합니다. 또한 RC4, 3DES, CBC 모드, MD5, SHA-1 등을 제거하고 AEAD(Authenticated Encryption with Associated Data) 암호 스위트만 허용하며, ClientHello에 키 공유 정보를 함께 보내 기본 핸드셰이크를 1-RTT로 줄였습니다.",
+        "wrong_reasons": [
+          "TLS 1.3은 정적 RSA 키 교환을 완전히 제거했고, 기본 핸드셰이크는 2-RTT가 아닌 1-RTT입니다.",
+          "PFS 필수 적용, AEAD 전용, 1-RTT 핸드셰이크 단축에 관한 설명이 정답입니다.",
+          "0-RTT 데이터는 서버의 신선도 검증 전에 전송되므로 재전송 공격(Replay Attack) 위험이 있어 멱등성이 없는 결제 POST 요청 등에는 주의해야 합니다.",
+          "RC4, 3DES, CBC 모드, SHA-1 등 취약한 구형 암호 스위트는 TLS 1.3 표준에서 모두 제거되었습니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S2-0017",
+      "major_topic": "3. 네트워크 보안 기술",
+      "minor_topic": "네트워크 보안기술 및 응용",
+      "keyword_tag": "IDS 탐지 정확도 및 오탐/미탐 분석",
+      "difficulty": "MEDIUM",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "침입탐지시스템(IDS)이 하루 동안 처리한 트래픽을 분석한 결과, 실제 공격 100건 중 85건을 탐지해 경보를 울렸고, 정상 트래픽 900건 중 30건을 공격으로 잘못 판단해 경보를 울렸다. 이 결과에서 미탐(False Negative) 건수와 오탐(False Positive) 건수의 조합으로 옳은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "미탐 30건, 오탐 15건",
+        "미탐 15건, 오탐 30건",
+        "미탐 85건, 오탐 870건",
+        "미탐 15건, 오탐 85건"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "실제 공격을 놓친 미탐(FN)은 100 - 85 = 15건, 정상 트래픽을 공격으로 잘못 알린 오탐(FP)은 30건입니다.",
+        "correct_reason": "미탐(False Negative)은 실제 공격(100건) 중 IDS가 탐지하지 못하고 놓친 건수이므로 100 - 85 = 15건입니다. 오탐(False Positive)은 정상 트래픽(900건) 중 IDS가 공격이라고 잘못 경보를 발생시킨 건수이므로 30건입니다. (참고: 정탐 TP=85건, 정상 통과 TN=870건)",
+        "wrong_reasons": [
+          "미탐(15건)과 오탐(30건)의 수치가 서로 뒤바뀌었습니다.",
+          "미탐 15건, 오탐 30건의 조합이 정답입니다.",
+          "85건은 실제 공격을 정확히 탐지한 정탐(TP)이고, 870건은 정상 트래픽을 정상으로 통과시킨 참부정(TN)입니다.",
+          "오탐은 85건(TP)이 아니라 정상 트래픽에 경보를 울린 30건입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S2-0018",
+      "major_topic": "3. 네트워크 보안 기술",
+      "minor_topic": "네트워크 보안기술 및 응용",
+      "keyword_tag": "ZTNA(제로 트러스트 네트워크 액세스)",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "제로 트러스트 네트워크 액세스(ZTNA)의 핵심 원칙과 동작 방식에 대한 설명으로 옳은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "사용자가 내부 사내망 IP 대역에 접속해 있으면 추가 인증 없이 모든 내부 애플리케이션 접근을 자동 신뢰한다.",
+        "전통적인 VPN처럼 사용자 단말에 전체 내부 네트워크 대역으로의 광범위한 접근 권한을 부여한다.",
+        "네트워크 위치와 무관하게 사용자 신원, 단말 보안 상태 등을 세션마다 검증해 인가된 특정 애플리케이션에만 최소 권한으로 접근을 허용한다.",
+        "경계 방화벽 장비 한 대의 IP 기반 ACL 규칙만으로 모든 클라우드 및 SaaS 자원의 접근 통제를 대체한다."
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "ZTNA는 암묵적 신뢰 없이 사용자·단말 상태를 지속 검증해 특정 애플리케이션 단위로 최소 권한 접근을 제공합니다.",
+        "correct_reason": "NIST SP 800-207 기반의 제로 트러스트 원칙을 구현한 ZTNA는 내부망 여부와 상관없이 어떤 접근도 기본적으로 신뢰하지 않습니다. 정책 결정 지점(PDP)과 정책 시행 지점(PEP)을 통해 세션마다 사용자 신원, 디바이스 보안 상태 등을 검증한 뒤 인가된 특정 애플리케이션으로만 연결을 중개합니다.",
+        "wrong_reasons": [
+          "내부 IP 대역에 있다고 무조건 신뢰하는 방식은 기존 경계 기반 보안의 한계이며 제로 트러스트와 반대됩니다.",
+          "네트워크 대역 전체 접근을 허용하는 것은 전통적인 VPN의 방식이며, ZTNA는 애플리케이션 단위 최소 권한 접근을 제공합니다.",
+          "신원·단말 상태 기반의 세션별 검증 및 최소 권한 애플리케이션 접근 설명이 정답입니다.",
+          "IP 기반 단일 방화벽 ACL만으로는 사용자·단말 맥락 검증이나 클라우드·SaaS 세부 통제를 수행할 수 없습니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S2-0019",
+      "major_topic": "3. 네트워크 보안 기술",
+      "minor_topic": "네트워크 보안기술 및 응용",
+      "keyword_tag": "SASE(Secure Access Service Edge) 아키텍처",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "SASE(Secure Access Service Edge) 아키텍처를 구성하는 네트워크 기능과 클라우드 기반 보안 서비스(SSE) 요소의 연결로 옳은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "SD-WAN 기반의 네트워크 연결 기능과 SWG, CASB, FWaaS, ZTNA 등의 클라우드 보안 서비스를 단일 클라우드 엣지 플랫폼으로 통합 제공한다.",
+        "모든 원격 사용자 트래픽을 반드시 본사 데이터센터의 물리적 VPN 집선기로 되돌리는 백홀링(Backhauling)을 강제한다.",
+        "온프레미스 전용 MPLS 회선과 물리적 NAC 장비만을 결합해 외부 클라우드 사용을 원천 차단한다.",
+        "엔드포인트 악성코드 치료 기능(백신)만을 제공하며 네트워크 계층의 트래픽 제어 기능은 포함하지 않는다."
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "SASE는 SD-WAN(네트워크)과 SSE(SWG, CASB, FWaaS, ZTNA 등 클라우드 보안)를 클라우드 엣지에서 통합 제공합니다.",
+        "correct_reason": "SASE는 원격 근무자와 클라우드(SaaS) 중심 환경에 맞춰 SD-WAN 같은 네트워크 전송 기능과 SWG(보안 웹 게이트웨이), CASB(클라우드 접근 보안 중개), FWaaS(서비스형 방화벽), ZTNA로 구성된 보안 서비스 엣지(SSE)를 사용자와 가까운 클라우드 PoP에서 통합 제공하는 아키텍처입니다.",
+        "wrong_reasons": [
+          "SD-WAN과 클라우드 보안 서비스(SSE)를 단일 클라우드 엣지로 통합한다는 설명이 정답입니다.",
+          "SASE는 데이터센터로 트래픽을 우회시키는 백홀링 지연을 없애기 위해 가까운 클라우드 엣지에서 직접 보안 검사를 수행합니다.",
+          "SASE는 폐쇄적인 온프레미스 전용 환경이 아니라 분산된 클라우드와 지사·원격 사용자를 안전하게 연결하기 위한 아키텍처입니다.",
+          "SASE는 네트워크 전송(SD-WAN)과 네트워크 보안 서비스(SSE)의 융합 모델입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R1-S2-0020",
+      "major_topic": "3. 네트워크 보안 기술",
+      "minor_topic": "네트워크 보안기술 및 응용",
+      "keyword_tag": "XDR(확장 탐지 및 대응) 상관분석",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "XDR(Extended Detection and Response) 솔루션의 주요 특징과 역할에 대한 설명으로 옳은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "엔드포인트 단말의 프로세스 로그만 단독으로 수집하며 네트워크나 클라우드 텔레메트리는 수집 대상에서 제외한다.",
+        "보안 경보를 발생시키지 않고 사후 디지털 포렌식 보고서 작성만을 목적으로 하는 수동적 도구이다.",
+        "방화벽의 정적 패킷 필터링 규칙만 관리하며 위협 인텔리전스나 자동화된 대응 플레이북은 지원하지 않는다.",
+        "엔드포인트, 네트워크, 클라우드, 이메일·아이덴티티 등 여러 계층의 텔레메트리를 통합 수집·정규화하고 상관분석을 통해 복합 위협을 탐지·대응한다."
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "XDR은 엔드포인트·네트워크·클라우드 등의 텔레메트리를 통합 상관분석하여 다단계 위협을 탐지하고 자동 대응합니다.",
+        "correct_reason": "XDR은 EDR(엔드포인트)의 가시성을 넘어 네트워크(NDR), 클라우드 워크로드, 이메일 및 계정 정보 등 이기종 보안 계층의 텔레메트리를 하나로 수집·정규화합니다. 이를 통해 단일 장비에서는 놓치기 쉬운 다단계 침해 행위를 상관분석으로 연결해 탐지하고, 단말 격리나 계정 차단 같은 신속한 대응을 수행합니다.",
+        "wrong_reasons": [
+          "엔드포인트 로그만 단독으로 다루는 것은 EDR의 범위이며, XDR은 네트워크·클라우드 등으로 영역을 확장한 개념입니다.",
+          "XDR은 사후 보고서 전용 도구가 아니라 실시간 위협 탐지 및 능동적 차단·격리 대응을 수행합니다.",
+          "XDR은 정적 방화벽 규칙 관리 도구가 아니라 위협 인텔리전스 연계와 자동화 대응 플레이북을 지원합니다.",
+          "다계층 텔레메트리 통합 수집·상관분석 및 탐지·대응 설명이 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    }
+  ]
+}
