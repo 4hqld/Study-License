@@ -1,8 +1,10 @@
 /**
  * AI 생성 필기 문항 (scripts/data/ai/*.json) → questions 테이블 행 변환
  *
- * 파일 이름: <자격증 접두사>-r<회차>-s<과목 번호>.json (예: eip27-r2-s1.json = 정보처리기사 2회 1과목)
+ * 파일 이름: <자격증 접두사>-r<회차>-s<과목 번호>.json (예: eip27-r2-s1.json = 정보처리기사 2회 1과목, 필기 4지선다)
+ *            <자격증 접두사>-practical-r<회차>.json (예: eip27-practical-r1.json = 정보처리기사 실기 1회, 주관식)
  *   회차는 출처에 붙는다: "AI 작성 문제 2회". 2회차부터 question_id 는 "-R<회차>-" 를 포함해야 한다 (예: EIP27-R2-S1-0001).
+ *   실기 question_id 는 "-P-R<회차>-" 를 포함해야 한다 (예: EIP27-P-R1-0001).
  *   1회차 ID(EIP27-S1-0001)는 응시 기록이 문항을 가리키므로 바꾸지 않는다.
  *
  * 파일 형식: 문항 생성 프롬프트의 JSON 출력 스키마 그대로
@@ -20,7 +22,7 @@
  */
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { QuestionDifficulty, QuestionKind } from "../src/db/schema";
+import type { ExamType, QuestionDifficulty, QuestionKind } from "../src/db/schema";
 
 export const AI_QUESTION_DIR = "scripts/data/ai";
 export const AI_SOURCE = "AI 작성 문제";
@@ -47,7 +49,21 @@ type AiQuestionFile = {
   questions: AiQuestion[];
 };
 
+/** 실기(주관식) 문항: 선지 대신 모범답안과 자동 채점 인정 답 목록. 과목은 문항마다 지정 */
+type AiPracticalQuestion = Omit<AiQuestion, "options" | "answer_index" | "explanation"> & {
+  subject_name: string;
+  answer_text: string;
+  accepted_answers: string[];
+  explanation: { summary: string; correct_reason: string };
+};
+
+type AiPracticalFile = {
+  exam_type: "practical";
+  questions: AiPracticalQuestion[];
+};
+
 const FILE_NAME = /^([a-z0-9]+)-r(\d+)-s(\d+)\.json$/;
+const PRACTICAL_FILE_NAME = /^([a-z0-9]+)-practical-r(\d+)\.json$/;
 
 /** 파일 이름 접두사 → 자격증 slug */
 const FILE_PREFIX_TO_CERT: Record<string, string> = {
@@ -58,7 +74,7 @@ const DIFFICULTIES: QuestionDifficulty[] = ["EASY", "MEDIUM", "HARD"];
 const KINDS: QuestionKind[] = ["CONCEPT", "CODE_TRACE", "SQL_QUERY", "CASE_SCENARIO"];
 const NUMS = ["①", "②", "③", "④"];
 
-function buildQuestionText(q: AiQuestion): string {
+function buildQuestionText(q: Pick<AiQuestion, "question_text" | "context_box">): string {
   const ctx = q.context_box?.trim();
   return ctx ? `${q.question_text.trim()}\n\n[보기]\n${ctx}` : q.question_text.trim();
 }
@@ -92,9 +108,28 @@ function validate(file: string, data: AiQuestionFile, subjects: string[]) {
   if (errors.length) throw new Error(`${file} 검증 실패\n  - ${errors.join("\n  - ")}`);
 }
 
+function validatePractical(file: string, data: AiPracticalFile, subjects: string[]) {
+  const errors: string[] = [];
+  if (data.exam_type !== "practical") errors.push(`exam_type 은 "practical" 이어야 함`);
+  for (const q of data.questions) {
+    const at = q.question_id ?? "(id 없음)";
+    if (!q.question_id) errors.push(`${at}: question_id 없음`);
+    if (!subjects.includes(q.subject_name)) errors.push(`${at}: subject_name "${q.subject_name}" 이(가) 자격증 과목에 없음`);
+    if (!q.question_text?.trim()) errors.push(`${at}: question_text 없음`);
+    if (!q.answer_text?.trim()) errors.push(`${at}: answer_text 없음`);
+    if (!Array.isArray(q.accepted_answers) || !q.accepted_answers.length || q.accepted_answers.some((a) => !a?.trim()))
+      errors.push(`${at}: accepted_answers 는 비어 있지 않은 목록이어야 함`);
+    if (!q.explanation?.summary?.trim() || !q.explanation?.correct_reason?.trim()) errors.push(`${at}: 해설 요약/정답 근거 없음`);
+    if (!DIFFICULTIES.includes(q.difficulty)) errors.push(`${at}: difficulty "${q.difficulty}"`);
+    if (!KINDS.includes(q.question_type)) errors.push(`${at}: question_type "${q.question_type}"`);
+    if (q.source_type !== "AI_GENERATED") errors.push(`${at}: source_type "${q.source_type}"`);
+  }
+  if (errors.length) throw new Error(`${file} 검증 실패\n  - ${errors.join("\n  - ")}`);
+}
+
 export type AiQuestionRow = {
   externalId: string;
-  type: "written";
+  type: ExamType;
   subject: string;
   source: string;
   question: string;
@@ -102,6 +137,8 @@ export type AiQuestionRow = {
   codeLanguage: string | null;
   choices: string[];
   answer: number;
+  answerText: string | null;
+  acceptedAnswers: string[];
   explanation: string;
   difficulty: QuestionDifficulty;
   questionType: QuestionKind;
@@ -118,9 +155,50 @@ export function loadAiQuestions(subjectsBySlug: Record<string, string[]>): Recor
   const result: Record<string, AiQuestionRow[]> = {};
   const seen = new Map<string, string>();
   const files = readdirSync(AI_QUESTION_DIR).filter((f) => f.endsWith(".json")).sort();
+  const claim = (id: string, f: string) => {
+    const dup = seen.get(id);
+    if (dup) throw new Error(`${f}: question_id ${id} 가 ${dup} 에도 있음`);
+    seen.set(id, f);
+  };
   for (const f of files) {
+    const pm = PRACTICAL_FILE_NAME.exec(f);
+    if (pm) {
+      const [, prefix, roundStr] = pm;
+      const slug = FILE_PREFIX_TO_CERT[prefix];
+      if (!slug) throw new Error(`${f}: 파일 이름 접두사로 자격증을 알 수 없음 (${Object.keys(FILE_PREFIX_TO_CERT).join(", ")})`);
+      const round = Number(roundStr);
+      const data = JSON.parse(readFileSync(join(AI_QUESTION_DIR, f), "utf8")) as AiPracticalFile;
+      validatePractical(f, data, subjectsBySlug[slug] ?? []);
+      const bad = data.questions.filter((q) => !q.question_id.includes(`-P-R${round}-`)).map((q) => q.question_id);
+      if (bad.length) throw new Error(`${f}: 실기 ${round}회차 question_id 는 "-P-R${round}-" 를 포함해야 함: ${bad.join(", ")}`);
+      for (const q of data.questions) {
+        claim(q.question_id, f);
+        const code = q.code_block?.code?.trim() ? q.code_block.code : null;
+        (result[slug] ??= []).push({
+          externalId: q.question_id,
+          type: "practical",
+          subject: q.subject_name,
+          source: `${AI_SOURCE} ${round}회`,
+          question: buildQuestionText(q),
+          code,
+          codeLanguage: code ? (q.code_block?.language ?? null) : null,
+          choices: [],
+          answer: 0,
+          answerText: q.answer_text.trim(),
+          acceptedAnswers: q.accepted_answers.map((a) => a.trim()),
+          explanation: [q.explanation.summary.trim(), q.explanation.correct_reason.trim()].join("\n\n"),
+          difficulty: q.difficulty,
+          questionType: q.question_type,
+          majorTopic: q.major_topic,
+          minorTopic: q.minor_topic,
+          keywordTag: q.keyword_tag,
+        });
+      }
+      continue;
+    }
     const m = FILE_NAME.exec(f);
-    if (!m) throw new Error(`${f}: 파일 이름은 <접두사>-r<회차>-s<과목>.json 형식이어야 함 (예: eip27-r2-s1.json)`);
+    if (!m)
+      throw new Error(`${f}: 파일 이름은 <접두사>-r<회차>-s<과목>.json 또는 <접두사>-practical-r<회차>.json 형식이어야 함 (예: eip27-r2-s1.json)`);
     const [, prefix, roundStr, subjectNo] = m;
     const slug = FILE_PREFIX_TO_CERT[prefix];
     if (!slug) throw new Error(`${f}: 파일 이름 접두사로 자격증을 알 수 없음 (${Object.keys(FILE_PREFIX_TO_CERT).join(", ")})`);
@@ -134,9 +212,7 @@ export function loadAiQuestions(subjectsBySlug: Record<string, string[]>): Recor
     }
     const source = `${AI_SOURCE} ${round}회`;
     for (const q of data.questions) {
-      const dup = seen.get(q.question_id);
-      if (dup) throw new Error(`${f}: question_id ${q.question_id} 가 ${dup} 에도 있음`);
-      seen.set(q.question_id, f);
+      claim(q.question_id, f);
       const code = q.code_block?.code?.trim() ? q.code_block.code : null;
       (result[slug] ??= []).push({
         externalId: q.question_id,
@@ -148,6 +224,8 @@ export function loadAiQuestions(subjectsBySlug: Record<string, string[]>): Recor
         codeLanguage: code ? (q.code_block?.language ?? null) : null,
         choices: q.options.map((o) => o.trim()),
         answer: q.answer_index,
+        answerText: null,
+        acceptedAnswers: [],
         explanation: buildExplanation(q),
         difficulty: q.difficulty,
         questionType: q.question_type,

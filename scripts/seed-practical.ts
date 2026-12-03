@@ -24,137 +24,10 @@ function p(
   return { type: "practical", subject, question, answerText, acceptedAnswers, explanation, code };
 }
 
+/**
+ * 실기 시드 문항. 정보처리기사 실기는 scripts/data/ai/eip27-practical-r*.json 으로 옮겨 관리한다.
+ */
 export const practicalSeeds: Record<string, SeedPractical[]> = {
-  "engineer-information-processing": [
-    p(
-      "프로그래밍 언어 활용",
-      "다음 C 프로그램의 실행 결과를 쓰시오.",
-      "37",
-      ["37"],
-      "1~10의 합 55에서 3의 배수(3+6+9=18)를 continue 로 건너뛰므로 55 - 18 = 37 입니다.",
-      `#include <stdio.h>
-
-int main() {
-    int sum = 0;
-    for (int i = 1; i <= 10; i++) {
-        if (i % 3 == 0) continue;
-        sum += i;
-    }
-    printf("%d", sum);
-    return 0;
-}`,
-    ),
-    p(
-      "프로그래밍 언어 활용",
-      "다음 Java 프로그램의 실행 결과를 쓰시오.",
-      "105",
-      ["105"],
-      "f(7) = 7 × f(5) = 7 × 5 × f(3) = 7 × 5 × 3 × f(1) = 105 입니다. n 이 1 이하이면 1을 반환합니다.",
-      `public class Main {
-    static int f(int n) {
-        if (n <= 1) return 1;
-        return n * f(n - 2);
-    }
-
-    public static void main(String[] args) {
-        System.out.println(f(7));
-    }
-}`,
-    ),
-    p(
-      "프로그래밍 언어 활용",
-      "다음 Python 코드의 실행 결과를 쓰시오.",
-      "27",
-      ["27"],
-      "a[1:4] 는 [2, 3, 4] 이고 합은 9 입니다. a[::2] 는 [1, 3, 5] 로 길이 3 이므로 9 × 3 = 27 입니다. reverse() 는 합에 영향이 없습니다.",
-      `a = [1, 2, 3, 4, 5]
-b = a[1:4]
-b.reverse()
-print(sum(b) * len(a[::2]))`,
-    ),
-    p(
-      "프로그래밍 언어 활용",
-      "다음 C 프로그램의 실행 결과를 쓰시오.",
-      "60",
-      ["60"],
-      "p 는 arr[1](20)을 가리킵니다. *(p + 2) 는 arr[3] = 40, p[0] 은 20 이므로 합은 60 입니다.",
-      `#include <stdio.h>
-
-int main() {
-    int arr[5] = {10, 20, 30, 40, 50};
-    int *p = arr + 1;
-    printf("%d", *(p + 2) + p[0]);
-    return 0;
-}`,
-    ),
-    p(
-      "데이터베이스",
-      "[학생] 테이블을 점수가 높은 순서(내림차순)로 조회하려고 한다. 빈칸 ( ① ) 에 들어갈 키워드를 쓰시오.",
-      "DESC",
-      ["DESC", "DESCENDING"],
-      "ORDER BY 의 기본값은 오름차순(ASC)이며, 내림차순은 DESC 를 사용합니다.",
-      `SELECT 이름, 점수
-FROM 학생
-ORDER BY 점수 ( ① );`,
-    ),
-    p(
-      "데이터베이스",
-      "트랜잭션의 특성 중, 트랜잭션의 연산이 데이터베이스에 모두 반영되거나 전혀 반영되지 않아야 한다는 성질을 쓰시오.",
-      "원자성 (Atomicity)",
-      ["원자성", "Atomicity", "원자성(Atomicity)"],
-      "ACID 중 원자성(Atomicity)은 All or Nothing 성질이며 Commit 과 Rollback 으로 보장됩니다.",
-    ),
-    p(
-      "데이터베이스",
-      "정규화가 충분히 이루어지지 않은 릴레이션에서 발생할 수 있는 이상(Anomaly) 현상 3가지를 쓰시오.",
-      "삽입 이상, 삭제 이상, 갱신 이상",
-      [
-        "삽입 이상, 삭제 이상, 갱신 이상",
-        "삽입 이상, 갱신 이상, 삭제 이상",
-        "삭제 이상, 삽입 이상, 갱신 이상",
-        "갱신 이상, 삽입 이상, 삭제 이상",
-        "삽입, 삭제, 갱신",
-        "삽입, 갱신, 삭제",
-      ],
-      "데이터 중복으로 인해 원치 않는 데이터까지 함께 삽입·삭제되거나, 일부만 수정되어 불일치가 생기는 현상입니다. 순서는 무관하므로 표현이 다르면 직접 채점하세요.",
-    ),
-    p(
-      "소프트웨어 설계",
-      "요구사항 분석 → 설계 → 구현 → 테스트 → 유지보수 단계를 순차적으로 진행하며, 이전 단계로 돌아가기 어려운 고전적 소프트웨어 생명주기 모델을 쓰시오.",
-      "폭포수 모델 (Waterfall Model)",
-      ["폭포수 모델", "폭포수", "Waterfall", "Waterfall Model", "폭포수모형", "폭포수 모형"],
-      "폭포수 모델은 각 단계가 끝나야 다음 단계로 넘어가는 선형 순차 모델로, 요구사항 변경에 취약합니다.",
-    ),
-    p(
-      "소프트웨어 설계",
-      "호환되지 않는 인터페이스를 가진 클래스를 클라이언트가 기대하는 인터페이스로 변환하여 함께 동작하게 해주는 GoF 구조 패턴을 쓰시오.",
-      "어댑터 패턴 (Adapter)",
-      ["어댑터", "어댑터 패턴", "Adapter", "Adapter Pattern"],
-      "어댑터 패턴은 기존 클래스를 수정하지 않고 래퍼(Wrapper)를 두어 인터페이스를 맞춥니다.",
-    ),
-    p(
-      "소프트웨어 개발",
-      "입력 조건의 경계에서 오류가 발생할 확률이 높다는 점을 이용하여, 경계 값과 그 주변 값을 테스트 케이스로 선정하는 블랙박스 테스트 기법을 쓰시오.",
-      "경계값 분석 (Boundary Value Analysis)",
-      ["경계값 분석", "경계 값 분석", "경계값분석", "Boundary Value Analysis", "BVA"],
-      "예를 들어 입력 범위가 1~100 이면 0, 1, 100, 101 등을 테스트합니다.",
-    ),
-    p(
-      "정보시스템 구축 관리",
-      "공격자가 웹 애플리케이션의 입력값에 SQL 구문을 삽입하여 데이터베이스를 비정상적으로 조회·조작하는 공격 기법을 쓰시오.",
-      "SQL 인젝션 (SQL Injection)",
-      ["SQL Injection", "SQL 인젝션", "SQL 삽입", "SQLi", "SQL 삽입 공격"],
-      "Prepared Statement(바인딩 변수) 사용과 입력값 검증으로 방어합니다.",
-    ),
-    p(
-      "정보시스템 구축 관리",
-      "네트워크에서 IP 주소를 물리 주소(MAC 주소)로 변환해 주는 프로토콜의 영문 약어를 쓰시오.",
-      "ARP",
-      ["ARP", "Address Resolution Protocol"],
-      "반대로 MAC 주소를 IP 주소로 변환하는 프로토콜은 RARP 입니다.",
-    ),
-  ],
-
   "engineer-information-security": [
     p(
       "네트워크 보안",
@@ -226,5 +99,59 @@ ORDER BY 점수 ( ① );`,
       ["tracert", "tracert.exe"],
       "리눅스에서는 traceroute 명령을 사용합니다. TTL 값을 1씩 늘리며 각 홉의 응답을 확인합니다.",
     ),
+  ],
+};
+
+/**
+ * 더 이상 쓰지 않는 실기 시드 문항. 시드 실행 시 유형·본문·코드가 모두 같은 기존 행(문항 ID 없음)을 삭제한다.
+ * 정보처리기사: 실기 1회차의 코드 해석 문항을 파이썬 재귀 함수로 통일하면서 뺀 C·Java·Python 문항 4개
+ */
+export const retiredPracticalSeeds: Record<string, { question: string; code: string | null }[]> = {
+  "engineer-information-processing": [
+    {
+      question: "다음 C 프로그램의 실행 결과를 쓰시오.",
+      code: `#include <stdio.h>
+
+int main() {
+    int sum = 0;
+    for (int i = 1; i <= 10; i++) {
+        if (i % 3 == 0) continue;
+        sum += i;
+    }
+    printf("%d", sum);
+    return 0;
+}`,
+    },
+    {
+      question: "다음 Java 프로그램의 실행 결과를 쓰시오.",
+      code: `public class Main {
+    static int f(int n) {
+        if (n <= 1) return 1;
+        return n * f(n - 2);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(f(7));
+    }
+}`,
+    },
+    {
+      question: "다음 Python 코드의 실행 결과를 쓰시오.",
+      code: `a = [1, 2, 3, 4, 5]
+b = a[1:4]
+b.reverse()
+print(sum(b) * len(a[::2]))`,
+    },
+    {
+      question: "다음 C 프로그램의 실행 결과를 쓰시오.",
+      code: `#include <stdio.h>
+
+int main() {
+    int arr[5] = {10, 20, 30, 40, 50};
+    int *p = arr + 1;
+    printf("%d", *(p + 2) + p[0]);
+    return 0;
+}`,
+    },
   ],
 };

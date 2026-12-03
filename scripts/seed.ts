@@ -6,7 +6,7 @@ import { and, eq, inArray, isNotNull, isNull, notInArray, notLike, sql } from "d
 import { createDb } from "../src/db/client";
 import { certifications, questions, schedules } from "../src/db/schema";
 import { seedCerts } from "./seed-data";
-import { practicalSeeds } from "./seed-practical";
+import { practicalSeeds, retiredPracticalSeeds } from "./seed-practical";
 import { AI_SOURCE, loadAiQuestions } from "./ai-questions";
 import { PAST_EXAM_ID_PREFIX } from "../src/lib/question-filter";
 
@@ -184,6 +184,34 @@ async function main() {
     let aiSynced = 0;
     let aiRemoved = 0;
     const aiRows = aiQuestions[info.slug] ?? [];
+
+    // 시드로 넣었던 문항(externalId 없음)이 AI 문항 파일로 옮겨졌으면, 유형·본문·코드가 같은 기존 행에 문항 ID 를 붙여 연결한다.
+    // 새 행을 만들지 않으므로 그 문항을 가리키는 응시 기록이 유지된다. (예: 정보처리기사 실기 시드 → eip27-practical-r1.json)
+    if (aiRows.length) {
+      const unlinked = await db
+        .select({ id: questions.id, type: questions.type, question: questions.question, code: questions.code })
+        .from(questions)
+        .where(and(eq(questions.certId, row.id), isNull(questions.externalId)));
+      for (const u of unlinked) {
+        const match = aiRows.find((q) => q.type === u.type && q.question === u.question && (q.code ?? null) === (u.code ?? null));
+        if (match) await db.update(questions).set({ externalId: match.externalId }).where(eq(questions.id, u.id));
+      }
+    }
+
+    // 더 이상 쓰지 않는 실기 시드 문항 삭제 (유형·본문·코드가 모두 같은 행만)
+    for (const r of retiredPracticalSeeds[info.slug] ?? []) {
+      await db
+        .delete(questions)
+        .where(
+          and(
+            eq(questions.certId, row.id),
+            eq(questions.type, "practical"),
+            isNull(questions.externalId),
+            eq(questions.question, r.question),
+            r.code ? eq(questions.code, r.code) : isNull(questions.code),
+          ),
+        );
+    }
     // AI 문항 = externalId 가 있고 기출 복원(itce:)이 아닌 문항. 직접 작성 문항(externalId NULL)은 notLike 결과가 NULL 이라 제외된다.
     const isAiRow = and(eq(questions.certId, row.id), notLike(questions.externalId, `${PAST_EXAM_ID_PREFIX}%`));
     for (let i = 0; i < aiRows.length; i += 100) {
@@ -209,6 +237,8 @@ async function main() {
                 ["majorTopic", "major_topic"],
                 ["minorTopic", "minor_topic"],
                 ["keywordTag", "keyword_tag"],
+                ["answerText", "answer_text"],
+                ["acceptedAnswers", "accepted_answers"],
               ] as const
             ).map(([key, col]) => [key, sql.raw(`excluded."${col}"`)]),
           ),
