@@ -1,0 +1,506 @@
+{
+  "exam_type": "practical",
+  "questions": [
+    {
+      "question_id": "EIP27-P-R2-0001",
+      "subject_name": "프로그래밍 언어 활용",
+      "major_topic": "프로그래밍 언어 활용",
+      "minor_topic": "기본문법 활용",
+      "keyword_tag": "C언어 배열과 최댓값·최솟값",
+      "difficulty": "EASY",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 C 프로그램의 실행 결과를 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": "c",
+        "code": "#include <stdio.h>\n\nint main() {\n    int a[] = {3, 8, 1, 9, 4};\n    int i, max = a[0], min = a[0];\n    for (i = 1; i < 5; i++) {\n        if (a[i] > max) max = a[i];\n        if (a[i] < min) min = a[i];\n    }\n    printf(\"%d\", max - min);\n    return 0;\n}"
+      },
+      "answer_text": "8",
+      "accepted_answers": [
+        "8"
+      ],
+      "explanation": {
+        "summary": "배열을 한 번 순회하며 최댓값과 최솟값을 갱신한 뒤 그 차이를 출력합니다.",
+        "correct_reason": "max 와 min 을 a[0] = 3 으로 시작해 8, 1, 9, 4 를 차례로 비교하면 max = 9, min = 1 이 됩니다. 따라서 9 - 1 = 8 이 출력됩니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R2-0002",
+      "subject_name": "프로그래밍 언어 활용",
+      "major_topic": "프로그래밍 언어 활용",
+      "minor_topic": "기본문법 활용",
+      "keyword_tag": "C언어 문자열과 포인터 순회",
+      "difficulty": "MEDIUM",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 C 프로그램의 실행 결과를 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": "c",
+        "code": "#include <stdio.h>\n\nint main() {\n    char *s = \"HeLLo World\";\n    int cnt = 0;\n    while (*s) {\n        if (*s >= 'A' && *s <= 'Z') cnt++;\n        s++;\n    }\n    printf(\"%d\", cnt);\n    return 0;\n}"
+      },
+      "answer_text": "4",
+      "accepted_answers": [
+        "4"
+      ],
+      "explanation": {
+        "summary": "포인터 s 가 문자열의 각 문자를 차례로 가리키며, 널 문자('\\0')를 만나면 반복이 끝납니다.",
+        "correct_reason": "\"HeLLo World\" 에서 'A' ~ 'Z' 범위의 대문자는 H, L, L, W 4개입니다. *s 가 널 문자가 되면 조건이 거짓(0)이 되어 반복을 마치므로 4 가 출력됩니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R2-0003",
+      "subject_name": "프로그래밍 언어 활용",
+      "major_topic": "프로그래밍 언어 활용",
+      "minor_topic": "기본문법 활용",
+      "keyword_tag": "C언어 구조체와 포인터",
+      "difficulty": "MEDIUM",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 C 프로그램의 실행 결과를 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": "c",
+        "code": "#include <stdio.h>\n\nstruct Student {\n    char name[10];\n    int kor, eng;\n};\n\nint main() {\n    struct Student s[3] = {{\"Kim\", 80, 90}, {\"Lee\", 95, 70}, {\"Park\", 85, 88}};\n    struct Student *best = &s[0];\n    int i;\n    for (i = 1; i < 3; i++) {\n        if (s[i].kor + s[i].eng > best->kor + best->eng)\n            best = &s[i];\n    }\n    printf(\"%s %d\", best->name, best->kor + best->eng);\n    return 0;\n}"
+      },
+      "answer_text": "Park 173",
+      "accepted_answers": [
+        "Park 173"
+      ],
+      "explanation": {
+        "summary": "구조체 포인터 best 가 국어 + 영어 합계가 가장 큰 학생을 가리키도록 갱신합니다.",
+        "correct_reason": "합계는 Kim 80 + 90 = 170, Lee 95 + 70 = 165, Park 85 + 88 = 173 입니다. best 는 Kim 에서 시작해 Lee(165)는 더 작아 그대로이고 Park(173)에서 갱신되므로 'Park 173' 이 출력됩니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R2-0004",
+      "subject_name": "프로그래밍 언어 활용",
+      "major_topic": "프로그래밍 언어 활용",
+      "minor_topic": "기본문법 활용",
+      "keyword_tag": "C언어 비트 연산자",
+      "difficulty": "HARD",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 C 프로그램의 실행 결과를 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": "c",
+        "code": "#include <stdio.h>\n\nint main() {\n    int x = 13, cnt = 0;\n    while (x) {\n        cnt += x & 1;\n        x >>= 1;\n    }\n    printf(\"%d %d\", cnt, 13 ^ 7);\n    return 0;\n}"
+      },
+      "answer_text": "3 10",
+      "accepted_answers": [
+        "3 10"
+      ],
+      "explanation": {
+        "summary": "x & 1 은 가장 낮은 비트, x >>= 1 은 오른쪽으로 한 비트 이동이며, ^ 는 비트 단위 XOR 입니다.",
+        "correct_reason": "13 은 2진수 1101 입니다. 반복하며 낮은 비트부터 1, 0, 1, 1 을 더하므로 cnt = 3 이고, x 가 0 이 되면 끝납니다. 13 ^ 7 은 1101 ^ 0111 = 1010 = 10 입니다. 따라서 '3 10' 이 출력됩니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R2-0005",
+      "subject_name": "프로그래밍 언어 활용",
+      "major_topic": "프로그래밍 언어 활용",
+      "minor_topic": "언어특성 활용",
+      "keyword_tag": "Java 오버라이딩과 다형성",
+      "difficulty": "EASY",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": "java",
+        "code": "class Animal {\n    String sound() { return \"Hi\"; }\n}\n\nclass Dog extends Animal {\n    String sound() { return \"Bow\"; }\n}\n\nclass Cat extends Animal {\n    String sound() { return \"Meow\"; }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Animal[] animals = { new Dog(), new Cat(), new Animal() };\n        for (Animal a : animals) System.out.print(a.sound());\n    }\n}"
+      },
+      "answer_text": "BowMeowHi",
+      "accepted_answers": [
+        "BowMeowHi"
+      ],
+      "explanation": {
+        "summary": "Animal 타입 배열에 담겨 있어도 실제 객체의 오버라이딩된 메서드가 호출됩니다(동적 바인딩).",
+        "correct_reason": "배열의 실제 객체는 Dog, Cat, Animal 이므로 sound() 는 각각 \"Bow\", \"Meow\", \"Hi\" 를 반환합니다. print 는 줄바꿈 없이 이어 출력하므로 'BowMeowHi' 가 됩니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R2-0006",
+      "subject_name": "프로그래밍 언어 활용",
+      "major_topic": "프로그래밍 언어 활용",
+      "minor_topic": "언어특성 활용",
+      "keyword_tag": "Java 매개변수 전달(참조값 전달)",
+      "difficulty": "HARD",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": "java",
+        "code": "public class Main {\n    static void change(int[] arr, int n) {\n        arr[0] = 100;\n        n = 100;\n        arr = new int[]{7, 7};\n        arr[1] = 50;\n    }\n\n    public static void main(String[] args) {\n        int[] a = {1, 2};\n        int n = 1;\n        change(a, n);\n        System.out.print(a[0] + \" \" + a[1] + \" \" + n);\n    }\n}"
+      },
+      "answer_text": "100 2 1",
+      "accepted_answers": [
+        "100 2 1"
+      ],
+      "explanation": {
+        "summary": "Java 는 항상 값을 복사해 전달합니다. 배열은 참조값이 복사되므로 같은 배열을 수정할 수 있지만, 매개변수에 새 배열을 대입해도 원래 변수는 바뀌지 않습니다.",
+        "correct_reason": "arr[0] = 100 은 main 의 a 와 같은 배열을 수정하므로 a[0] 이 100 이 됩니다. n = 100 은 복사된 지역 변수만 바꿉니다. arr = new int[]{7, 7} 이후의 arr[1] = 50 은 새로 만든 배열을 수정하므로 a[1] 은 2 그대로입니다. 따라서 '100 2 1' 이 출력됩니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R2-0007",
+      "subject_name": "프로그래밍 언어 활용",
+      "major_topic": "프로그래밍 언어 활용",
+      "minor_topic": "기본문법 활용",
+      "keyword_tag": "Java 정수 나눗셈과 형 변환",
+      "difficulty": "MEDIUM",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": "java",
+        "code": "public class Main {\n    public static void main(String[] args) {\n        int a = 7, b = 2;\n        double c = a / b;\n        double d = (double) a / b;\n        System.out.print(c + \" \" + d + \" \" + a % b);\n    }\n}"
+      },
+      "answer_text": "3.0 3.5 1",
+      "accepted_answers": [
+        "3.0 3.5 1"
+      ],
+      "explanation": {
+        "summary": "정수끼리 나누면 몫만 남는 정수 나눗셈이 되고, 한쪽을 double 로 바꾸면 실수 나눗셈이 됩니다.",
+        "correct_reason": "a / b 는 정수 나눗셈이라 3 이 되고, double 변수 c 에 저장되며 3.0 이 됩니다. (double) a / b 는 a 를 먼저 7.0 으로 바꾼 뒤 나누므로 3.5 입니다. a % b 는 7 을 2 로 나눈 나머지 1 입니다. 따라서 '3.0 3.5 1' 이 출력됩니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R2-0008",
+      "subject_name": "프로그래밍 언어 활용",
+      "major_topic": "프로그래밍 언어 활용",
+      "minor_topic": "라이브러리 활용",
+      "keyword_tag": "Java String과 StringBuilder",
+      "difficulty": "MEDIUM",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 Java 프로그램의 실행 결과를 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": "java",
+        "code": "public class Main {\n    public static void main(String[] args) {\n        String s = \"ab\";\n        s.concat(\"cd\");\n        StringBuilder sb = new StringBuilder(\"ab\");\n        sb.append(\"cd\").reverse();\n        System.out.print(s + \" \" + sb);\n    }\n}"
+      },
+      "answer_text": "ab dcba",
+      "accepted_answers": [
+        "ab dcba"
+      ],
+      "explanation": {
+        "summary": "String 은 불변(immutable) 객체라 concat 의 결과를 다시 대입하지 않으면 원래 문자열이 그대로이고, StringBuilder 는 자기 자신을 수정합니다.",
+        "correct_reason": "s.concat(\"cd\") 는 \"abcd\" 라는 새 문자열을 만들지만 s 에 대입하지 않았으므로 s 는 \"ab\" 그대로입니다. sb 는 append 로 \"abcd\" 가 된 뒤 reverse 로 \"dcba\" 가 됩니다. 따라서 'ab dcba' 가 출력됩니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R2-0009",
+      "subject_name": "데이터베이스 구축",
+      "major_topic": "SQL 응용",
+      "minor_topic": "응용 SQL 작성",
+      "keyword_tag": "DISTINCT(중복 제거)",
+      "difficulty": "EASY",
+      "question_type": "SQL_QUERY",
+      "question_text": "[사원] 테이블에서 부서명을 중복 없이 한 번씩만 조회하려고 한다. 빈칸 ( ① ) 에 들어갈 키워드를 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": "sql",
+        "code": "SELECT ( ① ) 부서\nFROM 사원;"
+      },
+      "answer_text": "DISTINCT",
+      "accepted_answers": [
+        "DISTINCT"
+      ],
+      "explanation": {
+        "summary": "SELECT 절에서 DISTINCT 를 쓰면 중복된 행을 하나만 남기고 제거합니다.",
+        "correct_reason": "SELECT DISTINCT 부서 FROM 사원; 은 같은 부서가 여러 번 나와도 한 번씩만 조회합니다. 기본값인 ALL 은 중복을 그대로 둡니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R2-0010",
+      "subject_name": "데이터베이스 구축",
+      "major_topic": "SQL 응용",
+      "minor_topic": "응용 SQL 작성",
+      "keyword_tag": "UPDATE와 WHERE 조건",
+      "difficulty": "MEDIUM",
+      "question_type": "SQL_QUERY",
+      "question_text": "[상품] 테이블이 다음과 같을 때, 아래 SQL 문을 순서대로 실행한 결과를 쓰시오.\n\n| 상품명 | 가격 | 재고 |\n| --- | --- | --- |\n| A | 1000 | 5 |\n| B | 2000 | 20 |\n| C | 3000 | 8 |\n| D | 4000 | 15 |",
+      "context_box": null,
+      "code_block": {
+        "language": "sql",
+        "code": "UPDATE 상품\nSET 가격 = 가격 * 0.9\nWHERE 재고 < 10;\n\nSELECT SUM(가격) FROM 상품;"
+      },
+      "answer_text": "9600",
+      "accepted_answers": [
+        "9600"
+      ],
+      "explanation": {
+        "summary": "재고가 10 미만인 상품(A, C)만 가격이 10% 할인된 뒤 전체 가격을 합산합니다.",
+        "correct_reason": "UPDATE 문은 재고 < 10 인 A(5), C(8)의 가격만 0.9 배로 바꿔 A = 900, C = 2700 이 됩니다. B(2000)와 D(4000)는 그대로이므로 합계는 900 + 2000 + 2700 + 4000 = 9600 입니다. WHERE 절을 무시하면 9000 이 됩니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R2-0011",
+      "subject_name": "데이터베이스 구축",
+      "major_topic": "SQL 응용",
+      "minor_topic": "응용 SQL 작성",
+      "keyword_tag": "상관 서브쿼리와 그룹별 최댓값",
+      "difficulty": "HARD",
+      "question_type": "SQL_QUERY",
+      "question_text": "[사원] 테이블이 다음과 같을 때, 아래 SQL 문의 실행 결과를 쓰시오.\n\n| 이름 | 부서 | 급여 |\n| --- | --- | --- |\n| A | 영업 | 400 |\n| B | 영업 | 400 |\n| C | 개발 | 500 |\n| D | 개발 | 450 |\n| E | 인사 | 300 |",
+      "context_box": null,
+      "code_block": {
+        "language": "sql",
+        "code": "SELECT COUNT(*)\nFROM 사원 A\nWHERE 급여 = (SELECT MAX(급여)\n              FROM 사원 B\n              WHERE B.부서 = A.부서);"
+      },
+      "answer_text": "4",
+      "accepted_answers": [
+        "4"
+      ],
+      "explanation": {
+        "summary": "서브쿼리가 바깥 행의 부서(A.부서)마다 그 부서의 최고 급여를 구하므로, 부서별 최고 급여를 받는 사원 수를 셉니다.",
+        "correct_reason": "부서별 최고 급여는 영업 400, 개발 500, 인사 300 입니다. 이 급여를 받는 사원은 영업의 A, B(동점), 개발의 C, 인사의 E 로 4명입니다. 부서 조건 없이 전체 최고 급여(500)와 비교하면 1 이 됩니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R2-0012",
+      "subject_name": "소프트웨어 개발",
+      "major_topic": "서버 프로그램 구현",
+      "minor_topic": "공통 모듈 구현",
+      "keyword_tag": "디자인 패턴(데코레이터)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "객체의 결합을 통해 기능을 동적으로 유연하게 확장할 수 있게 하는 GoF 구조 패턴으로, 상속을 쓰지 않고 기존 객체를 감싸(Wrapping) 새로운 책임을 덧붙이는 패턴을 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "answer_text": "데코레이터 패턴 (Decorator)",
+      "accepted_answers": [
+        "데코레이터",
+        "데코레이터 패턴",
+        "Decorator",
+        "Decorator Pattern"
+      ],
+      "explanation": {
+        "summary": "기존 객체를 감싸 실행 중에 기능을 덧붙이는 구조 패턴은 데코레이터 패턴입니다.",
+        "correct_reason": "데코레이터는 원래 객체와 같은 인터페이스를 구현한 감싸는 객체를 겹겹이 씌워, 하위 클래스를 늘리지 않고도 필요한 기능을 조합할 수 있게 합니다. Java 의 BufferedReader(new FileReader(...)) 가 대표적인 예입니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R2-0013",
+      "subject_name": "소프트웨어 개발",
+      "major_topic": "애플리케이션 테스트 관리",
+      "minor_topic": "애플리케이션 테스트케이스 설계",
+      "keyword_tag": "테스트 오라클",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "테스트 결과가 올바른지 판단하기 위해 사전에 정의해 둔 참(True) 값을 입력해 실제 결과와 비교하는 기법(또는 그 기준)을 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "answer_text": "테스트 오라클 (Test Oracle)",
+      "accepted_answers": [
+        "테스트 오라클",
+        "오라클",
+        "Test Oracle",
+        "Oracle"
+      ],
+      "explanation": {
+        "summary": "테스트 결과의 정답 여부를 판단하는 기준이 되는 참 값과 그 비교 기법을 테스트 오라클이라고 합니다.",
+        "correct_reason": "테스트 오라클에는 모든 입력에 대한 기대 결과를 제공하는 참(True) 오라클, 일부 입력에 대해서만 제공하는 샘플링 오라클, 결과를 추정하는 추정(휴리스틱) 오라클, 이전 결과와 비교하는 일관성 검사 오라클이 있습니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R2-0014",
+      "subject_name": "소프트웨어 개발",
+      "major_topic": "통합 구현",
+      "minor_topic": "모듈 구현",
+      "keyword_tag": "리팩토링(Refactoring)",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "프로그램의 외부 동작(기능)은 바꾸지 않으면서, 중복 제거·이름 변경·메서드 분리 등으로 내부 구조를 개선해 코드를 이해하고 수정하기 쉽게 만드는 작업을 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "answer_text": "리팩토링 (Refactoring)",
+      "accepted_answers": [
+        "리팩토링",
+        "리팩터링",
+        "Refactoring"
+      ],
+      "explanation": {
+        "summary": "외부 동작은 그대로 두고 내부 구조만 개선하는 작업은 리팩토링입니다.",
+        "correct_reason": "리팩토링은 기능 추가가 아니라 코드의 가독성과 유지보수성을 높이는 작업입니다. 동작이 바뀌지 않았는지 확인하기 위해 테스트 코드와 함께 진행하는 것이 좋습니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R2-0015",
+      "subject_name": "데이터베이스 구축",
+      "major_topic": "데이터 입출력 구현",
+      "minor_topic": "논리 데이터 저장소 확인",
+      "keyword_tag": "이행적 함수 종속",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "릴레이션에서 A → B 이고 B → C 일 때 A → C 가 성립하는 함수적 종속으로, 제3정규형(3NF)을 만들기 위해 제거해야 하는 종속을 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "answer_text": "이행적 함수 종속 (Transitive Functional Dependency)",
+      "accepted_answers": [
+        "이행적 함수 종속",
+        "이행 함수 종속",
+        "이행적 종속",
+        "이행 종속",
+        "Transitive Dependency",
+        "Transitive Functional Dependency"
+      ],
+      "explanation": {
+        "summary": "A → B, B → C 에서 A → C 가 유도되는 종속은 이행적 함수 종속이며, 이를 제거하면 3NF 가 됩니다.",
+        "correct_reason": "정규화는 1NF(원자값) → 2NF(부분 함수 종속 제거) → 3NF(이행적 함수 종속 제거) → BCNF(결정자가 후보키가 아닌 종속 제거) 순으로 진행합니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R2-0016",
+      "subject_name": "데이터베이스 구축",
+      "major_topic": "SQL 응용",
+      "minor_topic": "응용 SQL 작성",
+      "keyword_tag": "DCL(REVOKE)",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "데이터 제어어(DCL) 중 사용자에게 부여했던 데이터베이스 객체의 권한을 회수하는 명령어를 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "answer_text": "REVOKE",
+      "accepted_answers": [
+        "REVOKE"
+      ],
+      "explanation": {
+        "summary": "권한 부여는 GRANT, 권한 회수는 REVOKE 입니다.",
+        "correct_reason": "예를 들어 REVOKE SELECT ON 사원 FROM USER_A; 는 USER_A 의 사원 테이블 조회 권한을 회수합니다. CASCADE 옵션을 붙이면 그 사용자가 다른 사용자에게 다시 부여한 권한까지 함께 회수합니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R2-0017",
+      "subject_name": "정보시스템 구축 관리",
+      "major_topic": "소프트웨어 개발 보안 구축",
+      "minor_topic": "SW 개발 보안 설계",
+      "keyword_tag": "제로데이 공격",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "소프트웨어의 보안 취약점이 알려진 뒤, 이를 해결하는 보안 패치가 배포되기 전에 그 취약점을 악용해 이루어지는 공격을 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "answer_text": "제로데이 공격 (Zero-day Attack)",
+      "accepted_answers": [
+        "제로데이 공격",
+        "제로데이",
+        "제로 데이 공격",
+        "Zero-day",
+        "Zero-day Attack",
+        "Zero Day Attack"
+      ],
+      "explanation": {
+        "summary": "패치가 나오기 전의 알려지지 않았거나 막지 못한 취약점을 노리는 공격은 제로데이 공격입니다.",
+        "correct_reason": "방어 수단이 마련되기 전에 공격이 이루어지므로 시그니처 기반 탐지로는 막기 어렵습니다. 이상 탐지, 최소 권한 운영, 신속한 패치 적용 체계 등으로 피해를 줄입니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R2-0018",
+      "subject_name": "정보시스템 구축 관리",
+      "major_topic": "소프트웨어 개발 보안 구축",
+      "minor_topic": "SW 개발 보안 설계",
+      "keyword_tag": "대칭키 암호 알고리즘(AES)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "미국 표준 기술 연구소(NIST)가 DES 를 대체하기 위해 채택한 대칭키 블록 암호 알고리즘으로, 128비트 블록을 사용하고 키 길이로 128·192·256비트를 지원하는 알고리즘을 영문 약어로 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "answer_text": "AES",
+      "accepted_answers": [
+        "AES",
+        "Advanced Encryption Standard"
+      ],
+      "explanation": {
+        "summary": "DES 를 대체한 미국 표준 대칭키 블록 암호는 AES 입니다.",
+        "correct_reason": "AES 는 SPN 구조를 사용하며 키 길이에 따라 10·12·14 라운드를 수행합니다. 56비트 키를 쓰는 DES 가 무차별 대입 공격에 취약해지면서 표준으로 채택되었습니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R2-0019",
+      "subject_name": "프로그래밍 언어 활용",
+      "major_topic": "응용 SW 기초 기술 활용",
+      "minor_topic": "네트워크 기초 활용",
+      "keyword_tag": "IP 자동 할당 프로토콜(DHCP)",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "네트워크에 접속한 호스트에 IP 주소, 서브넷 마스크, 기본 게이트웨이, DNS 서버 주소 등을 자동으로 할당해 주는 프로토콜을 영문 약어로 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "answer_text": "DHCP",
+      "accepted_answers": [
+        "DHCP",
+        "Dynamic Host Configuration Protocol"
+      ],
+      "explanation": {
+        "summary": "IP 주소 등 네트워크 설정을 자동으로 할당하는 프로토콜은 DHCP 입니다.",
+        "correct_reason": "클라이언트가 DHCP Discover 를 브로드캐스트하면 서버가 Offer 로 주소를 제안하고, Request 와 Ack 를 거쳐 주소가 일정 기간(임대 기간) 할당됩니다."
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIP27-P-R2-0020",
+      "subject_name": "프로그래밍 언어 활용",
+      "major_topic": "응용 SW 기초 기술 활용",
+      "minor_topic": "운영체제 기초 활용",
+      "keyword_tag": "페이지 교체 알고리즘(LRU)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "가상 기억 장치의 페이지 교체 알고리즘 중, 각 페이지가 마지막으로 사용된 시점을 기록해 두고 가장 오랫동안 사용되지 않은 페이지를 교체하는 알고리즘을 영문 약어로 쓰시오.",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "answer_text": "LRU",
+      "accepted_answers": [
+        "LRU",
+        "Least Recently Used"
+      ],
+      "explanation": {
+        "summary": "가장 오랫동안 사용되지 않은 페이지를 교체하는 알고리즘은 LRU 입니다.",
+        "correct_reason": "LRU 는 최근에 쓰인 페이지는 곧 다시 쓰일 가능성이 높다는 구역성(Locality)을 이용합니다. 사용 횟수가 가장 적은 페이지를 교체하는 LFU, 가장 먼저 들어온 페이지를 교체하는 FIFO 와 구분합니다."
+      },
+      "source_type": "AI_GENERATED"
+    }
+  ]
+}
