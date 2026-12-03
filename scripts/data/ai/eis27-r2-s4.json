@@ -1,0 +1,646 @@
+{
+  "subject_number": 4,
+  "subject_name": "정보보안 일반",
+  "questions": [
+    {
+      "question_id": "EIS27-R2-S4-0001",
+      "major_topic": "1. 보안요소 기술",
+      "minor_topic": "인증",
+      "keyword_tag": "생체 인증 오류율(FAR·FRR·CER)",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "생체 인증 시스템의 성능을 평가하는 지표인 오수락률(FAR), 오거부율(FRR), 교차오류율(CER/EER)에 대한 설명으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "인증 임계치(Threshold)를 높여 본인 검증 기준을 엄격하게 만들면 FAR과 FRR이 모두 증가한다.",
+        "FAR과 FRR이 서로 같아지는 지점의 오류율을 교차오류율(CER/EER)이라 하며, 이 값이 낮을수록 인식 성능이 우수하다.",
+        "본인이 인증을 시도했으나 시스템이 타인으로 잘못 판단하여 거부하는 비율을 오수락률(FAR)이라고 한다.",
+        "FRR을 낮추기 위해 인증 임계치를 낮추면 보안성은 강화되지만 사용자 편의성이 크게 저하된다."
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "교차오류율(CER/EER)은 오수락률(FAR)과 오거부율(FRR)이 일치하는 지점의 값으로, 낮을수록 생체 인증 시스템의 성능이 뛰어납니다.",
+        "correct_reason": "생체 인증에서 FAR(False Acceptance Rate)은 타인을 본인으로 잘못 승인하는 비율, FRR(False Rejection Rate)은 본인을 타인으로 잘못 거부하는 비율입니다. 두 지표는 임계치에 따라 반비례(Trade-off) 관계에 있으며, FAR과 FRR이 교차하여 같아지는 지점의 오류율인 CER(Crossover Error Rate) 또는 EER(Equal Error Rate)이 작을수록 시스템의 전반적인 정확도가 높습니다.",
+        "wrong_reasons": [
+          "인증 임계치를 높이면 타인 수락(FAR)은 감소하지만, 본인 거부(FRR)는 증가합니다.",
+          "FAR과 FRR이 같아지는 교차오류율(CER/EER)이 낮을수록 성능이 우수하다는 설명이 옳습니다.",
+          "본인을 잘못 거부하는 비율은 오수락률(FAR)이 아니라 오거부율(FRR)입니다.",
+          "인증 임계치를 낮추면 본인 거부(FRR)가 줄어 사용자 편의성은 높아지지만, 타인 수락(FAR)이 늘어나 보안성은 약화됩니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S4-0002",
+      "major_topic": "1. 보안요소 기술",
+      "minor_topic": "인증",
+      "keyword_tag": "FIDO2(WebAuthn·CTAP)와 패스키",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "차세대 인증 표준인 FIDO2(WebAuthn·CTAP) 및 패스키(Passkey)의 동작 원리와 보안 특성에 대한 설명으로 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "사용자의 생체 정보를 서비스 제공자(RP)의 중앙 서버에 직접 전송하여 저장한 뒤 로그인 시마다 대조한다.",
+        "CTAP(Client to Authenticator Protocol)는 웹 브라우저가 원격 인증 서버(RP)와 REST API로 통신하는 규격이다.",
+        "인증 장치에서 생성한 공개키 쌍과 도메인(Origin) 바인딩을 사용하므로 피싱 사이트로의 자격 증명 탈취를 방어할 수 있다.",
+        "패스키(Passkey)는 단일 기기에만 영구 귀속되어 클라우드 계정 등을 통한 기기 간 동기화를 전혀 지원하지 않는다."
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "FIDO2는 공개키 암호와 도메인 바인딩을 기반으로 생체 정보를 서버에 전송하지 않으며 피싱 공격에 강한 인증을 제공합니다.",
+        "correct_reason": "FIDO2는 웹 표준 API인 WebAuthn(웹 브라우저·OS와 서비스 서버 간)과 CTAP2(단말 클라이언트와 외부 보안키 등 인증장치 간)로 구성됩니다. 등록 시 인증장치 내부에서 공개키 쌍을 생성해 개인키는 로컬에 보관하고 공개키만 서버에 등록하며, 인증 시 접속 도메인(Origin)을 검증에 포함하므로 피싱 사이트에서 재사용할 수 없습니다.",
+        "wrong_reasons": [
+          "사용자의 생체 정보는 단말기 내부의 안전한 영역(TEE/보안칩 등)에서만 로컬 검증되며, 서비스 서버로 전송되지 않습니다.",
+          "CTAP는 클라이언트 단말과 외부 인증장치(USB 보안키, 스마트폰 등) 간의 통신 규격이며, 브라우저와 서버(RP) 간 규격은 WebAuthn입니다.",
+          "공개키 쌍과 도메인(Origin) 바인딩으로 피싱 공격을 방어한다는 설명이 옳습니다.",
+          "패스키(Passkey)는 기기 귀속형(Device-bound)뿐만 아니라 클라우드 키체인 등을 통해 여러 기기 간 안전하게 동기화되는 다중 기기(Multi-device) 자격 증명을 핵심 특징으로 합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S4-0003",
+      "major_topic": "1. 보안요소 기술",
+      "minor_topic": "인증",
+      "keyword_tag": "디바이스 인증(802.1X·TPM)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "기업 내부망에서 인가된 단말기만 접속을 허용하기 위해 활용하는 디바이스 인증 기술(IEEE 802.1X, TPM, 기기 인증서)에 대한 설명으로 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "IEEE 802.1X 환경에서 스위치나 무선 AP는 인증자(Authenticator) 역할을 수행하며, 단말(Supplicant)과 인증 서버(RADIUS 등) 사이의 EAP 메시지를 중계한다.",
+        "TPM(Trusted Platform Module)에 내장된 보증 키(EK)의 개인키는 운영체제나 응용 프로그램이 평문으로 자유롭게 읽어 백업할 수 있다.",
+        "IEEE 802.1X는 인증이 완료되기 전에도 단말의 모든 일반 데이터 트래픽(HTTP, SSH 등)을 제어 포트와 데이터 포트로 동시에 통과시킨다.",
+        "기기 인증서를 이용한 단말 인증은 MAC 주소 필터링과 동일하게 네트워크 카드의 물리 주소만 평문 비교하므로 스푸핑이 매우 쉽다."
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "IEEE 802.1X에서 스위치·AP는 인증자(Authenticator)로서 단말(Supplicant)과 인증 서버 간 EAP 인증 메시지를 중계합니다.",
+        "correct_reason": "IEEE 802.1X 포트 기반 접근통제는 단말(Supplicant), 네트워크 접근 장비(Authenticator: 스위치·무선 AP), 인증 서버(Authentication Server: RADIUS 등) 3요소로 구성됩니다. 인증자는 인증 완료 전까지 제어 포트를 통해 EAP 인증 트래픽만 허용하고, 인증 성공 시 데이터 포트를 열어줍니다.",
+        "wrong_reasons": [
+          "IEEE 802.1X의 인증자(스위치·AP) 역할과 EAP 중계 동작을 정확히 설명한 선지입니다.",
+          "TPM의 보증 키(EK, Endorsement Key) 개인키는 하드웨어 보안 칩 내부에만 안전하게 보호되며 외부로 평문 추출할 수 없습니다.",
+          "인증 완료 전에는 EAP 인증 관련 패킷을 제외한 일반 데이터 포트는 차단 상태를 유지합니다.",
+          "기기 인증서는 공개키 기반 전자서명(예: EAP-TLS)으로 단말 신원을 검증하므로 단순 MAC 주소 스푸핑으로 우회할 수 없습니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S4-0004",
+      "major_topic": "1. 보안요소 기술",
+      "minor_topic": "접근통제",
+      "keyword_tag": "접근통제 기본 원칙(최소권한·직무분리)",
+      "difficulty": "EASY",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "다음 사례에서 위배된 접근통제 기본 원칙으로 가장 적절한 것은?",
+      "context_box": "A사의 재무 담당 직원 김 대리는 거래처 대금 지급을 위한 '지출 결의서 작성 및 지급 요청' 권한과, 해당 요청의 적정성을 최종 검토하여 이체를 실행하는 '지출 승인' 권한을 모두 보유하고 있었다. 이로 인해 김 대리는 허위 거래처를 등록한 뒤 스스로 승인하여 회사 자금을 횡령하였다.",
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "가용성의 원칙(Availability)",
+        "부인방지의 원칙(Non-repudiation)",
+        "암호학적 독립성의 원칙(Cryptographic Independence)",
+        "직무분리의 원칙(Separation of Duties)"
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "지출 요청과 최종 승인처럼 상호 견제가 필요한 중요 권한을 한 사람에게 모두 부여하지 않도록 나누는 원칙은 직무분리(SoD)입니다.",
+        "correct_reason": "직무분리(Separation of Duties, SoD)는 하나의 중요한 업무(예: 자금 지급 요청과 승인, 프로그램 개발과 운영 반영)를 수행하는 데 필요한 권한을 여러 주체에게 분산시켜, 단일 사용자의 오남용이나 내부 부정 행위(횡령 등)를 예방하는 접근통제 핵심 원칙입니다.",
+        "wrong_reasons": [
+          "가용성은 인가된 사용자가 필요할 때 자원에 정상적으로 접근할 수 있음을 보장하는 정보보호 목표입니다.",
+          "부인방지는 행위자가 자신의 행위를 사후에 부인하지 못하도록 증명하는 보안 서비스입니다.",
+          "암호학적 독립성은 접근통제 3대 기본 원칙(최소권한, 알 필요성, 직무분리)에 해당하지 않습니다.",
+          "상호 견제가 필요한 요청 권한과 승인 권한을 분리하지 않아 내부 부정이 발생한 사례이므로 직무분리 원칙 위배가 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S4-0005",
+      "major_topic": "1. 보안요소 기술",
+      "minor_topic": "접근통제",
+      "keyword_tag": "RBAC 확장 모델과 ABAC 비교",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "역할 기반 접근통제(RBAC)의 확장 모델과 속성 기반 접근통제(ABAC)에 대한 설명으로 옳지 않은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "계층적 RBAC(Hierarchical RBAC)는 상위 역할이 하위 역할의 권한을 상속(Inheritance)받아 조직 구조를 효율적으로 반영한다.",
+        "제약적 RBAC의 동적 직무분리(DSD)는 한 사용자에게 상호 배타적인 두 역할을 아예 동시에 할당(Assignment)하는 것 자체를 원천 금지한다.",
+        "ABAC은 주체, 자원, 행위, 환경(시간·위치·단말 상태 등) 속성을 조합한 정책 규칙을 통해 동적으로 접근을 허용하거나 거부한다.",
+        "세분화된 접근 조건이 많아질수록 역할 수가 기하급수적으로 늘어나는 RBAC의 역할 폭발(Role Explosion) 문제를 ABAC으로 완화할 수 있다."
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "한 사용자에게 상호 배타적 역할의 할당 자체를 금지하는 것은 정적 직무분리(SSD)이며, 동적 직무분리(DSD)는 동일 세션 내 동시 활성화를 제한합니다.",
+        "correct_reason": "제약적 RBAC(Constrained RBAC)에서 정적 직무분리(SSD, Static Separation of Duty)는 사용자에게 상호 배타적인 역할을 동시에 할당하는 것 자체를 금지합니다. 반면 동적 직무분리(DSD, Dynamic Separation of Duty)는 사용자에게 두 역할을 모두 할당할 수는 있으나, 하나의 세션 안에서 동시에 활성화(Activation)하여 사용하는 것을 제한합니다.",
+        "wrong_reasons": [
+          "계층적 RBAC은 역할 간 상하 계층을 정의해 상위 역할이 하위 역할의 권한을 계승하는 모델입니다.",
+          "동시 할당 자체를 금지하는 것은 정적 직무분리(SSD)에 대한 설명이므로 동적 직무분리(DSD)라고 기술한 선지가 옳지 않습니다.",
+          "ABAC은 주체·객체·행위·환경의 다양한 속성을 조건식으로 평가해 세밀하고 동적인 접근통제를 수행합니다.",
+          "조건별 역할을 일일이 만들어야 하는 RBAC의 역할 폭발 문제를 속성 조합 규칙으로 해결하는 것이 ABAC의 주요 장점입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S4-0006",
+      "major_topic": "1. 보안요소 기술",
+      "minor_topic": "접근통제",
+      "keyword_tag": "정보흐름 모델과 비간섭(Non-Interference)",
+      "difficulty": "HARD",
+      "question_type": "CONCEPT",
+      "question_text": "접근통제 보안 모델 중 정보흐름(Information Flow) 모델과 비간섭(Non-Interference) 모델에 대한 설명으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "정보흐름 모델은 파일이나 객체의 읽기·쓰기 권한만 검사하므로 변수 대입이나 조건문을 통한 간접적 정보 전달은 다루지 않는다.",
+        "비간섭 모델은 상위 보안 등급 사용자의 모든 명령과 상태 변화가 하위 보안 등급 사용자에게 실시간으로 노출되도록 보장한다.",
+        "비간섭 모델은 상위 보안 수준 주체의 행위가 하위 보안 수준 주체가 관찰하는 시스템 출력에 어떠한 영향도 미치지 않아야 함을 요구하여 은닉 채널을 방지한다.",
+        "격자 기반 정보흐름 모델에서는 상위 등급에서 하위 등급으로 정보가 흐르는 것은 허용하되, 동일 등급 내부의 정보 흐름은 전면 차단한다."
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "비간섭(Non-Interference) 모델은 상위 주체의 행위가 하위 주체의 관찰 결과에 전혀 영향을 주지 않도록 보장함으로써 은닉 채널을 차단합니다.",
+        "correct_reason": "비간섭 모델(Goguen-Meseguer)은 접근 행위 자체보다 시스템의 입력과 출력 간 인과관계에 주목합니다. 상위 보안 수준 주체가 수행한 입력이나 행위가 하위 보안 수준 주체에게 보이는 출력에 아무런 영향을 미치지 않으면(간섭하지 않으면), 은닉 채널(Covert Channel)을 포함한 비인가 정보 유출이 불가능함을 보장합니다.",
+        "wrong_reasons": [
+          "정보흐름 모델(Denning 등)은 명시적 접근뿐 아니라 프로그램 내 변수 전달이나 제어 흐름을 통한 간접적인 정보 흐름까지 통제합니다.",
+          "비간섭 모델은 상위 주체의 행위가 하위 주체의 관찰 출력에 노출되거나 영향을 주지 않도록 격리하는 모델입니다.",
+          "상위 주체의 행위가 하위 주체의 관찰 출력에 영향을 주지 않아야 한다는 비간섭 모델의 정의가 정확합니다.",
+          "격자 기반 정보흐름 모델은 하위 등급에서 상위 등급으로(또는 동일 등급 내) 정보가 흐르는 것을 허용하며, 상위에서 하위로 흐르는 것을 금지합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S4-0007",
+      "major_topic": "1. 보안요소 기술",
+      "minor_topic": "키 분배 프로토콜",
+      "keyword_tag": "Needham-Schroeder와 키 계층(KEK·DEK)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "대칭키 기반 키 분배 프로토콜인 Needham-Schroeder와 키 계층 구조(KEK·DEK)에 대한 설명으로 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "초기 Needham-Schroeder 대칭키 프로토콜은 티켓에 타임스탬프가 없어, 과거에 탈취된 오래된 세션키를 재전송(Replay)하는 공격에 취약점이 있었다.",
+        "키 계층 구조에서 DEK(Data Encryption Key)는 다른 암호키를 안전하게 암호화하여 전송하거나 보관할 때만 사용하는 최상위 마스터 키이다.",
+        "KDC(키 분배 센터) 기반 환경에서는 네트워크 내 사용자 수 N이 증가할수록 각 사용자가 사전에 보유해야 하는 대칭키 수도 N(N-1)/2개로 급증한다.",
+        "KEK(Key Encryption Key)는 사용자 데이터를 직접 암호화하는 데 사용되며, 평문 데이터 블록마다 매번 새로 생성되어 폐기된다."
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "Needham-Schroeder 대칭키 프로토콜은 신선도 검증용 타임스탬프가 없어 과거 세션키 재전송 공격에 취약했고, 이후 커버로스 등에서 보완되었습니다.",
+        "correct_reason": "Needham-Schroeder 대칭키 프로토콜에서는 A가 KDC로부터 받은 B용 티켓에 생성 시각(타임스탬프)이 포함되지 않아, 과거의 세션키가 유출되었을 때 공격자가 해당 티켓을 B에게 재전송하여 과거 세션키를 다시 쓰게 만드는(Denning-Sacco 공격) 취약점이 존재했습니다.",
+        "wrong_reasons": [
+          "초기 Needham-Schroeder 대칭키 프로토콜의 타임스탬프 부재로 인한 오래된 세션키 재전송 취약점 설명이 옳습니다.",
+          "실제 데이터를 암호화하는 키는 DEK이고, 그 DEK 등 하위 키를 암호화해 보호·전송하는 키가 KEK(키 암호화 키)입니다.",
+          "사용자 간 직접 공유 시 키 개수가 N(N-1)/2개가 되며, KDC를 사용하면 각 사용자는 KDC와 공유한 1개의 마스터키만 유지하면 되므로 전체 관리 키 수는 N개로 줄어듭니다.",
+          "KEK는 데이터를 직접 암호화하지 않고 DEK를 암호화해 보호하는 데 사용됩니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S4-0008",
+      "major_topic": "1. 보안요소 기술",
+      "minor_topic": "키 분배 프로토콜",
+      "keyword_tag": "디피-헬만 중간자 공격과 ECDH",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "기본 디피-헬만(Diffie-Hellman) 키 교환의 중간자 공격(MITM) 취약점과 타원곡선 디피-헬만(ECDH)에 대한 설명으로 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "기본 디피-헬만은 송신자와 수신자의 신원을 상호 검증하는 전자서명이 내장되어 있어 중간자 공격이 원천적으로 불가능하다.",
+        "중간자 공격자가 디피-헬만 공개값을 가로채 변조하더라도 양 끝단 사용자는 동일한 하나의 비밀키만 생성하므로 공격이 실패한다.",
+        "ECDH는 소인수분해 문제의 어려움에 기반하므로 기존 디피-헬만보다 훨씬 더 긴 키 길이를 사용해야 동일한 보안 강도를 얻는다.",
+        "ECDH는 타원곡선 이산대수 문제(ECDLP)에 기반하여 짧은 키 길이로 높은 보안 강도를 제공하며, 일회용 키를 쓰는 ECDHE는 전방향 비밀성(PFS)을 제공한다."
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "기본 디피-헬만은 인증 부재로 중간자 공격에 취약하며, ECDH는 ECDLP 기반으로 짧은 키 길이와 높은 효율성을, ECDHE는 전방향 비밀성을 제공합니다.",
+        "correct_reason": "기본 디피-헬만은 공개값 교환 시 상대방 인증 수단이 없어 공격자가 중간에서 각 당사자와 별도의 키를 맺는 중간자 공격(MITM)에 취약하므로 인증서·전자서명과 함께 사용해야 합니다. ECDH는 타원곡선 이산대수 문제(ECDLP)를 이용해 더 짧은 키로 동등한 보안을 제공하며, 세션마다 임시 키쌍을 생성하는 ECDHE는 서버 장기 개인키가 유출돼도 과거 세션키를 복구할 수 없는 전방향 비밀성(PFS)을 보장합니다.",
+        "wrong_reasons": [
+          "기본 디피-헬만 프로토콜 자체에는 상대방 신원을 검증하는 인증 기능이 포함되어 있지 않습니다.",
+          "중간자 공격자는 A와 공유한 키 K1, B와 공유한 키 K2를 각각 따로 생성한 뒤 중간에서 트래픽을 복호화·재암호화하여 도청할 수 있습니다.",
+          "ECDH는 소인수분해가 아니라 타원곡선 이산대수 문제(ECDLP) 기반이며, 기존 DH나 RSA보다 훨씬 짧은 키 길이로 동등한 보안 강도를 제공합니다.",
+          "ECDH의 기반 문제(ECDLP), 키 길이 효율성, ECDHE의 전방향 비밀성(PFS) 설명이 모두 정확합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S4-0009",
+      "major_topic": "1. 보안요소 기술",
+      "minor_topic": "디지털서명",
+      "keyword_tag": "PKI 신뢰 모델(계층·네트워크·복합형)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "공개키 기반 구조(PKI)의 신뢰 모델(계층형, 네트워크형, 복합형)에 대한 설명으로 옳지 않은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "계층형(Hierarchical) 모델은 최상위 루트 인증기관(Root CA)을 정점으로 하는 트리 구조로, 인증 경로 탐색이 단순하고 명확하다.",
+        "네트워크형(Mesh) 모델은 단일 루트 CA가 모든 하위 CA에 일방향 서명을 내려주므로, 상호인증(Cross-Certification)이 전혀 필요 없다.",
+        "계층형 모델에서는 최상위 루트 CA의 개인키가 침해되면 전체 신뢰 체계가 붕괴되는 단일 실패점(SPOF) 위험이 존재한다.",
+        "복합형(Hybrid) 모델은 계층형 구조로 운영되는 서로 다른 조직의 도메인들을 상호인증이나 브리지 CA(Bridge CA)로 연결해 유연성을 확보한다."
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "네트워크형(Mesh) 모델은 단일 루트 CA 없이 대등한 CA들이 상호인증(Cross-Certification)을 맺어 신뢰를 형성하는 구조입니다.",
+        "correct_reason": "네트워크형(Mesh) 신뢰 모델에서는 최상위 루트 CA가 존재하지 않으며, 각 독립적인 CA들이 동등한 위치에서 서로의 공개키를 보증하는 상호인증(Cross-Certification)을 통해 신뢰 관계를 확장합니다. 이 때문에 계층형보다 인증 경로 탐색이 복잡해질 수 있습니다.",
+        "wrong_reasons": [
+          "계층형 모델은 단일 루트 CA 아래 하위 CA가 뻗어 나가는 트리 구조이므로 인증 경로가 단순합니다.",
+          "단일 루트 CA가 일방향 서명을 내려주는 것은 계층형 모델이며, 네트워크형 모델은 CA 간 상호인증이 핵심이므로 옳지 않은 설명입니다.",
+          "계층형 모델은 루트 CA에 모든 신뢰가 집중되므로 루트 개인키 유출 시 전체가 영향을 받는 위험이 있습니다.",
+          "복합형 모델은 조직 내부는 계층형으로 구성하고, 조직 간에는 상호인증이나 브리지 CA를 결합하여 두 방식의 장점을 취합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S4-0010",
+      "major_topic": "1. 보안요소 기술",
+      "minor_topic": "디지털서명",
+      "keyword_tag": "타임스탬프(TSA)와 전자서명 요건",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "전자서명의 요구사항과 시점확인기관(TSA)을 이용한 타임스탬프(RFC 3161 기반) 서비스에 대한 설명으로 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "전자서명은 서명자의 신원 확인과 부인방지를 제공하므로, 서명된 문서를 다른 문서에 복사해 붙여도 유효한 재사용성을 보장해야 한다.",
+        "클라이언트가 TSA에 시점확인을 요청할 때는 시점확인기관이 문서 내용을 검열할 수 있도록 반드시 문서 원문 전체를 평문으로 전송해야 한다.",
+        "TSA는 요청받은 해시값과 정확한 시각 정보를 결합해 자신의 개인키로 서명한 토큰을 발급하며, 이를 통해 서명 인증서 만료 후에도 서명 시점의 유효성을 입증할 수 있다.",
+        "전자서명은 송신자가 생성한 서명을 누구나 복사해 수정할 수 있도록 변경 가능성(Mutability)을 핵심 요구사항으로 삼는다."
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "TSA는 문서 원문이 아닌 해시값에 시각 정보를 결합해 전자서명한 타임스탬프 토큰을 발급함으로써 인증서 만료 이후에도 장기 검증을 가능하게 합니다.",
+        "correct_reason": "RFC 3161 기반 TSA는 클라이언트가 보낸 문서의 해시값(Message Imprint)과 신뢰된 UTC 시각 정보를 묶어 TSA의 개인키로 전자서명한 타임스탬프 토큰을 발급합니다. 따라서 문서 원문을 TSA에 노출하지 않고도 해당 데이터가 특정 시점에 존재했음을 입증할 수 있으며, 서명자의 인증서가 만료·폐기된 뒤에도 만료 전 시점에 서명되었음을 증명(장기 검증, LTV)할 수 있습니다.",
+        "wrong_reasons": [
+          "전자서명은 위조 불가, 서명자 인증, 부인 불가, 변경 불가와 함께 다른 문서에 도용할 수 없는 '재사용 불가'를 필수 요구사항으로 합니다.",
+          "TSA 요청 시 문서 원문이 아니라 문서의 암호학적 해시값만 전송하므로 문서 내용의 기밀성이 유지됩니다.",
+          "TSA가 해시값과 시각 정보에 전자서명하여 인증서 만료 후에도 서명 시점의 유효성을 증명한다는 설명이 옳습니다.",
+          "전자서명은 서명된 문서나 서명값이 사후에 임의로 수정될 수 없도록 변경 불가(위변조 탐지)를 요구합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S4-0011",
+      "major_topic": "2. 암호학",
+      "minor_topic": "암호 알고리즘",
+      "keyword_tag": "혼돈·확산과 케르크호프스 원리",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "현대 암호 시스템 설계의 기본 원리인 섀넌(Shannon)의 혼돈(Confusion)·확산(Diffusion)과 케르크호프스(Kerckhoffs) 원리에 대한 설명으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "케르크호프스 원리는 암호 알고리즘의 내부 구조가 공격자에게 공개되더라도 비밀키만 안전하게 보호되면 시스템의 안전성이 유지되어야 한다는 원칙이다.",
+        "확산(Diffusion)은 암호문과 비밀키 사이의 통계적 관계를 최대한 복잡하게 숨기는 성질로, 주로 단순 치환(Substitution)을 통해 달성된다.",
+        "혼돈(Confusion)은 평문 1비트가 변경될 때 암호문 전체에 고르게 영향이 퍼지는 눈사태 효과를 의미하며, 주로 전치(Permutation)로 구현된다.",
+        "케르크호프스 원리에 따르면 암호 알고리즘의 소스코드와 동작 방식은 반드시 비공개(Security through Obscurity)로 유지해야만 안전하다."
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "케르크호프스 원리는 암호 알고리즘이 공개되어도 비밀키만 비밀로 유지되면 안전해야 한다는 현대 공개 검증 암호학의 기초 원칙입니다.",
+        "correct_reason": "케르크호프스 원리는 '암호 시스템은 알고리즘이 적에게 알려지더라도 키만 비밀로 유지된다면 안전해야 한다'는 원칙입니다. 또한 섀넌의 혼돈은 키와 암호문 간의 관계를 복잡하게 하여(주로 S-Box 치환), 확산은 평문의 통계적 성질을 암호문 전체에 분산시켜(주로 P-Box 순열) 암호 해독을 어렵게 합니다.",
+        "wrong_reasons": [
+          "알고리즘이 공개되어도 비밀키의 비밀성만으로 안전해야 한다는 케르크호프스 원리의 설명이 옳습니다.",
+          "암호문과 비밀키 사이의 관계를 복잡하게 숨기는 성질은 확산이 아니라 혼돈(Confusion)입니다.",
+          "평문의 변화가 암호문 전체에 퍼지는 눈사태 효과는 혼돈이 아니라 확산(Diffusion)에 해당합니다.",
+          "알고리즘 자체를 숨겨 안전을 도모하는 방식은 '은폐를 통한 보안(Security through Obscurity)'으로, 케르크호프스 원리와 반대되는 개념입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S4-0012",
+      "major_topic": "2. 암호학",
+      "minor_topic": "암호 알고리즘",
+      "keyword_tag": "부채널 공격(타이밍·DPA·오류주입)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "암호 알고리즘의 수학적 약점이 아니라 하드웨어·소프트웨어 구현 과정에서 누출되는 물리적 정보를 이용하는 부채널 공격(Side-Channel Attack)과 대응 기법에 대한 설명으로 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "차분 전력 분석(DPA) 공격은 암호 장비의 전압을 순간적으로 낮추거나 레이저를 조사해 의도적 연산 오류를 유발한 뒤 키를 역추적한다.",
+        "타이밍 공격(Timing Attack)을 방어하려면 입력값이나 비밀키 비트 값에 따라 분기문 실행 시간을 최대한 다르게 설계해야 한다.",
+        "오류 주입 공격(Fault Injection)에 대응하기 위해서는 단일 연산을 한 번만 수행한 뒤 검증 없이 즉시 결과를 외부로 출력해야 한다.",
+        "전력 분석 공격(SPA/DPA)을 방어하기 위해 중간 연산값에 난수를 결합하는 마스킹(Masking) 기법이나 전력 소모를 균일화하는 하이딩(Hiding) 기법을 적용한다."
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "전력 분석 공격에는 마스킹·하이딩으로, 타이밍 공격에는 상수 시간 구현으로, 오류 주입 공격에는 이중 연산 비교 등으로 대응합니다.",
+        "correct_reason": "부채널 공격 중 단순·차분 전력 분석(SPA/DPA)은 암호 연산 시 소비되는 전력 패턴과 중간값의 상관관계를 통계적으로 분석해 비밀키를 추출합니다. 이를 막기 위해 중간값에 임의의 난수를 섞어 연산하는 마스킹(Masking)과 전력·시간 특성을 무작위화하거나 평탄화하는 하이딩(Hiding) 기법을 사용합니다.",
+        "wrong_reasons": [
+          "전압 글리치나 레이저 조사로 연산 오류를 유발해 키를 추적하는 공격은 차분 전력 분석(DPA)이 아니라 오류 주입 공격(DFA 등)입니다.",
+          "타이밍 공격은 연산 시간 차이를 악용하므로 비밀 값에 관계없이 항상 동일한 시간이 걸리는 상수 시간(Constant-time) 구현으로 방어해야 합니다.",
+          "오류 주입 공격에 대응하려면 연산을 이중으로 수행해 결과를 비교하거나 역연산 검증을 수행해 오류 발생 시 출력을 차단해야 합니다.",
+          "마스킹과 하이딩 기법으로 SPA/DPA 전력 분석 공격에 대응한다는 설명이 옳습니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S4-0013",
+      "major_topic": "2. 암호학",
+      "minor_topic": "암호 알고리즘",
+      "keyword_tag": "스트림·블록 암호 규격 비교",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "대칭키 스트림 암호(ChaCha20) 및 블록 암호(DES·3DES·AES·ARIA·SEED)의 규격과 구조에 대한 설명으로 옳지 않은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "DES는 64비트 블록 크기를 가지며 패리티 비트를 제외한 유효 키 길이는 56비트이고, 16라운드 Feistel 구조로 동작한다.",
+        "SEED는 국내에서 개발된 128비트 블록 암호로, 키 길이에 따라 128·192·256비트를 모두 지원하며 SPN 구조의 12·14·16라운드로 동작한다.",
+        "AES는 128비트 고정 블록 크기에 128·192·256비트 키 길이를 지원하며, 키 길이에 따라 각각 10·12·14라운드의 SPN 구조를 사용한다.",
+        "ChaCha20은 ARX(덧셈·비트회전·XOR) 연산 기반의 스트림 암호로, S-Box 테이블 조회가 없어 소프트웨어 구현 속도가 빠르고 캐시 타이밍 공격에 강하다."
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "128·192·256비트 키와 12·14·16라운드 Involutional SPN 구조를 갖는 국내 암호는 SEED가 아니라 ARIA입니다.",
+        "correct_reason": "SEED는 KISA가 개발한 128비트 블록 크기의 Feistel 구조 암호로, 기본 표준은 128비트 키와 16라운드로 동작합니다. 반면 128·192·256비트 키를 지원하고 각각 12·14·16라운드의 Involutional SPN 구조로 동작하는 국내 표준 블록 암호는 ARIA입니다.",
+        "wrong_reasons": [
+          "DES는 64비트 블록, 56비트 유효 키(전체 64비트 중 8비트는 패리티), 16라운드 Feistel 구조입니다.",
+          "SEED를 128·192·256비트 키 및 12·14·16라운드 SPN 구조로 설명한 내용은 ARIA의 규격이므로 옳지 않습니다.",
+          "AES는 128비트 블록에 128/192/256비트 키(10/12/14라운드)를 사용하는 SPN 구조 블록 암호입니다.",
+          "ChaCha20은 256비트 키를 사용하는 ARX 기반 스트림 암호로 소프트웨어 고속 연산과 캐시 타이밍 공격 저항성이 우수합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S4-0014",
+      "major_topic": "2. 암호학",
+      "minor_topic": "암호 알고리즘",
+      "keyword_tag": "타원곡선 암호(ECC) 키 길이와 효율성",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "타원곡선 암호(ECC, Elliptic Curve Cryptography)를 RSA와 같은 기존 공개키 암호와 비교했을 때의 특징으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "ECC는 RSA와 동일한 보안 강도를 제공하기 위해 RSA보다 약 2배 이상 더 긴 키 길이를 사용해야 한다.",
+        "ECC는 대칭키 암호 알고리즘이므로 비밀키를 사전에 안전하게 공유해야만 통신할 수 있다.",
+        "ECC는 훨씬 짧은 키 길이(예: ECC 256비트는 RSA 3072비트와 유사한 128비트 보안 강도)로 동등한 안전성을 제공해 모바일·IoT 환경에 유리하다.",
+        "ECC는 양자컴퓨터의 쇼어(Shor) 알고리즘에 의해 전혀 해독되지 않으므로 별도의 양자내성암호(PQC) 전환이 불필요하다."
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "ECC는 타원곡선 이산대수 문제(ECDLP)의 높은 난이도 덕분에 RSA보다 훨씬 짧은 키 길이로 동등한 보안 강도와 높은 연산·대역폭 효율을 제공합니다.",
+        "correct_reason": "RSA는 준지수 시간 해독 알고리즘(수체 체법)이 존재해 128비트 보안 강도를 위해 3072비트 키가 필요하지만, ECC는 알려진 최선 고전 공격이 지수 시간(Pollard's rho) 수준이어서 256비트 키만으로 동등한 128비트 보안 강도를 달성합니다. 따라서 키 저장 공간, 통신 대역폭, 연산 전력 소비가 적어 모바일과 IoT 기기에 적합합니다.",
+        "wrong_reasons": [
+          "ECC는 RSA보다 훨씬 짧은 키 길이로 동일한 보안 강도를 달성합니다.",
+          "ECC는 공개키(비대칭키) 암호 알고리즘으로, ECDH 키 교환이나 ECDSA 전자서명 등에 활용됩니다.",
+          "짧은 키 길이로 높은 보안 강도를 제공해 자원이 제한된 환경에 유리하다는 설명이 옳습니다.",
+          "ECC 역시 이산대수 문제 기반이므로 충분히 큰 양자컴퓨터가 등장하면 쇼어(Shor) 알고리즘에 의해 다항 시간 내에 해독됩니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S4-0015",
+      "major_topic": "2. 암호학",
+      "minor_topic": "암호 알고리즘",
+      "keyword_tag": "이산대수 기반 ElGamal·DSA·Schnorr",
+      "difficulty": "HARD",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "이산대수 문제(DLP)에 기반한 ElGamal 공개키 암호에서 공개 소수 p = 23, 생성자(원시근) g = 5, 수신자의 개인키 x = 6일 때, 수신자의 공개키 y = g^x mod p = 8이 된다. 송신자가 평문 메시지 m = 7을 일회용 난수 k = 3을 사용하여 암호화할 때 생성되는 암호문 쌍 (c1, c2)는? (단, c1 = g^k mod p, c2 = (m * y^k) mod p)",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "(10, 19)",
+        "(10, 13)",
+        "(6, 1)",
+        "(10, 7)"
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "c1 = 5^3 mod 23 = 10이고, c2 = (7 * 8^3) mod 23 = (7 * 6) mod 23 = 19이므로 암호문 쌍은 (10, 19)입니다.",
+        "correct_reason": "먼저 c1 = g^k mod p = 5^3 mod 23 = 125 mod 23 = 10입니다. 다음으로 y^k mod p = 8^3 mod 23 = 512 mod 23 = 6(23 * 22 = 506)이므로, c2 = (m * y^k) mod p = (7 * 6) mod 23 = 42 mod 23 = 19가 됩니다. 참고로 ElGamal, DSA, Schnorr 서명 등 이산대수 기반 알고리즘에서는 이 일회용 난수 k가 재사용되면 개인키 x가 노출되므로 매 연산마다 새로운 난수를 사용해야 합니다.",
+        "wrong_reasons": [
+          "c1 = 10, c2 = 19를 정확히 계산한 (10, 19)가 정답입니다.",
+          "(10, 13)은 c2 계산 시 m과 y^k를 곱하지 않고 더한 경우((7 + 6) mod 23 = 13)에 나오는 오답입니다.",
+          "(6, 1)은 c1과 c2 계산식에서 생성자 g와 공개키 y의 위치를 서로 바꾸어 대입한 오답입니다.",
+          "(10, 7)은 y^k 대신 y * k를 계산하여(8 * 3 mod 23 = 1) c2 = 7 * 1 = 7로 구한 오답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S4-0016",
+      "major_topic": "2. 암호학",
+      "minor_topic": "해시함수",
+      "keyword_tag": "Merkle-Damgård·스펀지 구조와 길이 확장 공격",
+      "difficulty": "HARD",
+      "question_type": "CONCEPT",
+      "question_text": "암호학적 해시함수의 내부 설계 구조인 Merkle-Damgård 구조(SHA-2 등)와 스펀지(Sponge) 구조(SHA-3) 및 길이 확장 공격(Length Extension Attack)에 대한 설명으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "SHA-3(Keccak)는 Merkle-Damgård 구조를 개선하여 압축 함수를 연쇄 호출하므로 길이 확장 공격에 본질적으로 취약하다.",
+        "Merkle-Damgård 구조에서는 최종 출력 해시값이 내부 상태 전체가 아니라 일부 절단된 값만 반환되므로 비밀키 접두사 인증 H(key || msg)가 항상 안전하다.",
+        "스펀지 구조에서 용량(Capacity, c)은 메시지 블록을 흡수할 때 외부 입력과 XOR되는 영역의 크기를, 비율(Rate, r)은 외부에 절대 노출되지 않는 비밀 영역 크기를 의미한다.",
+        "Merkle-Damgård 구조의 해시함수에서 H(secret || m) 방식으로 인증 태그를 만들면, 공격자가 secret을 몰라도 H(secret || m) 값만을 이용해 H(secret || m || pad || m')를 계산할 수 있는 길이 확장 공격에 취약하다."
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "Merkle-Damgård 구조는 최종 해시값이 곧 내부 연쇄 상태이므로 길이 확장 공격에 취약하며, SHA-3의 스펀지 구조는 용량(c) 영역을 외부에 노출하지 않아 이를 방어합니다.",
+        "correct_reason": "SHA-1, SHA-2 등의 Merkle-Damgård 구조는 마지막 블록의 압축 함수 출력(내부 상태)을 그대로 최종 해시값으로 반환합니다. 따라서 공격자가 secret을 알지 못하더라도 H(secret || m) 값을 초기 상태(IV)로 삼아 패딩(pad)과 임의 데이터 m'를 이어 붙여 압축 함수를 한 번 더 실행하면 유효한 H(secret || m || pad || m')를 위조할 수 있습니다. 반면 SHA-3는 스펀지 구조에서 전체 상태(b = r + c) 중 비율(r) 부분만 입출력에 사용하고 용량(c) 부분은 내부에 감추므로 길이 확장 공격을 방어합니다.",
+        "wrong_reasons": [
+          "SHA-3는 Merkle-Damgård가 아닌 스펀지(Sponge) 구조를 채택하여 길이 확장 공격에 안전합니다.",
+          "Merkle-Damgård 구조는 내부 상태 전체가 출력으로 노출되므로 단순 접두사 방식 H(key || msg)는 길이 확장 공격에 취약합니다.",
+          "스펀지 구조에서 외부 입력 흡수 및 출력 추출에 사용되는 영역이 비율(Rate, r)이고, 외부에 직접 노출되지 않아 보안 강도를 결정하는 내부 영역이 용량(Capacity, c)입니다.",
+          "Merkle-Damgård 구조에서 H(secret || m) 인증 방식의 길이 확장 공격 취약점을 정확히 설명한 선지입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S4-0017",
+      "major_topic": "2. 암호학",
+      "minor_topic": "해시함수",
+      "keyword_tag": "CBC-MAC·CMAC과 HMAC 구조",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "메시지 인증 코드(MAC)인 CBC-MAC, CMAC 및 HMAC의 동작 구조와 안전성에 대한 설명으로 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "기본 CBC-MAC은 메시지 길이가 가변적이더라도 동일한 단일 키만 사용하면 길이 확장이나 이어붙이기 위조 공격으로부터 완벽히 안전하다.",
+        "CMAC은 기본 CBC-MAC의 가변 길이 메시지 취약점을 보완하기 위해 마지막 블록 처리 시 패딩 여부에 따라 서로 다른 두 서브키(K1, K2) 중 하나를 XOR한다.",
+        "HMAC은 H(K || m) 형태의 단일 해시 연산을 수행하며, 키 K에 패딩 상수 ipad(0x36)나 opad(0x5c)를 결합하지 않는다.",
+        "HMAC의 내부 패딩 상수 ipad는 0x5c를 반복한 값이고, 외부 패딩 상수 opad는 0x36을 반복한 값이다."
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "CMAC은 마지막 블록에 서브키 K1 또는 K2를 적용해 가변 길이 CBC-MAC의 취약점을 해결하며, HMAC은 ipad(0x36)와 opad(0x5c)를 이용한 이중 해시 구조입니다.",
+        "correct_reason": "기본 CBC-MAC은 고정 길이 메시지에 대해서만 안전하며, 가변 길이 메시지에서는 두 메시지의 MAC을 조합해 위조할 수 있습니다. 이를 보완한 CMAC(Cipher-based MAC)은 블록 암호로 생성한 두 개의 서브키 K1(패딩 불필요 시)과 K2(패딩 필요 시)를 마지막 블록에 XOR하여 가변 길이 메시지에서도 안전성을 보장합니다.",
+        "wrong_reasons": [
+          "기본 CBC-MAC은 고정 길이 메시지에서만 안전하며 가변 길이 메시지에서는 이어붙이기 위조 공격에 취약합니다.",
+          "CMAC이 마지막 블록의 패딩 여부에 따라 서브키 K1 또는 K2를 XOR하여 가변 길이 취약점을 보완한다는 설명이 옳습니다.",
+          "HMAC은 길이 확장 공격을 막기 위해 H((K' XOR opad) || H((K' XOR ipad) || m)) 형태의 이중 해시 구조를 사용합니다.",
+          "HMAC에서 내부 패딩 상수 ipad는 0x36(00110110)의 반복이고, 외부 패딩 상수 opad는 0x5c(01011100)의 반복입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S4-0018",
+      "major_topic": "2. 암호학",
+      "minor_topic": "해시함수",
+      "keyword_tag": "블록체인 PoS·머클 트리·스마트 컨트랙트",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "블록체인의 합의 알고리즘(PoW·PoS), 머클 트리(Merkle Tree) 및 스마트 컨트랙트 보안에 대한 설명으로 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "지분증명(PoS)은 작업증명(PoW)과 달리 블록 생성을 위해 대규모 ASIC 장비를 동원한 해시 논스 탐색 경쟁을 수행하므로 전력 소모가 훨씬 크다.",
+        "머클 트리(Merkle Tree)는 블록 내 모든 트랜잭션을 평문으로 연결한 뒤 단일 대칭키로 암호화하여 트랜잭션 기밀성을 보장하는 구조이다.",
+        "머클 트리는 블록 내 다수의 트랜잭션을 해시 트리 형태로 요약한 머클 루트를 블록 헤더에 저장하여, 전체 블록을 받지 않고도 특정 트랜잭션 포함 여부를 효율적으로 검증(SPV)할 수 있게 한다.",
+        "스마트 컨트랙트의 재진입(Reentrancy) 취약점은 외부 컨트랙트를 호출하기 전에 내부 잔액 상태를 먼저 갱신하면 오히려 공격 성공 확률이 높아진다."
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "블록체인의 머클 트리는 트랜잭션 해시를 이진 트리 형태로 결합해 머클 루트로 요약함으로써 경량 노드(SPV)의 효율적 무결성 검증을 지원합니다.",
+        "correct_reason": "머클 트리는 블록 안의 거래 내역들을 쌍으로 묶어 반복 해싱해 최상단 머클 루트(Merkle Root)를 만들고 이를 블록 헤더에 기록합니다. 덕분에 경량 검증(SPV) 클라이언트는 전체 거래 내역 없이 머클 경로(형제 해시값들)와 블록 헤더만으로 특정 거래의 위변조 여부와 포함 여부를 O(log N) 비용으로 검증할 수 있습니다.",
+        "wrong_reasons": [
+          "해시 논스 탐색 경쟁으로 막대한 전력을 소모하는 것은 PoW이며, PoS는 예치한 지분을 기반으로 검증자를 선출해 에너지 효율이 높습니다.",
+          "머클 트리는 기밀성 암호화가 아니라 해시 함수를 이용해 다수 데이터의 무결성과 포함 여부를 검증하기 위한 자료구조입니다.",
+          "머클 루트를 블록 헤더에 저장해 전체 블록 없이도 특정 트랜잭션 포함 여부를 효율적으로 검증한다는 설명이 옳습니다.",
+          "재진입 공격을 방어하려면 외부 컨트랙트 호출 전에 상태 변수(잔액 등)를 먼저 갱신하는 Checks-Effects-Interactions 패턴을 적용해야 합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S4-0019",
+      "major_topic": "3. 최신 보안 동향",
+      "minor_topic": "보안 동향 일반",
+      "keyword_tag": "동형암호(FHE)와 경량암호(LEA·HIGHT·ASCON)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "최신 암호 기술인 동형암호(FHE)와 사물인터넷(IoT) 등 제한된 환경을 위한 경량암호(LEA·HIGHT·ASCON)에 대한 설명으로 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "완전동형암호(FHE)는 암호문을 복호화하지 않은 상태에서 덧셈과 곱셈 연산을 임의 횟수만큼 수행할 수 있으며, 누적되는 노이즈를 제거하기 위해 부트스트래핑(Bootstrapping) 기법을 사용한다.",
+        "국내 표준 경량 블록 암호인 HIGHT는 128비트 블록 크기와 256비트 키를 지원하는 SPN 구조 암호이다.",
+        "미국 NIST가 경량 암호 표준(SP 800-232)으로 채택한 ASCON은 RSA 기반의 공개키 암호 알고리즘으로 키 교환 기능만 제공한다.",
+        "국내 표준 경량 블록 암호인 LEA는 S-Box 치환 테이블을 대량으로 사용하는 64비트 블록 암호로, 하드웨어 전용 구현만 지원한다."
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "완전동형암호(FHE)는 암호문 상태의 임의 연산과 노이즈 제어를 위한 부트스트래핑이 핵심이며, LEA·HIGHT·ASCON은 IoT용 경량 대칭키 암호 표준입니다.",
+        "correct_reason": "완전동형암호(Fully Homomorphic Encryption)는 데이터를 복호화하지 않고도 암호문 상태에서 덧셈과 곱셈 연산을 횟수 제한 없이 수행할 수 있어 프라이버시 보존 클라우드 연산 등에 활용됩니다. 연산이 누적될수록 커지는 암호문 내 노이즈(오류)를 재설정해 무한 연산을 가능하게 하는 핵심 기법이 부트스트래핑입니다.",
+        "wrong_reasons": [
+          "완전동형암호의 비복호화 덧셈·곱셈 연산 및 노이즈 제거용 부트스트래핑 설명이 옳습니다.",
+          "HIGHT는 64비트 블록 크기, 128비트 키 크기를 사용하는 32라운드 일반화 Feistel 구조의 국내 경량 블록 암호입니다.",
+          "NIST SP 800-232 표준으로 제정된 ASCON은 대칭키 기반의 스펀지/순열 구조 경량 암호로, 인증 암호화(Ascon-AEAD128)와 해시(Ascon-Hash256) 등을 제공합니다.",
+          "LEA는 128비트 블록 크기에 128·192·256비트 키를 사용하며, S-Box 없이 ARX(덧셈·회전·XOR) 연산만으로 구성되어 범용 소프트웨어 환경에서도 매우 빠르게 동작합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S4-0020",
+      "major_topic": "3. 최신 보안 동향",
+      "minor_topic": "보안 동향 일반",
+      "keyword_tag": "양자 알고리즘(Shor·Grover)과 암호 영향",
+      "difficulty": "HARD",
+      "question_type": "CONCEPT",
+      "question_text": "대규모 양자컴퓨터가 실용화될 경우 쇼어(Shor) 알고리즘과 그로버(Grover) 알고리즘이 기존 대칭키 암호 및 공개키 암호의 안전성에 미치는 영향으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "쇼어 알고리즘은 대칭키 암호(AES)의 전수 키 탐색 복잡도를 O(2^n)에서 O(log n)으로 줄이므로 AES는 완전히 붕괴된다.",
+        "그로버 알고리즘은 소인수분해와 이산대수 문제를 다항 시간 내에 해결하므로 RSA와 ECC를 즉각 무력화한다.",
+        "양자컴퓨터 환경에서도 RSA-2048과 ECC-256은 키 길이를 2배로 늘리면 쇼어 알고리즘의 공격을 완전히 방어할 수 있다.",
+        "그로버 알고리즘은 비정렬 탐색 복잡도를 O(2^(n/2))로 줄여 AES-128의 실질 보안 강도를 64비트 수준으로 낮추므로 대칭키는 키 길이를 2배(예: AES-256)로 늘려 대응하며, 공개키 암호는 양자내성암호(PQC)로 대체해야 한다."
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "쇼어 알고리즘은 소인수분해·이산대수 기반 공개키 암호를 다항 시간에 해독하므로 PQC 전환이 필수이며, 그로버 알고리즘은 대칭키 탐색 복잡도를 제곱근(O(2^(n/2)))으로 줄이므로 키 길이를 2배로 늘려 대응합니다.",
+        "correct_reason": "쇼어(Shor) 알고리즘은 소인수분해(RSA)와 이산대수(DH, DSA, ECC) 문제를 다항 시간 내에 풀 수 있어 기존 공개키 암호 체계를 근본적으로 무력화하므로 격자·해시·코드 기반 등의 양자내성암호(PQC)로 교체해야 합니다. 반면 그로버(Grover) 알고리즘은 대칭키 전수 탐색과 해시 역상 탐색 복잡도를 O(2^n)에서 O(2^(n/2))로 제곱근만큼만 단축시키므로, AES-128은 64비트 수준으로 약화되지만 AES-256을 사용하면 128비트 양자 보안 강도를 유지할 수 있습니다.",
+        "wrong_reasons": [
+          "대칭키 전수 탐색에 적용되는 것은 쇼어가 아니라 그로버 알고리즘이며, 복잡도는 O(log n)이 아니라 제곱근인 O(2^(n/2))로 줄어듭니다.",
+          "소인수분해와 이산대수 문제를 다항 시간에 해결하는 것은 그로버가 아니라 쇼어(Shor) 알고리즘입니다.",
+          "쇼어 알고리즘은 다항 시간 복잡도로 동작하므로 RSA나 ECC의 키 길이를 단순히 2배로 늘려도 양자컴퓨터의 해독을 근본적으로 방어할 수 없습니다.",
+          "그로버 알고리즘에 의한 대칭키 보안 강도 반감(AES-256 권고)과 쇼어 알고리즘에 대비한 공개키 암호의 PQC 전환 필요성을 정확히 설명한 선지입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    }
+  ]
+}

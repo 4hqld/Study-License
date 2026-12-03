@@ -1,0 +1,646 @@
+{
+  "subject_number": 1,
+  "subject_name": "시스템 보안",
+  "questions": [
+    {
+      "question_id": "EIS27-R2-S1-0001",
+      "major_topic": "1. 정보 시스템의 범위 및 이해",
+      "minor_topic": "단말 및 서버 시스템",
+      "keyword_tag": "모바일 루팅·탈옥 및 IIoT 펌웨어 변조",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "모바일 단말의 루팅(Rooting)·탈옥(Jailbreaking) 및 산업용 사물인터넷(IIoT) 단말의 펌웨어 변조 위협에 대한 설명으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "모바일 단말을 루팅하거나 탈옥하면 운영체제의 샌드박스 격리 정책이 자동으로 강화되어 악성 앱 감염 위험이 줄어든다.",
+        "IIoT 단말은 폐쇄적인 산업용 프로토콜을 사용하므로 펌웨어 무결성 검증 없이 원격 업데이트를 수행해도 안전하다.",
+        "루팅·탈옥된 단말은 OS의 기본 권한 통제가 우회되어 중요 정보 유출 위험이 커지며, IIoT 단말은 시큐어 부트와 전자서명 검증으로 펌웨어 변조를 방지해야 한다.",
+        "모바일 기기의 루팅 여부는 네트워크 방화벽 패킷 헤더에만 기록되므로 단말 내부 무결성 점검으로는 탐지할 수 없다."
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "루팅·탈옥은 단말 OS의 보안 경계를 무력화하며, IIoT 펌웨어 변조를 막으려면 시큐어 부트와 서명 검증이 필수입니다.",
+        "correct_reason": "모바일 단말에서 루팅이나 탈옥을 수행하면 앱 샌드박스와 최상위 권한 제한이 해제되어 악성코드가 다른 앱의 데이터나 시스템 영역에 접근할 수 있습니다. 또한 IIoT 단말은 부팅 시 시큐어 부트(Secure Boot)와 펌웨어 전자서명 검증을 통해 비인가 변조를 차단해야 합니다.",
+        "wrong_reasons": [
+          "루팅·탈옥은 OS의 샌드박스 및 권한 통제 메커니즘을 우회하므로 오히려 보안 위험이 크게 증가합니다.",
+          "IIoT 단말도 원격 업데이트 과정에서 펌웨어 변조 공격을 받을 수 있으므로 전자서명 기반 무결성 검증이 반드시 필요합니다.",
+          "루팅·탈옥의 권한 통제 우회 위험과 IIoT 펌웨어 변조 대응 방안을 정확히 설명한 선지입니다.",
+          "루팅 여부는 단말 내부의 시스템 파일, su 바이너리, 부트로더 상태 등을 점검하는 MDM·앱 무결성 솔루션으로 탐지합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S1-0002",
+      "major_topic": "1. 정보 시스템의 범위 및 이해",
+      "minor_topic": "단말 및 서버 시스템",
+      "keyword_tag": "WEB/WAS 계층 분리 및 배너 노출 차단",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "기업의 주요 서버 시스템 구축 시 WEB 서버와 WAS(Web Application Server)를 분리 구성하고, 서버 응답 헤더의 배너 정보 노출을 차단하는 보안 목적으로 가장 적절한 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "외부 접점인 DMZ 영역의 WEB 서버가 침해되더라도 내부망의 WAS와 DB로 직접 접근하는 것을 통제하고, 서버 종류·버전 노출로 인한 표적 공격을 예방한다.",
+        "WEB 서버와 WAS를 물리적·논리적으로 분리하면 SSL/TLS 암호화 통신 없이도 모든 HTTP 요청이 자동으로 무결성을 보장받는다.",
+        "HTTP 응답의 Server 헤더를 제거하면 웹 서버의 동시 접속자 수 제한이 해제되어 서비스 거부(DoS) 공격을 완전히 방어할 수 있다.",
+        "WAS를 DMZ 외부 구간에 배치하고 WEB 서버를 내부망에 두어 정적 콘텐츠 요청을 내부망에서 직접 처리하도록 하기 위함이다."
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "WEB/WAS 분리는 침해 확산 방지와 심층 방어를 위함이며, 배너 노출 차단은 서버 버전 기반 취약점 공격을 어렵게 합니다.",
+        "correct_reason": "DMZ에 위치한 WEB 서버는 정적 요청 처리 및 리버스 프록시 역할을 수행하고, 비즈니스 로직을 처리하는 WAS는 내부 보안 영역에 분리 배치하여 계층 간 방화벽 통제를 적용합니다. 또한 ServerTokens/ServerSignature 등을 제한해 웹 서버 종류와 버전 배너가 노출되지 않도록 함으로써 공격자의 정보 수집을 방해합니다.",
+        "wrong_reasons": [
+          "WEB/WAS 분리 구성의 심층 방어 효과와 배너 노출 차단의 정보 수집 방지 목적을 정확히 설명한 선지입니다.",
+          "서버 분리 구성 여부와 무관하게 전송 구간 기밀성과 무결성을 위해서는 HTTPS(TLS) 적용이 필요합니다.",
+          "배너 정보 숨기기는 정보 노출 최소화(불필요한 버전 노출 차단) 조치이며, DoS 방어나 동시 접속 제한 해제와는 무관합니다.",
+          "외부 요청을 직접 받는 WEB 서버를 DMZ에 두고, WAS와 DB를 내부망에 두어 보호하는 것이 표준 아키텍처입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S1-0003",
+      "major_topic": "1. 정보 시스템의 범위 및 이해",
+      "minor_topic": "운영체제",
+      "keyword_tag": "리눅스 systemd·passwd·fstab·sudoers",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "리눅스 시스템의 부팅 및 주요 설정 파일에 대한 설명으로 옳지 않은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "systemd는 PID 1로 동작하는 초기화 프로세스로, 유닛(Unit) 단위를 통해 서비스 의존성 관리 및 병렬 부팅을 수행한다.",
+        "/etc/passwd 파일은 계정명, UID, GID, 홈 디렉터리, 로그인 셸 등 사용자 기본 정보를 저장하며 일반 사용자도 읽을 수 있다.",
+        "/etc/fstab 파일은 부팅 시 자동으로 마운트할 파일시스템의 장치명, 마운트 지점, 파일시스템 유형, 마운트 옵션 등을 정의한다.",
+        "/etc/sudoers 파일은 일반 사용자가 sudo 명령을 실행할 때 필요한 root 비밀번호 검증을 비활성화하기 위해 모든 계정에 NOPASSWD 설정을 기본으로 부여한다."
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "/etc/sudoers는 권한 상승이 허용된 사용자와 명령 범위를 최소 권한 원칙에 따라 제한하는 파일이며, NOPASSWD를 기본으로 부여하지 않습니다.",
+        "correct_reason": "/etc/sudoers는 특정 사용자나 그룹이 관리자 권한으로 실행할 수 있는 호스트와 명령어를 세밀하게 지정하는 설정 파일입니다. 보안상 visudo 명령으로 문법을 검증하며 편집하고, 비밀번호 없는 실행(NOPASSWD)은 최소한의 예외적인 경우에만 제한적으로 사용합니다.",
+        "wrong_reasons": [
+          "systemd는 커널 이후 최초로 실행되는 PID 1 프로세스로, 서비스·소켓·타깃 등의 유닛을 병렬로 기동합니다.",
+          "/etc/passwd는 시스템 내 프로세스들이 UID와 사용자명을 매핑할 수 있도록 모든 사용자에게 읽기 권한(644)이 부여됩니다.",
+          "/etc/fstab은 부팅 시 자동 마운트될 블록 장치와 마운트 경로, 옵션(defaults, noexec, nosuid 등)을 정의합니다.",
+          "sudoers가 모든 계정에 NOPASSWD를 기본 부여한다는 설명은 사실과 다르므로 옳지 않습니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S1-0004",
+      "major_topic": "1. 정보 시스템의 범위 및 이해",
+      "minor_topic": "운영체제",
+      "keyword_tag": "Windows 레지스트리 및 AD GPO·SID",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "Windows 운영체제의 레지스트리(Registry)와 Active Directory(AD) 환경의 보안 구성 요소에 대한 설명으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "HKEY_CURRENT_USER(HKCU) 하이브는 현재 로그인한 사용자와 무관하게 시스템 전체 하드웨어 드라이버 설정만 저장한다.",
+        "Active Directory에서 사용자나 그룹을 식별하는 보안 식별자(SID)는 계정을 삭제했다가 같은 이름으로 다시 생성해도 동일하게 유지된다.",
+        "그룹 정책 개체(GPO)는 도메인, 사이트, 조직 구성 단위(OU)에 연결하여 다수의 클라이언트와 서버에 보안 설정 및 비밀번호 정책을 일괄 적용할 수 있다.",
+        "레지스트리의 Run 키(HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run)는 운영체제 커널 드라이버가 부팅 직전 메모리 크기를 계산할 때만 참조한다."
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "Active Directory의 GPO를 이용하면 도메인·OU 단위로 보안 정책과 설정을 중앙에서 일괄 배포·적용할 수 있습니다.",
+        "correct_reason": "그룹 정책 개체(GPO)는 Active Directory 환경에서 비밀번호 복잡도, 감사 정책, 방화벽 규칙, 소프트웨어 제한 정책 등을 사이트·도메인·OU 단위로 계층적 적용(LSDOU 순서)하는 핵심 관리 수단입니다.",
+        "wrong_reasons": [
+          "현재 로그인한 사용자의 환경 설정은 HKCU에 저장되며, 시스템 전반의 하드웨어·소프트웨어 설정은 HKEY_LOCAL_MACHINE(HKLM)에 저장됩니다.",
+          "SID(Security Identifier)는 계정 생성 시 고유하게 발급되므로, 삭제 후 같은 이름으로 재생성해도 새로운 SID가 부여됩니다.",
+          "GPO의 도메인·OU 연결 및 중앙 보안 정책 일괄 적용 기능을 정확히 설명한 선지입니다.",
+          "Run 키는 사용자 로그온 시 자동 실행할 프로그램을 등록하는 경로로, 악성코드가 지속성(Persistence) 확보에 자주 악용합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S1-0005",
+      "major_topic": "1. 정보 시스템의 범위 및 이해",
+      "minor_topic": "운영체제",
+      "keyword_tag": "클라우드 불변 인프라 및 경량 호스트 OS",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "클라우드 네이티브 환경에서 채택되는 불변 인프라(Immutable Infrastructure)와 컨테이너 전용 경량 호스트 OS의 보안 장점으로 가장 적절한 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "운영 중인 서버에 직접 접속해 설정을 변경하지 않고 검증된 새 이미지로 교체 배포하여 구성 드리프트를 방지하고, 불필요한 패키지를 제거해 공격 표면을 축소한다.",
+        "호스트 OS의 루트 파일시스템을 항상 읽기·쓰기(RW) 상태로 유지해 공격자가 악성 스크립트를 실행하더라도 즉시 자동 복구되도록 한다.",
+        "컨테이너 호스트 OS에 컴파일러(gcc)와 디버거(gdb), SSH 서버를 기본 탑재하여 장애 시 운영자가 실시간으로 커널 바이너리를 수정한다.",
+        "불변 인프라는 VM이나 컨테이너가 종료되어도 로컬 디스크에 남은 임시 상태 정보를 다음 배포 이미지에 자동으로 병합하여 유지한다."
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "불변 인프라는 실행 중 직접 수정을 금지해 구성 드리프트를 막고, 경량 호스트 OS는 불필요한 도구를 제거해 공격 표면을 줄입니다.",
+        "correct_reason": "불변 인프라는 배포 후 서버 내부를 수동 변경하지 않고 패치·변경 사항이 반영된 새 골든 이미지로 교체하므로, 비인가 변경이나 환경 불일치(Configuration Drift)를 차단합니다. 또한 컨테이너 전용 경량 OS는 읽기 전용 루트 파일시스템과 최소 패키지만 포함해 공격 표면(Attack Surface)을 크게 줄입니다.",
+        "wrong_reasons": [
+          "불변 인프라의 이미지 교체 배포를 통한 구성 드리프트 방지와 경량 OS의 공격 표면 축소 효과를 정확히 설명한 선지입니다.",
+          "경량 컨테이너 호스트 OS는 무결성 보호를 위해 루트 파일시스템을 읽기 전용(Read-Only)으로 마운트하는 경우가 많습니다.",
+          "운영 호스트에 컴파일러나 디버거가 포함되면 공격자의 악성코드 빌드 및 권한 상승에 악용될 수 있어 제거하는 것이 원칙입니다.",
+          "불변 인프라에서는 인스턴스 교체 시 이전 로컬 상태를 유지하지 않으며, 영구 데이터는 외부 스토리지에 분리 저장합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S1-0006",
+      "major_topic": "1. 정보 시스템의 범위 및 이해",
+      "minor_topic": "단말 및 서버 시스템",
+      "keyword_tag": "클라우드 VPC 보안 그룹과 NACL 비교",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "클라우드 가상 사설망(VPC) 환경에서 트래픽을 통제하는 보안 그룹(Security Group)과 네트워크 ACL(NACL)의 비교 설명으로 옳지 않은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "보안 그룹은 인스턴스(ENI) 수준에서 동작하며, NACL은 서브넷(Subnet) 경계 수준에서 동작한다.",
+        "보안 그룹은 상태 저장(Stateful) 방식으로 인바운드가 허용되면 해당 연결의 응답 아웃바운드 트래픽은 별도 규칙 없이 자동 허용된다.",
+        "NACL은 상태 저장(Stateful) 방식으로 동작하므로 인바운드 규칙만 허용하면 임시 포트를 통한 응답 아웃바운드 규칙은 설정할 필요가 없다.",
+        "보안 그룹은 허용(Allow) 규칙만 지원하지만, NACL은 허용(Allow)과 거부(Deny) 규칙을 모두 지원하며 규칙 번호가 낮은 순서대로 평가한다."
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "NACL은 상태 비저장(Stateless) 방식으로 동작하므로 인바운드와 아웃바운드 규칙을 각각 명시적으로 설정해야 합니다.",
+        "correct_reason": "네트워크 ACL(NACL)은 서브넷 단위의 상태 비저장(Stateless) 방화벽이므로, 인바운드 요청을 허용했더라도 이에 대한 응답 트래픽이 나갈 수 있도록 아웃바운드 규칙(예: 임시 포트 범위 1024~65535 허용)을 별도로 지정해야 합니다.",
+        "wrong_reasons": [
+          "보안 그룹은 가상 네트워크 인터페이스(인스턴스 수준)에 적용되고, NACL은 서브넷 전체에 적용됩니다.",
+          "보안 그룹은 Stateful이므로 연결 상태를 추적해 응답 트래픽을 자동으로 허용합니다.",
+          "NACL은 Stateless 방식이므로 응답 아웃바운드 규칙 설정이 필수이며, Stateful이라는 설명은 옳지 않습니다.",
+          "보안 그룹은 Allow 규칙만(기본 암묵적 거부) 지원하며, NACL은 Allow/Deny 규칙을 지원하고 규칙 번호 오름차순으로 평가합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S1-0007",
+      "major_topic": "1. 정보 시스템의 범위 및 이해",
+      "minor_topic": "운영체제",
+      "keyword_tag": "리눅스 chmod 권한 계산 및 SetGID",
+      "difficulty": "MEDIUM",
+      "question_type": "CODE_TRACE",
+      "question_text": "리눅스 환경에서 초기 권한이 각각 755(drwxr-xr-x)인 디렉터리 project와 644(-rw-r--r--)인 파일 deploy.sh에 대해 다음 명령을 순서대로 실행하였다. 실행 후 project 디렉터리와 deploy.sh 파일의 접근 권한 표기로 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": "bash",
+        "code": "$ chmod 2750 project\n$ chmod u+x,g+w,o-r deploy.sh"
+      },
+      "options": [
+        "project: drwxr-S--- / deploy.sh: -rwxrw----",
+        "project: drwxr-s--- / deploy.sh: -rwxrw----",
+        "project: drwsr-x--- / deploy.sh: -rwxrw-r--",
+        "project: drwxr-s--- / deploy.sh: -rwxr-----"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "2750은 그룹 실행 권한(x)이 있으므로 drwxr-s---가 되며, 644에 u+x,g+w,o-r을 적용하면 760(-rwxrw----)이 됩니다.",
+        "correct_reason": "project 디렉터리에 chmod 2750을 적용하면 SetGID(2000)가 설정되고 기본 권한이 750(rwxr-x---)이 됩니다. 그룹에 실행 권한(x)이 존재하므로 SetGID 비트는 소문자 s로 표시되어 drwxr-s---가 됩니다. deploy.sh(644, rw-r--r--)에 u+x(+100), g+w(+020), o-r(-004)을 적용하면 760(-rwxrw----)이 됩니다.",
+        "wrong_reasons": [
+          "그룹 권한이 5(r-x)로 실행 비트(x)가 있으므로 대문자 S가 아니라 소문자 s(r-s)로 표시됩니다.",
+          "project의 SetGID(drwxr-s---)와 deploy.sh의 기호 모드 계산 결과(-rwxrw----)를 정확히 구한 선지입니다.",
+          "drwsr-x---는 소유자 자리에 s가 있으므로 SetUID(4750)에 해당하며, o-r이 누락되었습니다.",
+          "deploy.sh에 g+w가 적용되었으므로 그룹 권한은 r--(4)가 아니라 rw-(6)이 되어야 합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S1-0008",
+      "major_topic": "1. 정보 시스템의 범위 및 이해",
+      "minor_topic": "시스템 정보",
+      "keyword_tag": "Windows 감사 정책 및 rsyslog 시설·우선순위",
+      "difficulty": "MEDIUM",
+      "question_type": "CODE_TRACE",
+      "question_text": "리눅스 시스템의 /etc/rsyslog.conf 파일에 다음과 같은 로그 저장 규칙이 설정되어 있다. 해당 규칙에 의해 /var/log/sec_audit 파일에 기록되는 로그에 대한 설명으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": "bash",
+        "code": "authpriv.warning;mail.none    /var/log/sec_audit"
+      },
+      "options": [
+        "authpriv 시설의 debug, info, notice 수준 로그만 기록되고, warning 이상의 심각한 로그는 제외된다.",
+        "mail 시설의 warning 수준 이상 로그는 모두 /var/log/sec_audit 파일에 함께 기록된다.",
+        "authpriv 시설의 로그 중 정확히 warning(4) 수준 한 가지만 기록되고, err(3)나 crit(2) 수준은 기록되지 않는다.",
+        "authpriv 시설에서 발생한 warning(4) 이상 심각도(warning, err, crit, alert, emerg)의 로그가 기록되며, mail 시설 로그는 제외된다."
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "rsyslog에서 facility.priority 표기는 지정된 우선순위 및 그보다 심각도가 높은(숫자가 작은) 모든 로그를 기록합니다.",
+        "correct_reason": "syslog 우선순위는 0(emerg), 1(alert), 2(crit), 3(err), 4(warning), 5(notice), 6(info), 7(debug) 순으로 숫자가 작을수록 심각도가 높습니다. authpriv.warning은 warning(4)부터 emerg(0)까지를 모두 포함하며, mail.none은 mail 시설의 모든 로그를 제외한다는 의미입니다.",
+        "wrong_reasons": [
+          "debug(7), info(6), notice(5)는 warning(4)보다 낮은 심각도이므로 기록되지 않습니다.",
+          "mail.none은 mail 시설의 로그를 기록하지 않도록 제외하는 설정입니다.",
+          "정확히 warning 한 수준만 기록하려면 등호 연산자(authpriv.=warning)를 사용해야 합니다.",
+          "authpriv.warning의 우선순위 범위(warning~emerg)와 mail.none의 의미를 정확히 해석한 선지입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S1-0009",
+      "major_topic": "2. 시스템 보안위협 및 공격기법",
+      "minor_topic": "시스템 보안위협",
+      "keyword_tag": "클라우드 S3 퍼블릭 버킷 및 미암호화 구성 오류",
+      "difficulty": "EASY",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "한 기업이 고객 계약서 PDF 파일을 클라우드 오브젝트 스토리지(예: AWS S3)에 보관하던 중, 외부 인터넷에서 인증 없이 파일이 다운로드되는 데이터 유출 사고가 발생하였다. 점검 결과 버킷 정책에 Principal: \"*\"와 s3:GetObject 허용이 설정되어 있었고, 저장 데이터 암호화도 비활성화되어 있었다. 이 사고의 근본 원인과 재발 방지 대책으로 가장 적절한 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "클라우드 스토리지 퍼블릭 액세스 허용 구성 오류(Misconfiguration)가 원인이므로 퍼블릭 액세스 차단(Block Public Access)을 활성화하고, 기본 서버 측 암호화(SSE) 및 최소 권한 버킷 정책을 적용한다.",
+        "클라우드 서비스 제공자(CSP)의 하이퍼바이저 하드웨어 결함이므로 이용자 측에서는 별도 설정 없이 CSP의 물리 서버 교체를 요청한다.",
+        "스토리지 버킷 이름을 예측하기 어려운 영문 소문자 조합으로 변경하면 외부에서 접근할 수 없으므로 버킷 정책은 수정할 필요가 없다.",
+        "오브젝트 스토리지 대신 가상머신 내부 로컬 디스크에 파일을 옮기면 인터넷을 통한 HTTP 접근 경로가 물리적으로 차단된다."
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "퍼블릭 버킷 노출은 대표적인 클라우드 구성 오류이며, 퍼블릭 액세스 차단, 최소 권한 정책, 서버 측 암호화(SSE) 적용으로 대응해야 합니다.",
+        "correct_reason": "Principal: \"*\"로 누구나 읽을 수 있게 열린 버킷 정책은 이용자 측 클라우드 구성 오류(Misconfiguration)입니다. 계정·버킷 단위의 퍼블릭 액세스 차단 기능을 켜고, 인가된 IAM 주체에게만 접근을 허용하며, KMS 등을 활용한 서버 측 암호화를 기본 활성화해야 합니다.",
+        "wrong_reasons": [
+          "S3 퍼블릭 버킷 구성 오류의 원인과 퍼블릭 액세스 차단·암호화·최소 권한 정책 대책을 정확히 제시한 선지입니다.",
+          "버킷 접근 정책 및 암호화 설정은 책임 공유 모델상 클라우드 이용자의 책임 영역입니다.",
+          "버킷 이름 난수화는 보안 대책(Security by Obscurity)이 될 수 없으며, 인증·접근 통제 설정을 반드시 수정해야 합니다.",
+          "가상머신으로 옮기더라도 웹 서버 설정이나 보안 그룹이 잘못되면 동일하게 노출될 수 있어 근본 해결책이 아닙니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S1-0010",
+      "major_topic": "2. 시스템 보안위협 및 공격기법",
+      "minor_topic": "시스템 보안위협",
+      "keyword_tag": "내부자 위협 및 직무 분리(SoD)",
+      "difficulty": "MEDIUM",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "금융 시스템 개발자 A가 결제 모듈의 소스코드를 수정한 뒤, 별도의 코드 리뷰나 승인 절차 없이 본인이 직접 운영 서버 배포 권한과 감사 로그 삭제 권한까지 행사하여 부정 이체 코드를 은폐하였다. 이러한 내부자 위협을 예방하기 위한 관리적·기술적 통제 원칙으로 가장 적절한 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "단일 담당자의 업무 효율을 높이기 위해 개발·배포·감사 권한을 한 계정에 통합하는 권한 집중(Privilege Aggregation)을 적용한다.",
+        "운영 서버에 대한 모든 접근을 막기 위해 개발자와 운영자 모두의 계정을 공용 root 계정 하나로 통일해 관리한다.",
+        "직무 분리(Separation of Duties)를 적용하여 개발, 배포 승인, 감사 로그 관리 권한을 서로 다른 담당자에게 분산하고, 로그는 변조 불가능한 원격 저장소에 보관한다.",
+        "내부 직원은 신뢰할 수 있으므로 퇴직 시점에만 일괄적으로 계정 권한을 회수하는 사후 점검 방식을 채택한다."
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "내부자 부정행위를 막으려면 개발·승인·감사 권한을 나누는 직무 분리(SoD)와 로그의 분리 보관이 필요합니다.",
+        "correct_reason": "직무 분리(SoD)는 중요 프로세스(개발, 승인, 운영 배포, 감사)를 한 사람이 단독으로 완료하지 못하도록 권한을 분할해 공모 없이는 부정이 불가능하게 만드는 핵심 통제입니다. 또한 감사 로그는 개발·운영자가 삭제할 수 없도록 별도 로그 서버에 WORM 형태로 보관해야 합니다.",
+        "wrong_reasons": [
+          "권한 집중은 오히려 내부자 위협과 단일 실패 지점을 키우는 잘못된 접근입니다.",
+          "공용 root 계정 사용은 책임 추적성(Accountability)을 상실하게 만들어 보안 사고 원인 규명을 어렵게 합니다.",
+          "직무 분리(SoD) 적용과 감사 로그의 별도 보호 방안을 정확히 설명한 선지입니다.",
+          "내부자 위협은 재직 중에도 발생하므로 상시 최소 권한 원칙과 직무 분리, 주기적 권한 검토가 필요합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S1-0011",
+      "major_topic": "2. 시스템 보안위협 및 공격기법",
+      "minor_topic": "시스템 공격기법",
+      "keyword_tag": "워터링 홀·스미싱·큐싱 사회공학적 공격",
+      "difficulty": "EASY",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "공격자가 특정 방위산업체 임직원들을 표적으로 삼기 위해, 해당 임직원들이 업무상 자주 방문하는 협력사 기술 포럼 웹사이트를 먼저 해킹하여 악성 스크립트를 심어두고 임직원이 접속할 때만 악성코드가 실행되도록 하였다. 이 사회공학적 공격 기법의 명칭으로 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "스미싱(Smishing)",
+        "워터링 홀(Watering Hole)",
+        "큐싱(Qshing)",
+        "숄더 서핑(Shoulder Surfing)"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "표적 대상이 자주 방문하는 정상 웹사이트를 미리 감염시켜 대기하는 공격 기법은 워터링 홀(Watering Hole)입니다.",
+        "correct_reason": "워터링 홀 공격은 맹수가 물웅덩이에서 먹잇감을 기다리는 것에 빗댄 기법으로, 표적 조직 구성원들이 자주 이용하는 정상 웹사이트나 커뮤니티를 사전에 침해해 악성코드를 유포합니다.",
+        "wrong_reasons": [
+          "스미싱(Smishing)은 문자메시지(SMS) 내 악성 링크를 클릭하게 유도하는 공격입니다.",
+          "표적이 자주 방문하는 정상 사이트를 미리 감염시켜 대기하는 워터링 홀 공격에 대한 정확한 설명입니다.",
+          "큐싱(Qshing)은 QR 코드와 피싱의 합성어로, 악성 QR 코드 스캔을 유도해 피싱 사이트 접속이나 악성 앱 설치를 유발합니다.",
+          "숄더 서핑(Shoulder Surfing)은 어깨 너머로 비밀번호나 화면 정보를 몰래 훔쳐보는 물리적·사회공학적 기법입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S1-0012",
+      "major_topic": "2. 시스템 보안위협 및 공격기법",
+      "minor_topic": "시스템 공격기법",
+      "keyword_tag": "포맷 스트링(Format String) 취약점과 방어",
+      "difficulty": "HARD",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 C 언어 코드에서 사용자 입력을 처리하는 방식과 관련하여 발생할 수 있는 보안 취약점 및 올바른 시큐어 코딩 대응 방안으로 가장 적절한 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": "c",
+        "code": "#include <stdio.h>\n\nvoid log_message(const char *user_input) {\n    char buf[128];\n    snprintf(buf, sizeof(buf), \"%s\", user_input);\n    printf(buf);\n}"
+      },
+      "options": [
+        "snprintf에서 buf 크기를 제한하고 있으므로 어떠한 메모리 관련 취약점도 발생하지 않는다.",
+        "buf가 힙 영역에 동적 할당되지 않아 정수 오버플로가 발생하므로, printf 대신 puts(buf)를 쓰지 말고 gets(buf)로 변경해야 한다.",
+        "snprintf의 첫 번째 인자가 잘못되어 스택 버퍼 오버플로가 발생하므로, printf(buf)를 fprintf(stdout, buf)로 바꾸면 안전해진다.",
+        "printf(buf)에서 포맷 문자열 인자 없이 사용자 입력을 직접 전달해 포맷 스트링 취약점이 발생하므로, printf(\"%s\", buf) 형태로 수정해야 한다."
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "사용자 입력이 printf의 첫 번째 인자(포맷 문자열)로 직접 전달되면 포맷 스트링 취약점이 발생하며, printf(\"%s\", buf)로 방어해야 합니다.",
+        "correct_reason": "snprintf로 길이 제한 복사를 수행했더라도 printf(buf)처럼 서식 지정자 없이 외부 입력을 첫 번째 인자로 넘기면, 입력값 안의 서식 문자가 해석되어 스택 메모리 노출이나 비정상 쓰기 동작으로 이어질 수 있습니다. 따라서 반드시 고정된 포맷 문자열 \"%s\"를 지정하여 printf(\"%s\", buf)로 호출해야 합니다.",
+        "wrong_reasons": [
+          "snprintf로 버퍼 크기 초과는 막았지만, 후속 printf(buf) 호출에서 포맷 스트링 취약점이 그대로 남아 있습니다.",
+          "gets()는 입력 길이를 검증하지 않아 심각한 버퍼 오버플로를 유발하는 금지 함수입니다.",
+          "fprintf(stdout, buf) 역시 포맷 문자열 인자 없이 buf를 직접 전달하므로 동일한 포맷 스트링 취약점이 발생합니다.",
+          "포맷 스트링 취약점의 원인과 printf(\"%s\", buf)를 통한 올바른 시큐어 코딩 조치를 정확히 설명한 선지입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S1-0013",
+      "major_topic": "2. 시스템 보안위협 및 공격기법",
+      "minor_topic": "시스템 공격기법",
+      "keyword_tag": "힙 메모리 Use-After-Free(UAF) 취약점",
+      "difficulty": "HARD",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 C 언어 코드에서 발생할 수 있는 메모리 취약점과 이를 예방하기 위한 가장 적절한 수정 방안은?",
+      "context_box": null,
+      "code_block": {
+        "language": "c",
+        "code": "typedef struct {\n    int is_admin;\n    void (*run_task)(void);\n} Session;\n\nvoid process_request(int reset) {\n    Session *s = (Session *)malloc(sizeof(Session));\n    if (!s) return;\n    s->is_admin = 0;\n    if (reset) {\n        free(s);\n    }\n    if (s->is_admin == 0) {\n        /* 해제된 이후 포인터 s 재참조 */\n        s->run_task();\n    }\n}"
+      },
+      "options": [
+        "Use-After-Free(UAF) 취약점이 발생하므로, free(s) 직후 포인터를 NULL로 초기화(s = NULL)하고 해제 이후에는 해당 포인터를 참조하지 않도록 흐름을 제어한다.",
+        "힙 오버플로(Heap Overflow) 취약점이 발생하므로, malloc 대신 calloc을 사용하면 free(s) 이후에도 s->run_task()를 안전하게 호출할 수 있다.",
+        "스택 버퍼 오버플로가 발생하므로, Session 구조체 선언에 카나리(Canary) 변수를 추가하면 해제된 포인터 재사용이 허용된다.",
+        "이중 해제(Double Free) 취약점이 발생하므로, free(s) 호출을 제거하고 프로그램 종료 시까지 힙 메모리를 절대 해제하지 않는다."
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "free(s) 후 포인터를 초기화하지 않고 재참조하면 Use-After-Free(UAF)가 발생하며, free 직후 NULL 대입 및 수명 주기 제어가 필요합니다.",
+        "correct_reason": "동적 할당된 힙 메모리를 free(s)로 반환한 뒤에도 포인터 s가 여전히 기존 주소를 가리키는 댕글링 포인터(Dangling Pointer) 상태가 되면, 이후 재할당된 힙 청크와 겹쳐 의도치 않은 데이터나 함수 포인터가 실행되는 Use-After-Free(UAF)가 발생합니다. free 직후 s = NULL을 대입하고 이후 참조 전 유효성을 검사해야 합니다.",
+        "wrong_reasons": [
+          "UAF 취약점의 발생 원인과 free 후 NULL 초기화 및 제어 흐름 차단 대책을 정확히 설명한 선지입니다.",
+          "calloc은 메모리를 0으로 초기화할 뿐 해제된 메모리의 재사용(UAF)을 막아주지 못합니다.",
+          "스택 카나리는 스택 프레임 변조 탐지 기법이며, 힙 영역의 UAF와는 무관합니다.",
+          "메모리를 전혀 해제하지 않으면 메모리 누수(Memory Leak)가 발생하여 가용성 장애를 유발합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S1-0014",
+      "major_topic": "3. 시스템 보안위협 및 공격에 대한 예방과 대응",
+      "minor_topic": "시스템보안 대응기술",
+      "keyword_tag": "루트킷 탐지 및 Tripwire·AIDE 무결성 검사",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "리눅스 시스템에서 루트킷(Rootkit) 감염 여부를 점검하고 Tripwire나 AIDE 같은 파일 무결성 검사 도구를 운영하는 방법으로 옳지 않은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "Tripwire나 AIDE는 시스템 설치 직후의 정상 상태에서 주요 실행 파일과 설정 파일의 해시값 및 메타데이터 기준선(Baseline) DB를 생성해 둔다.",
+        "무결성 기준선 DB와 검사 도구 바이너리는 공격자의 변조를 막기 위해 읽기 전용 매체나 외부 안전 저장소에 분리 보관하는 것이 바람직하다.",
+        "커널 모드 루트킷이 시스템을 장악해 ps, ls 등 기본 명령어의 출력을 조작하더라도, 해당 감염 시스템 내부의 기본 명령어만 실행하면 모든 숨겨진 프로세스를 항상 정확히 탐지할 수 있다.",
+        "파일 무결성 검사 시 해시값뿐만 아니라 파일 크기, 권한, 소유자, 타임스탬프 변경 여부도 함께 비교하여 변조 징후를 파악한다."
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "커널 모드 루트킷은 시스템 콜이나 커널 자료구조를 후킹해 ps·ls 결과를 속이므로, 신뢰할 수 있는 외부 매체나 오프라인 점검이 필요합니다.",
+        "correct_reason": "커널 모드 루트킷에 감염된 시스템에서는 커널 자체가 공격자에게 통제되므로 감염된 OS 내의 ps, ls, netstat 등 일반 명령어 출력을 신뢰할 수 없습니다. 정확한 점검을 위해서는 신뢰할 수 있는 라이브 CD/USB 부팅, 메모리 포렌식, 또는 외부 네트워크 장비 로그와의 교차 비교가 필요합니다.",
+        "wrong_reasons": [
+          "무결성 검사 도구는 초기 신뢰 상태의 기준선 DB를 생성한 뒤 주기적으로 현재 상태와 대조합니다.",
+          "공격자가 기준선 DB까지 함께 위변조하는 것을 막으려면 읽기 전용 매체나 원격 보안 서버에 DB를 보관해야 합니다.",
+          "감염된 시스템 내부의 기본 명령어만으로 커널 루트킷이 숨긴 프로세스를 항상 탐지할 수 있다는 설명은 옳지 않습니다.",
+          "Tripwire와 AIDE는 해시값 외에도 inode, 권한, 소유자, 크기, 수정 시간 등 다양한 속성을 함께 검증합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S1-0015",
+      "major_topic": "3. 시스템 보안위협 및 공격에 대한 예방과 대응",
+      "minor_topic": "시스템보안 대응기술",
+      "keyword_tag": "리눅스 접근통제 SELinux·AppArmor·TCP Wrapper",
+      "difficulty": "MEDIUM",
+      "question_type": "CODE_TRACE",
+      "question_text": "리눅스 호스트에 다음과 같이 TCP Wrapper(/etc/hosts.allow, /etc/hosts.deny)가 설정되어 있다. 외부 호스트 192.168.10.50에서 sshd 및 vsftpd 서비스로 각각 접속을 시도할 때의 처리 결과로 옳은 것은? (단, 두 데몬 모두 libwrap을 지원한다고 가정한다.)",
+      "context_box": null,
+      "code_block": {
+        "language": "bash",
+        "code": "# /etc/hosts.allow\nsshd : 192.168.10.\n\n# /etc/hosts.deny\nALL : ALL"
+      },
+      "options": [
+        "sshd 접속 거부, vsftpd 접속 거부",
+        "sshd 접속 허용, vsftpd 접속 거부",
+        "sshd 접속 허용, vsftpd 접속 허용",
+        "sshd 접속 거부, vsftpd 접속 허용"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "TCP Wrapper는 /etc/hosts.allow를 먼저 검사해 일치하면 즉시 허용하고, 일치하지 않으면 /etc/hosts.deny를 검사합니다.",
+        "correct_reason": "TCP Wrapper는 항상 /etc/hosts.allow 파일을 우선 참조합니다. 192.168.10.50의 sshd 요청은 hosts.allow의 'sshd : 192.168.10.' 규칙에 일치하므로 즉시 허용되며 hosts.deny는 검사하지 않습니다. 반면 vsftpd 요청은 hosts.allow에 일치하는 규칙이 없으므로 hosts.deny의 'ALL : ALL'에 의해 거부됩니다.",
+        "wrong_reasons": [
+          "hosts.deny가 ALL : ALL이더라도 hosts.allow가 먼저 평가되므로 sshd는 허용됩니다.",
+          "hosts.allow 우선 적용에 따른 sshd 허용 및 vsftpd 거부 결과를 정확히 판단한 선지입니다.",
+          "vsftpd는 hosts.allow에 등록되어 있지 않아 hosts.deny의 ALL : ALL 규칙에 의해 차단됩니다.",
+          "sshd는 허용되고 vsftpd가 거부되므로 결과가 정반대입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S1-0016",
+      "major_topic": "3. 시스템 보안위협 및 공격에 대한 예방과 대응",
+      "minor_topic": "시스템보안 대응기술",
+      "keyword_tag": "레인보우 테이블 대응 솔트(Salt)와 키 스트레칭",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "패스워드 크래킹 기법 중 사전 계산된 해시 표를 이용하는 레인보우 테이블(Rainbow Table) 공격과 무차별 대입 공격의 효율을 낮추기 위한 방어 기술에 대한 설명으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "모든 사용자에게 동일한 고정 문자열 솔트(Salt)를 하나만 적용하면 레인보우 테이블 공격을 완벽히 무력화할 수 있다.",
+        "키 스트레칭(Key Stretching)은 해시 연산을 단 1회만 수행해 로그인 응답 속도를 극대화하는 기법이다.",
+        "솔트(Salt)는 공격자가 해시값을 역산하지 못하도록 패스워드 길이를 최대 4자리로 제한하는 기술이다.",
+        "사용자마다 고유하고 예측 불가능한 무작위 솔트를 결합해 사전 계산된 레인보우 테이블을 무력화하고, PBKDF2·bcrypt·Argon2 같은 키 스트레칭으로 연산 비용을 높여 대입 속도를 늦춘다."
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "계정별 고유 솔트는 레인보우 테이블을 무력화하고, 키 스트레칭(반복 해시·메모리 하드 함수)은 무차별 대입 공격 비용을 크게 높입니다.",
+        "correct_reason": "계정마다 다른 난수 솔트를 패스워드에 결합하면 같은 비밀번호라도 해시값이 달라져 단일 레인보우 테이블을 재사용할 수 없습니다. 또한 키 스트레칭은 해시 함수를 수만~수십만 회 반복하거나 메모리 사용량을 늘려(Argon2 등) GPU 기반 고속 크래킹 속도를 늦춥니다.",
+        "wrong_reasons": [
+          "모든 계정에 동일한 고정 솔트를 쓰면 해당 솔트를 반영한 테이블을 한 번만 만들어 전체 계정을 공격할 수 있으므로 계정별 고유 솔트가 필요합니다.",
+          "키 스트레칭은 해시 연산을 의도적으로 여러 번 반복해 연산 시간을 늘리는 기법입니다.",
+          "솔트는 패스워드 길이를 제한하는 기술이 아니며, 패스워드에 추가하는 무작위 데이터입니다.",
+          "고유 솔트와 키 스트레칭의 레인보우 테이블 및 무차별 대입 방어 원리를 정확히 설명한 선지입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S1-0017",
+      "major_topic": "3. 시스템 보안위협 및 공격에 대한 예방과 대응",
+      "minor_topic": "시스템 분석 도구",
+      "keyword_tag": "Nmap 스캔(-sT/-sU/-sA/-sF) 및 방화벽 반응",
+      "difficulty": "HARD",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "보안 점검 담당자가 상태 저장(Stateful) 방화벽 뒤에 위치한 리눅스 서버를 대상으로 Nmap 스캔을 수행하고 패킷 응답을 분석하였다. 각 스캔 옵션과 포트 상태 판별 결과의 연결로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "-sA(TCP ACK 스캔) 수행 시 대상 포트에서 RST 패킷이 돌아오면 방화벽에 의해 차단되지 않은 unfiltered 상태로 판별한다.",
+        "-sU(UDP 스캔) 수행 시 대상 포트에서 ICMP Port Unreachable(Type 3, Code 3) 응답이 오면 포트가 open 상태라고 확정한다.",
+        "-sF(TCP FIN 스캔) 수행 시 RFC 793을 준수하는 리눅스 서버의 포트가 닫혀(closed) 있으면 아무런 응답 패킷을 보내지 않는다.",
+        "-sT(TCP Connect 스캔)는 3-Way Handshake를 완료하지 않고 SYN/ACK 수신 직후 RST를 전송하므로 대상 서버에 연결 로그가 남지 않는다."
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "Nmap -sA(ACK 스캔)는 방화벽 규칙 탐지용으로, RST 응답 수신 시 방화벽이 패킷을 통과시킨 unfiltered 상태로 판별합니다.",
+        "correct_reason": "TCP ACK 스캔(-sA)은 포트의 개방 여부 자체가 아니라 상태 저장 방화벽의 필터링 여부를 확인하기 위해 ACK 패킷을 전송합니다. 방화벽이 차단하지 않고 대상 호스트에 도달하면 호스트가 포트 개폐와 무관하게 RST를 반환하므로 unfiltered로 판별하고, 응답이 없거나 ICMP 오류가 오면 filtered로 판별합니다.",
+        "wrong_reasons": [
+          "-sA 스캔의 방화벽 규칙 확인 목적과 RST 응답 시 unfiltered 판별 결과를 정확히 설명한 선지입니다.",
+          "UDP 스캔에서 ICMP Port Unreachable 응답은 해당 포트가 closed 상태임을 의미합니다.",
+          "RFC 793에 따르면 FIN 패킷을 받은 닫힌(closed) 포트는 RST 패킷을 응답하며, 열린(open) 포트가 응답하지 않아 open|filtered로 판별됩니다.",
+          "3-Way Handshake를 완료하지 않고 RST를 보내는 것은 -sS(SYN 스캔)이며, -sT(TCP Connect 스캔)는 완전한 연결을 수립해 로그가 남습니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S1-0018",
+      "major_topic": "3. 시스템 보안위협 및 공격에 대한 예방과 대응",
+      "minor_topic": "시스템 분석 도구",
+      "keyword_tag": "컨테이너 SBOM 및 IaC 정적 점검(Checkov)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "컨테이너·클라우드 개발 보안 파이프라인(DevSecOps)에서 활용되는 SBOM(Software Bill of Materials)과 IaC(Infrastructure as Code) 정적 분석 도구(예: Checkov)에 대한 설명으로 옳지 않은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "SBOM은 컨테이너 이미지나 애플리케이션에 포함된 모든 오픈소스·서드파티 컴포넌트, 버전, 라이선스 및 의존성 목록을 표준 형식(SPDX, CycloneDX 등)으로 명세한다.",
+        "신규 제로데이 취약점이 공개되었을 때 사전에 생성해 둔 SBOM을 조회하면 영향받는 컨테이너 이미지와 서버를 신속하게 식별할 수 있다.",
+        "Checkov 같은 IaC 정적 분석 도구는 반드시 클라우드 환경에 인프라를 실제 배포하고 실행한 이후에만 구성 오류를 탐지할 수 있다.",
+        "Terraform이나 Dockerfile 코드를 배포 전 단계에서 정적 점검하면 퍼블릭 스토리지 허용이나 root 계정 실행 같은 보안 위반을 조기에 차단할 수 있다."
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "Checkov와 같은 IaC 정적 분석 도구는 인프라를 실제 클라우드에 배포하기 전 코드(Terraform, Dockerfile 등) 단계에서 구성 오류를 사전 탐지합니다.",
+        "correct_reason": "IaC 정적 점검 도구(Checkov, tfsec 등)는 클라우드 리소스를 실제로 프로비저닝하기 전에 선언적 코드나 매니페스트를 분석하여 암호화 누락, 과도한 권한, 퍼블릭 노출 등을 배포 전(Shift-Left) 단계에서 찾아냅니다.",
+        "wrong_reasons": [
+          "SBOM은 소프트웨어 구성 요소의 투명성을 확보하기 위해 SPDX나 CycloneDX 같은 표준 포맷으로 패키지·버전·의존성을 기록합니다.",
+          "SBOM이 구축되어 있으면 새로운 CVE 발생 시 이미지를 다시 빌드하거나 전체 스캔하지 않고도 영향 대상을 빠르게 파악할 수 있습니다.",
+          "IaC 정적 분석 도구는 배포 전 코드 단계에서 동작하므로, 실제 배포·실행 이후에만 탐지한다는 설명은 옳지 않습니다.",
+          "배포 전 정적 점검을 통해 퍼블릭 버킷 노출이나 컨테이너 root 실행 등의 정책 위반을 사전에 차단할 수 있습니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S1-0019",
+      "major_topic": "3. 시스템 보안위협 및 공격에 대한 예방과 대응",
+      "minor_topic": "시스템 보안 솔루션",
+      "keyword_tag": "리눅스 iptables 규칙 순서 해석",
+      "difficulty": "HARD",
+      "question_type": "CODE_TRACE",
+      "question_text": "리눅스 서버의 iptables 방화벽 INPUT 체인에 다음과 같은 규칙이 순서대로 적용되어 있다. 외부 클라이언트(10.10.1.5)에서 서버의 TCP 22번 포트로 접속을 시도할 때와, 다른 클라이언트(203.0.113.10)에서 서버의 TCP 80번 포트로 접속을 시도할 때의 최종 처리 결과로 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": "bash",
+        "code": "Chain INPUT (policy DROP)\n1  DROP    tcp  --  10.10.0.0/16   0.0.0.0/0   tcp dpt:22\n2  ACCEPT  tcp  --  10.10.1.5/32   0.0.0.0/0   tcp dpt:22\n3  ACCEPT  tcp  --  0.0.0.0/0      0.0.0.0/0   tcp dpt:443"
+      },
+      "options": [
+        "10.10.1.5(TCP 22): ACCEPT / 203.0.113.10(TCP 80): DROP",
+        "10.10.1.5(TCP 22): DROP / 203.0.113.10(TCP 80): DROP",
+        "10.10.1.5(TCP 22): DROP / 203.0.113.10(TCP 80): ACCEPT",
+        "10.10.1.5(TCP 22): ACCEPT / 203.0.113.10(TCP 80): ACCEPT"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "iptables는 위에서 아래로 첫 번째 일치 규칙을 적용하며, 일치하는 규칙이 없으면 체인의 기본 정책(policy DROP)을 따릅니다.",
+        "correct_reason": "10.10.1.5에서 TCP 22번으로 들어온 패킷은 1번 규칙의 출발지 대역 10.10.0.0/16에 포함되므로 2번 규칙에 도달하기 전에 즉시 DROP 됩니다. 203.0.113.10에서 TCP 80번으로 들어온 패킷은 1~3번 규칙 중 어디에도 일치하지 않으므로 INPUT 체인 기본 정책(policy DROP)에 의해 DROP 됩니다.",
+        "wrong_reasons": [
+          "iptables는 가장 구체적인 대역(/32)을 우선하는 것이 아니라 목록의 위에서 아래 순서(First-Match)로 평가하므로 1번 규칙에서 DROP 됩니다.",
+          "규칙 순서 평가(1번 DROP)와 기본 정책(policy DROP) 적용 결과를 모두 정확히 계산한 선지입니다.",
+          "TCP 80번 포트를 허용하는 규칙이 없으며 기본 정책이 DROP이므로 203.0.113.10(TCP 80)은 차단됩니다.",
+          "두 패킷 모두 허용 규칙에 도달하지 못해 최종적으로 DROP 됩니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S1-0020",
+      "major_topic": "3. 시스템 보안위협 및 공격에 대한 예방과 대응",
+      "minor_topic": "시스템보안 대응기술",
+      "keyword_tag": "전체·증분·차등 백업 복구 순서 및 세트 수",
+      "difficulty": "MEDIUM",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "관리자는 매주 일요일 02:00에 전체 백업(Full Backup)을 수행하고, 월요일부터 토요일까지 매일 02:00에는 일일 백업을 수행하는 정책을 운영하고 있다. 목요일 14:00에 시스템 장애가 발생하여 수요일 02:00 시점의 데이터까지 복구하려 할 때, 증분 백업(Incremental) 방식과 차등 백업(Differential) 방식을 각각 사용했을 경우 필요한 백업 세트 수와 복구 순서의 연결로 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "증분 백업: 2개 (일요일 전체 → 수요일 증분) / 차등 백업: 4개 (일요일 전체 → 월·화·수요일 차등)",
+        "증분 백업: 4개 (수요일 증분 → 화·월요일 증분 → 일요일 전체) / 차등 백업: 2개 (수요일 차등 → 일요일 전체)",
+        "증분 백업: 3개 (월·화·수요일 증분만 복구) / 차등 백업: 1개 (수요일 차등만 복구)",
+        "증분 백업: 4개 (일요일 전체 → 월·화·수요일 증분) / 차등 백업: 2개 (일요일 전체 → 수요일 차등)"
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "증분 백업은 전체 백업 후 모든 증분 백업을 시간순으로 복구해야 하며(4개), 차등 백업은 전체 백업과 가장 최근 차등 백업만 복구하면 됩니다(2개).",
+        "correct_reason": "증분 백업은 직전 백업 이후 변경분만 저장하므로 일요일 전체 백업(1개)에 월·화·수요일 증분 백업(3개)을 순서대로 모두 적용해야(총 4개) 수요일 시점으로 복구됩니다. 반면 차등 백업은 마지막 전체 백업 이후 누적 변경분을 모두 저장하므로 일요일 전체 백업(1개)과 가장 최신인 수요일 차등 백업(1개)만 순서대로 복구하면 됩니다(총 2개).",
+        "wrong_reasons": [
+          "증분 백업과 차등 백업의 특성이 서로 뒤바뀌어 설명되었습니다.",
+          "복구는 반드시 가장 오래된 기준 전체 백업을 먼저 복원한 뒤 이후 변경분을 시간순으로 덮어써야 합니다.",
+          "증분 백업과 차등 백업 모두 기준이 되는 전체 백업(일요일) 없이 변경분만으로 완전 복구할 수 없습니다.",
+          "증분 백업(4개, 시간순)과 차등 백업(2개, 전체+최신 차등)의 복구 세트 수와 순서를 정확히 계산한 선지입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    }
+  ]
+}

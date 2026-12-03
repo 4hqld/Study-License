@@ -1,0 +1,589 @@
+{
+  "subject_number": 2,
+  "subject_name": "네트워크 보안",
+  "questions": [
+    {
+      "question_id": "EIS27-R2-S2-0001",
+      "major_topic": "1. 네트워크 일반",
+      "minor_topic": "네트워크 개념 이해",
+      "keyword_tag": "ICMP 타입 코드 및 ARP RARP 동작",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "ICMP 메시지 타입과 ARP/RARP 프로토콜의 동작에 대한 설명으로 옳지 않은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "ICMP Echo Request의 타입 번호는 8, Echo Reply의 타입 번호는 0이다.",
+        "ARP 요청(Request) 패킷은 유니캐스트로 전송되고, ARP 응답(Reply) 패킷은 브로드캐스트로 전송된다.",
+        "RARP는 자신의 MAC 주소를 알고 있는 장치가 해당 MAC 주소에 대응하는 IP 주소를 요청할 때 사용한다.",
+        "ICMP Time Exceeded(타입 11)는 패킷의 TTL 값이 0이 되어 폐기될 때 송신 측에 알리기 위해 전송된다."
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "ARP 요청은 대상 MAC 주소를 모르므로 브로드캐스트로 전송하고, ARP 응답은 요청자의 MAC 주소를 알므로 유니캐스트로 전송합니다.",
+        "correct_reason": "ARP는 IP 주소에 해당하는 MAC 주소를 찾기 위해 동일 네트워크 전체에 브로드캐스트(FF:FF:FF:FF:FF:FF)로 요청을 보내며, 해당 IP를 가진 호스트만 자신의 MAC 주소를 담아 요청 호스트에게 유니캐스트로 응답합니다.",
+        "wrong_reasons": [
+          "ICMP Echo Request는 타입 8(코드 0), Echo Reply는 타입 0(코드 0)이 맞습니다.",
+          "ARP 요청이 브로드캐스트, ARP 응답이 유니캐스트이므로 반대로 설명한 이 선지가 옳지 않아 정답입니다.",
+          "RARP(Reverse ARP)는 디스크 없는 워크스테이션 등이 자신의 물리적 MAC 주소로부터 논리적 IP 주소를 얻기 위해 사용합니다.",
+          "TTL 만료 시 라우터가 송신 측에 ICMP Time Exceeded(타입 11, 코드 0)를 반환하며, traceroute가 이 원리를 이용합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S2-0002",
+      "major_topic": "1. 네트워크 일반",
+      "minor_topic": "네트워크의 활용",
+      "keyword_tag": "CSMA CD 및 스위치 CAM 테이블",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "이더넷 환경의 CSMA/CD와 L2 스위치의 MAC 주소 테이블(CAM 테이블) 동작에 대한 설명으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "스위치는 수신 프레임의 목적지 MAC 주소를 보고 해당 포트를 MAC 주소 테이블에 학습(Learning)한다.",
+        "스위치의 모든 포트는 하나의 충돌 도메인(Collision Domain)과 하나의 브로드캐스트 도메인을 공유한다.",
+        "CSMA/CD에서 충돌이 발생하면 각 단말은 잼(Jam) 신호를 보낸 뒤 지수 백오프 알고리즘에 따른 임의 시간 대기 후 재전송한다.",
+        "MAC 주소 테이블에 등록되지 않은 유니캐스트 프레임을 수신하면 스위치는 해당 프레임을 즉시 폐기한다."
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "CSMA/CD는 충돌 감지 시 Jam 신호를 전송해 다른 단말에 알리고 Binary Exponential Backoff로 대기 후 재전송합니다.",
+        "correct_reason": "전이중(Full-Duplex)이 아닌 반이중(Half-Duplex) 이더넷의 CSMA/CD에서는 전송 중 충돌(Collision)이 감지되면 32비트 또는 48비트의 Jam 신호를 보내 충돌을 전파하고, 충돌 횟수에 따라 임의의 대기 시간(지수 백오프)을 거친 뒤 재전송을 시도합니다.",
+        "wrong_reasons": [
+          "스위치는 수신 프레임의 목적지 MAC이 아니라 출발지(Source) MAC 주소와 수신 포트를 매핑하여 학습합니다.",
+          "스위치는 포트마다 충돌 도메인을 분리하므로 포트 수만큼 충돌 도메인이 존재합니다.",
+          "CSMA/CD의 충돌 처리 및 지수 백오프 재전송 절차를 정확히 설명했으므로 정답입니다.",
+          "MAC 테이블에 없는 목적지(Unknown Unicast)나 브로드캐스트 프레임은 수신 포트를 제외한 모든 포트로 플러딩(Flooding)합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S2-0003",
+      "major_topic": "1. 네트워크 일반",
+      "minor_topic": "네트워크 개념 이해",
+      "keyword_tag": "IPv6 주소 유형 및 전환 기술",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "IPv6 주소 체계와 IPv4에서 IPv6로의 전환 기술에 대한 설명으로 옳지 않은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "IPv6는 브로드캐스트 주소를 별도로 정의하며, 모든 노드에 동시 전송할 때 FF02::1 대신 브로드캐스트를 사용한다.",
+        "애니캐스트(Anycast) 주소는 여러 인터페이스가 동일한 주소를 공유할 때 라우팅 거리가 가장 가까운 하나의 인터페이스에만 패킷을 전달한다.",
+        "링크 로컬(Link-Local) 유니캐스트 주소는 FE80::/10 대역을 사용하며 라우터를 넘어 다른 네트워크로 전달되지 않는다.",
+        "듀얼 스택(Dual Stack)은 호스트나 라우터가 IPv4와 IPv6 프로토콜 스택을 모두 탑재하여 통신 상대에 따라 선택적으로 동작하는 전환 기술이다."
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "IPv6에는 브로드캐스트 주소가 존재하지 않으며, 해당 기능은 멀티캐스트(예: FF02::1)로 대체됩니다.",
+        "correct_reason": "IPv6는 유니캐스트(Unicast), 멀티캐스트(Multicast), 애니캐스트(Anycast)의 3가지 주소 유형만 지원합니다. IPv4의 브로드캐스트로 인한 네트워크 부하를 줄이기 위해 브로드캐스트를 제거하고 링크 내 모든 노드 멀티캐스트 주소(FF02::1) 등을 사용합니다.",
+        "wrong_reasons": [
+          "IPv6에는 브로드캐스트 주소가 없으므로 옳지 않은 설명이며 정답입니다.",
+          "애니캐스트는 동일 주소를 가진 여러 노드 중 토폴로지상 가장 가까운 단일 노드에게 전달되는 방식이 맞습니다.",
+          "FE80::/10 링크 로컬 주소는 동일 링크 내 통신(이웃 탐색 등)에만 사용되며 라우터가 포워딩하지 않습니다.",
+          "듀얼 스택, 터널링(6to4 등), 주소 변환(NAT64)은 대표적인 IPv4-IPv6 전환 기술입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S2-0004",
+      "major_topic": "1. 네트워크 일반",
+      "minor_topic": "네트워크 개념 이해",
+      "keyword_tag": "VLSM 서브넷 마스크 및 호스트 수",
+      "difficulty": "HARD",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "네트워크 관리자가 192.168.50.0/24 대역을 VLSM 방식으로 분할하여 3개 부서에 순차적으로 할당하려고 한다. 필요한 호스트 수가 가장 많은 부서부터 앞선 주소 대역을 낭비 없이 할당할 때, 부서 B에 할당되는 서브넷 마스크와 부서 C의 네트워크 주소의 조합으로 옳은 것은?",
+      "context_box": "- 부서 A: 필요 호스트 50대\n- 부서 B: 필요 호스트 25대\n- 부서 C: 필요 호스트 10대",
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "부서 B 마스크: 255.255.255.192, 부서 C 네트워크 주소: 192.168.50.96/28",
+        "부서 B 마스크: 255.255.255.224, 부서 C 네트워크 주소: 192.168.50.80/28",
+        "부서 B 마스크: 255.255.255.240, 부서 C 네트워크 주소: 192.168.50.96/28",
+        "부서 B 마스크: 255.255.255.224, 부서 C 네트워크 주소: 192.168.50.96/28"
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "부서 A(/26, 0~63), 부서 B(/27, 마스크 255.255.255.224, 64~95) 다음 대역이므로 부서 C는 192.168.50.96/28이 됩니다.",
+        "correct_reason": "1) 부서 A(50대): 2^6 - 2 = 62대 가용하므로 /26(블록 크기 64)을 할당해 192.168.50.0 ~ 192.168.50.63을 사용합니다.\n2) 부서 B(25대): 2^5 - 2 = 30대 가용하므로 /27(블록 크기 32, 서브넷 마스크 255.255.255.224)을 할당해 192.168.50.64 ~ 192.168.50.95를 사용합니다.\n3) 부서 C(10대): 2^4 - 2 = 14대 가용하므로 /28(블록 크기 16)을 다음 시작 주소인 192.168.50.96/28에 할당합니다.",
+        "wrong_reasons": [
+          "255.255.255.192는 /26 마스크로 부서 A에 해당하는 마스크입니다.",
+          "부서 B가 /27(64~95)을 사용하므로 부서 C는 80이 아니라 96부터 시작해야 합니다.",
+          "255.255.255.240은 /28 마스크로 가용 호스트가 14개뿐이어서 25대가 필요한 부서 B에 부족합니다.",
+          "부서 B 마스크 255.255.255.224(/27)와 부서 C 네트워크 주소 192.168.50.96/28이 모두 정확하므로 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S2-0005",
+      "major_topic": "1. 네트워크 일반",
+      "minor_topic": "네트워크 개념 이해",
+      "keyword_tag": "NAT 및 PAT NAPT 동작 원리",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "다수의 내부 사설 IP 호스트가 단 하나의 공인 IP 주소를 공유하여 동시에 외부 인터넷과 통신할 수 있게 해주는 주소 변환 방식은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "Static NAT",
+        "Dynamic NAT",
+        "PAT(NAPT)",
+        "ARP Proxy"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "PAT(Port Address Translation, NAPT)는 IP 주소와 함께 전송 계층 포트 번호를 매핑하여 1개의 공인 IP로 다수의 내부 호스트 통신을 지원합니다.",
+        "correct_reason": "PAT(NAPT)는 내부 사설 IP와 출발지 포트 번호 쌍을 공인 IP와 고유한 외부 포트 번호 쌍으로 변환 테이블에 기록하여, 하나의 공인 IP만으로도 여러 내부 호스트가 동시에 외부 서버에 접속하고 응답을 정확히 되돌려받을 수 있습니다.",
+        "wrong_reasons": [
+          "Static NAT는 사설 IP 1개와 공인 IP 1개를 고정으로 1:1 매핑합니다.",
+          "Dynamic NAT는 공인 IP 풀(Pool)에서 비어 있는 IP를 동적으로 1:1 할당하므로 공인 IP 수보다 많은 동시 접속을 처리할 수 없습니다.",
+          "포트 번호를 활용해 다대일 주소 변환을 수행하는 PAT(NAPT)가 정답입니다.",
+          "ARP Proxy는 다른 네트워크 대역의 ARP 요청에 라우터가 대신 자신의 MAC 주소로 응답해 주는 기능입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S2-0006",
+      "major_topic": "1. 네트워크 일반",
+      "minor_topic": "네트워크의 활용",
+      "keyword_tag": "IEEE 802.1Q VLAN 호핑 공격",
+      "difficulty": "MEDIUM",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "공격자가 자신의 단말에 연결된 스위치 포트의 기본 VLAN(Native VLAN)과 동일한 VLAN ID를 외부 태그로, 목표 VLAN ID를 내부 태그로 넣은 이중 태깅(Double Tagging) 프레임을 전송하여 인가되지 않은 다른 VLAN으로 패킷을 전달하려 한다. 이러한 VLAN 호핑(Hopping) 공격에 대한 가장 적절한 대응 방안은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "모든 사용자 단말 포트를 DTP(Dynamic Trunking Protocol) 자동 협상(Auto) 모드로 설정한다.",
+        "트렁크 포트의 Native VLAN을 사용하지 않는 별도의 전용 VLAN으로 변경하고, 사용자 포트는 Access 모드로 고정한다.",
+        "IEEE 802.1Q 태깅을 비활성화하고 모든 스위치를 허브 모드로 전환한다.",
+        "스위치의 모든 포트에서 BPDU Guard와 PortFast 기능을 비활성화한다."
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "이중 태깅 공격을 막으려면 Native VLAN을 일반 사용자 VLAN(기본 VLAN 1)과 분리하고, 스위치 스푸핑을 막기 위해 사용자 포트를 Access 모드로 고정해야 합니다.",
+        "correct_reason": "이중 태깅(Double Tagging) 공격은 첫 번째 스위치가 트렁크로 프레임을 보낼 때 Native VLAN 태그를 제거(Untagged 전송)하는 특성을 악용합니다. 따라서 Native VLAN을 사용자 포트에서 쓰지 않는 미사용 VLAN으로 지정하고, DTP를 꺼서 사용자 포트를 Access 모드로 고정하면 VLAN 호핑 공격을 방어할 수 있습니다.",
+        "wrong_reasons": [
+          "DTP 자동 협상을 켜두면 공격자가 트렁크 협상 패킷을 보내는 스위치 스푸핑(Switch Spoofing)에 취약해집니다.",
+          "Native VLAN 분리 및 사용자 포트 Access 모드 고정이 VLAN 호핑 공격의 표준 대응책이므로 정답입니다.",
+          "802.1Q 태깅을 끄면 VLAN 트렁킹 자체가 불가능해지며 보안 대책이 아닙니다.",
+          "BPDU Guard와 PortFast는 STP(Spanning Tree Protocol) 보안과 관련된 기능으로 VLAN 호핑 방어와는 직접 관련이 없습니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S2-0007",
+      "major_topic": "1. 네트워크 일반",
+      "minor_topic": "네트워크의 활용",
+      "keyword_tag": "WPA3 SAE 및 Evil Twin 공격",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "무선랜(Wi-Fi) 보안 규격인 WPA2-PSK와 WPA3-SAE 비교 및 무선 공격에 대한 설명으로 옳은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "WPA3-Personal은 SAE(Simultaneous Authentication of Equals)를 도입하여 오프라인 사전(Dictionary) 공격을 방어하고 순방향 비밀성(Forward Secrecy)을 제공한다.",
+        "WPA3에서는 관리 프레임 보호(PMF, IEEE 802.11w)가 선택 사항이므로 Deauthentication 프레임 위조 공격을 기본적으로 막을 수 없다.",
+        "WPA2-PSK는 4-way 핸드셰이크를 평문으로 암호화 없이 교환하므로 패킷을 캡처해도 오프라인 비밀번호 추측 공격이 불가능하다.",
+        "Evil Twin 공격은 정상 AP의 MAC 주소를 차단하는 기법으로, 가짜 AP를 설치하지 않고도 사용자의 HTTP 트래픽을 직접 복호화한다."
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "WPA3-Personal은 Dragonfly 기반의 SAE 키 교환을 사용해 오프라인 사전 공격을 차단하고 순방향 비밀성을 제공하며 PMF(802.11w)를 필수 적용합니다.",
+        "correct_reason": "WPA2-PSK는 4-way 핸드셰이크 패킷을 캡처하면 오프라인에서 사전/무차별 대입 공격으로 PSK를 해독할 수 있었습니다. 이를 개선한 WPA3-Personal은 SAE 프로토콜을 사용하여 패킷 캡처만으로는 오프라인 추측 공격이 불가능하며, 세션마다 새로운 키를 파생해 순방향 비밀성(Forward Secrecy)을 보장합니다.",
+        "wrong_reasons": [
+          "WPA3-Personal의 SAE 도입 목적과 보안 효과를 정확히 설명했으므로 정답입니다.",
+          "WPA3 인증에서는 IEEE 802.11w 기반의 PMF(Protected Management Frames) 적용이 필수(Mandatory)입니다.",
+          "WPA2-PSK의 4-way 핸드셰이크는 캡처 후 오프라인 사전 공격에 취약합니다.",
+          "Evil Twin 공격은 정상 AP와 동일한 SSID를 송출하는 가짜(Rogue) AP를 설치해 피해자 단말을 유도한 뒤 트래픽을 가로채는 공격입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S2-0008",
+      "major_topic": "1. 네트워크 일반",
+      "minor_topic": "네트워크의 활용",
+      "keyword_tag": "netstat ss arp 명령어 출력 해석",
+      "difficulty": "MEDIUM",
+      "question_type": "CODE_TRACE",
+      "question_text": "리눅스 서버에서 보안 점검 중 실행한 네트워크 명령어의 출력 결과이다. 이 결과에 대한 해석으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": "bash",
+        "code": "$ ss -tulnp\nNetid  State   Recv-Q  Send-Q  Local Address:Port   Peer Address:Port  Process\ntcp    LISTEN  0       128     0.0.0.0:22           0.0.0.0:*          users:((\"sshd\",pid=1042,fd=3))\ntcp    LISTEN  0       511     127.0.0.1:3306       0.0.0.0:*          users:((\"mysqld\",pid=1380,fd=21))\nudp    UNCONN  0       0       0.0.0.0:68           0.0.0.0:*"
+      },
+      "options": [
+        "sshd 프로세스는 127.0.0.1 루프백 인터페이스에서만 접속을 허용하도록 바인딩되어 있다.",
+        "mysqld 프로세스는 외부 네트워크의 모든 호스트가 TCP 3306 포트로 직접 접속할 수 있도록 열려 있다.",
+        "UDP 68번 포트는 현재 외부 클라이언트와 3-way 핸드셰이크를 완료한 ESTABLISHED 상태이다.",
+        "sshd는 모든 IPv4 인터페이스의 TCP 22번 포트에서 연결을 대기 중이며, mysqld는 로컬 호스트에서만 접속을 수신 대기하고 있다."
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "0.0.0.0:22는 모든 IPv4 인터페이스의 22번 포트 수신 대기를, 127.0.0.1:3306은 루프백(로컬) 전용 수신 대기를 의미합니다.",
+        "correct_reason": "ss -tulnp 명령은 TCP(-t), UDP(-u), 수신 대기 소켓(-l), 숫자 포트(-n), 프로세스 정보(-p)를 출력합니다. sshd는 0.0.0.0:22에 LISTEN 상태이므로 모든 IPv4 주소로 들어오는 SSH 연결을 대기하며, mysqld는 127.0.0.1:3306에 LISTEN 상태이므로 서버 내부 로컬 접속만 허용합니다.",
+        "wrong_reasons": [
+          "0.0.0.0:22는 루프백 전용이 아니라 서버의 모든 IPv4 인터페이스에 바인딩됨을 의미합니다.",
+          "mysqld는 127.0.0.1:3306에 바인딩되어 있어 외부 호스트에서 직접 접속할 수 없습니다.",
+          "UDP는 비연결형 프로토콜이므로 3-way 핸드셰이크가 없으며, 출력 상태도 UNCONN(미연결)입니다.",
+          "sshd와 mysqld의 바인딩 주소 및 포트 상태를 정확히 해석했으므로 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S2-0009",
+      "major_topic": "2. 네트워크 기반 공격기술의 이해 및 대응",
+      "minor_topic": "서비스 거부(DoS), 분산 서비스 거부(DDoS) 공격",
+      "keyword_tag": "ICMP Flood UDP Flood Slowloris 비교",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "서비스 거부(DoS/DDoS) 공격 유형 중 Slowloris(Slow HTTP Header) 공격을 ICMP Flood 및 UDP Flood 공격과 비교하여 설명한 것으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "Slowloris는 대량의 ICMP Echo Request 패킷을 전송하여 네트워크 회선 대역폭을 고갈시키는 볼류메트릭(Volumetric) 공격이다.",
+        "ICMP Flood와 UDP Flood는 L7 응용 계층의 HTTP 헤더 파싱 지연을 악용하므로 적은 패킷으로도 웹 서버의 동시 연결 슬롯을 고갈시킨다.",
+        "Slowloris는 HTTP 요청 헤더의 끝을 알리는 빈 줄(CRLFCRLF)을 보내지 않고 불완전한 헤더를 천천히 전송해 웹 서버의 연결 자원을 점유한다.",
+        "UDP Flood는 3-way 핸드셰이크의 반개방(Half-Open) 상태를 유지하여 서버의 백로그 큐(Backlog Queue)를 가득 채우는 공격이다."
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "Slowloris는 HTTP 헤더 종료 문자열(\\r\\n\\r\\n)을 보내지 않고 연결을 유지해 웹 서버의 동시 접속 자원을 고갈시키는 L7 공격입니다.",
+        "correct_reason": "ICMP Flood와 UDP Flood는 대량의 트래픽으로 네트워크 대역폭이나 장비 처리 성능을 고갈시키는 L3/L4 계층의 볼류메트릭 공격입니다. 반면 Slowloris는 HTTP 요청 헤더를 완결짓지 않고 주기적으로 일부 헤더만 전송하여 웹 서버가 연결을 끊지 못하게 붙잡아 두는 L7 자원 고갈 공격입니다.",
+        "wrong_reasons": [
+          "대량의 ICMP Echo Request로 대역폭을 소진하는 것은 Slowloris가 아니라 ICMP Flood입니다.",
+          "ICMP Flood와 UDP Flood는 L3/L4 대역폭 소진 공격이며, L7 HTTP 헤더 지연을 악용하는 것은 Slowloris입니다.",
+          "Slowloris의 불완전한 HTTP 헤더 전송을 통한 연결 점유 원리를 정확히 설명했으므로 정답입니다.",
+          "3-way 핸드셰이크의 반개방 상태를 악용해 백로그 큐를 고갈시키는 공격은 UDP Flood가 아니라 TCP SYN Flooding입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S2-0010",
+      "major_topic": "2. 네트워크 기반 공격기술의 이해 및 대응",
+      "minor_topic": "서비스 거부(DoS), 분산 서비스 거부(DDoS) 공격",
+      "keyword_tag": "DDoS 대응 블랙홀 싱크홀 Anycast",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "대규모 DDoS 공격 발생 시 ISP 또는 기업 네트워크에서 적용하는 대응 기법 중, 공격 대상 IP로 향하는 트래픽을 분석·차단 장비나 비어 있는 경로로 우회시켜 내부 망 붕괴를 막는 기법들의 설명으로 옳은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "블랙홀(Blackhole) 라우팅은 공격 트래픽만 선별해 정상 서비스로 전달하므로 피해 대상 서버의 가용성이 100% 유지된다.",
+        "싱크홀(Sinkhole) 라우팅은 공격 대상 트래픽을 전용 분석·차단 서버로 우회시켜 공격 패턴을 분석하거나 악성 패킷을 정제한다.",
+        "Anycast 기반 방어는 모든 전 세계 사용자의 트래픽을 단일 데이터센터의 방화벽 한 대로 집중시켜 처리 효율을 높인다.",
+        "레이트 리미팅(Rate Limiting)은 임계치를 초과하는 패킷의 출발지 IP를 영구적으로 암호화하여 전송 속도를 가속화한다."
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "싱크홀(Sinkhole) 라우팅은 트래픽을 별도의 수집·분석 시스템으로 우회해 악성 트래픽을 관찰·정제하는 기법입니다.",
+        "correct_reason": "블랙홀 라우팅은 공격 대상 IP로 가는 모든 트래픽(정상 포함)을 Null 인터페이스로 버려 네트워크 전체 마비를 막는 최후 수단이며, 싱크홀 라우팅은 트래픽을 싱크홀 서버로 우회시켜 패킷 분석 및 필터링(Scrubbing)을 수행하는 기법입니다.",
+        "wrong_reasons": [
+          "블랙홀 라우팅은 정상 트래픽까지 함께 폐기하므로 피해 서버로의 서비스는 일시 중단됩니다.",
+          "싱크홀 라우팅의 우회 및 분석·정제 역할을 정확히 설명했으므로 정답입니다.",
+          "Anycast는 동일한 IP를 여러 지리적 위치에 분산 배치해 트래픽을 가장 가까운 노드로 분산시켜 DDoS 충격을 흡수합니다.",
+          "레이트 리미팅은 단위 시간당 허용 트래픽량(pps, bps)을 제한해 임계치 초과 패킷을 드롭하거나 지연시키는 기법입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S2-0011",
+      "major_topic": "2. 네트워크 기반 공격기술의 이해 및 대응",
+      "minor_topic": "스캐닝",
+      "keyword_tag": "상태 기반 패킷 필터링 및 포트 스캔 탐지",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "상태 기반 패킷 필터링(Stateful Inspection) 방화벽과 포트 스캔 탐지에 대한 설명으로 옳지 않은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "상태 기반 방화벽은 TCP 연결 상태뿐만 아니라 UDP나 ICMP와 같은 비연결형 프로토콜도 타임아웃 기반의 가상 세션 테이블로 상태를 추적할 수 없다.",
+        "단순 패킷 필터링(Stateless) 방화벽과 달리, 세션 테이블에 기록된 정상 연결의 응답 패킷은 별도의 인바운드 허용 규칙이 없어도 통과시킬 수 있다.",
+        "공격자가 짧은 시간 안에 하나의 출발지 IP에서 여러 목적지 포트로 연속 SYN 패킷을 보내는 행위는 수직(Vertical) 포트 스캔으로 탐지할 수 있다.",
+        "TCP ACK 스캔(-sA)은 포트 열림 여부보다 방화벽의 상태 기반 필터링 규칙 존재 여부(Filtered/Unfiltered)를 파악하는 데 주로 활용된다."
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "상태 기반 방화벽은 TCP뿐 아니라 UDP, ICMP도 요청-응답 쌍과 타이머를 이용해 가상 세션 상태로 추적할 수 있습니다.",
+        "correct_reason": "상태 기반 패킷 필터링(Stateful Inspection) 방화벽은 TCP 플래그 기반 상태 추적뿐만 아니라, UDP나 ICMP 요청이 외부로 나갈 때 IP·포트·타임아웃 정보를 상태 테이블(State Table)에 임시 기록하여 정해진 시간 내에 돌아오는 응답 패킷을 허용합니다.",
+        "wrong_reasons": [
+          "UDP·ICMP도 가상 세션(타이머 기반)으로 추적할 수 있으므로 '추적할 수 없다'고 한 이 선지가 옳지 않아 정답입니다.",
+          "아웃바운드 요청에 의해 생성된 상태 테이블 항목을 바탕으로 인바운드 응답을 자동 허용하는 것이 Stateful Inspection의 핵심 장점입니다.",
+          "단일 호스트의 다수 포트를 스캔하는 것은 수직 스캔, 다수 호스트의 특정 포트를 스캔하는 것은 수평(Horizontal) 스캔입니다.",
+          "ACK 스캔은 비상태 기반 방화벽이나 라우터 ACL의 필터링 여부를 확인하는 데 쓰입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S2-0012",
+      "major_topic": "2. 네트워크 기반 공격기술의 이해 및 대응",
+      "minor_topic": "스푸핑 공격",
+      "keyword_tag": "IP 스푸핑 및 DNS 스푸핑 대응",
+      "difficulty": "HARD",
+      "question_type": "CONCEPT",
+      "question_text": "IP 스푸핑과 DNS 스푸핑(캐시 포이즈닝 포함) 공격의 원리 및 대응 방안에 대한 설명으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "Egress 필터링은 외부에서 내부로 들어오는 패킷의 출발지 IP가 내부 사설 대역인지 검사하여 차단하는 기법이다.",
+        "DNS 스푸핑 공격자는 정상 DNS 서버보다 먼저 위조된 응답을 전달해야 하며, 트랜잭션 ID(Transaction ID)는 항상 0으로 고정되므로 예측이 필요 없다.",
+        "DNSSEC는 DNS 질의와 응답 패킷 전체를 대칭키로 암호화하여 패킷 스니핑을 원천 차단하는 프로토콜이다.",
+        "출발지 포트 무작위화(Source Port Randomization)와 무작위 트랜잭션 ID 사용은 DNS 응답 예측을 어렵게 하여 DNS 캐시 포이즈닝 위험을 낮춘다."
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "DNS 질의 시 출발지 포트와 16비트 트랜잭션 ID를 무작위화하면 공격자가 위조 응답을 맞추기 어려워져 캐시 포이즈닝 방어에 효과적입니다.",
+        "correct_reason": "DNS는 UDP 기반이므로 공격자가 위조 응답을 성공시키려면 질의의 트랜잭션 ID(16비트)와 출발지 포트 번호를 정확히 일치시켜 정상 서버보다 먼저 응답해야 합니다. 따라서 출발지 포트 무작위화와 트랜잭션 ID의 예측 불가능성 확보는 핵심 완화 대책이며, 근본적 무결성 검증을 위해 DNSSEC(전자서명)를 적용합니다.",
+        "wrong_reasons": [
+          "외부에서 내부로 들어오는 패킷의 출발지 IP를 검증하는 것은 Ingress 필터링이며, Egress 필터링은 내부에서 외부로 나가는 패킷의 출발지 IP를 검증합니다.",
+          "DNS 트랜잭션 ID는 고정값이 아니라 질의마다 부여되는 16비트 식별자이며, 공격자는 이를 추측하거나 대량 시도해야 합니다.",
+          "DNSSEC는 기밀성(암호화)이 아니라 공개키 전자서명을 통해 DNS 레코드의 무결성과 출처 인증을 제공합니다.",
+          "출발지 포트 무작위화와 트랜잭션 ID 무작위화의 방어 효과를 정확히 설명했으므로 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S2-0013",
+      "major_topic": "2. 네트워크 기반 공격기술의 이해 및 대응",
+      "minor_topic": "원격접속 공격",
+      "keyword_tag": "TCP 세션 하이재킹 순서번호 예측",
+      "difficulty": "HARD",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "공격자가 클라이언트와 서버 간에 이미 수립된 TCP 원격 접속 세션을 가로채는 TCP 세션 하이재킹(Session Hijacking)을 수행하려고 한다. 공격 단계 및 특징에 대한 설명으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "공격자는 세션 가로채기 직전 서버에게 ARP 스푸핑이 아닌 SYN Flood를 보내 서버의 3-way 핸드셰이크를 처음부터 다시 시작하게 만든다.",
+        "공격자가 클라이언트의 다음 순서번호(Sequence Number)를 예측해 위조 명령 패킷을 서버에 먼저 주입하면, 이후 서버와 클라이언트 간 순서번호가 어긋나는 ACK Storm 현상이 발생할 수 있다.",
+        "공격자가 클라이언트에 RST 패킷을 보내 연결을 끊더라도 서버 측 세션은 즉시 자동 종료되므로 공격자는 세션을 이어받을 수 없다.",
+        "TCP 세션 하이재킹을 방어하기 위해서는 Telnet과 같이 평문 전송을 지원하는 프로토콜을 사용하고 ISN(Initial Sequence Number)을 순차적으로 1씩 증가시켜야 한다."
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "TCP 세션 하이재킹 시 위조 패킷 주입으로 서버와 클라이언트의 Seq/Ack 번호가 불일치하면 서로 재동기화를 시도하며 ACK 패킷이 폭증하는 ACK Storm이 발생할 수 있습니다.",
+        "correct_reason": "TCP 세션 하이재킹은 인증이 완료된 기존 세션의 순서번호(Sequence Number)와 확인응답번호(Ack)를 탈취·예측해 공격자 패킷을 삽입하는 공격입니다. 정상 클라이언트와 서버가 각각 기대하는 번호가 달라지면 서로 ACK를 반복 교환하는 ACK Storm이 발생합니다.",
+        "wrong_reasons": [
+          "세션 하이재킹은 기존 연결을 처음부터 재수립하는 것이 아니라 이미 인증된 세션의 순서번호를 탈취해 끼어드는 공격입니다.",
+          "순서번호 불일치로 인한 ACK Storm 발생 원리를 정확히 설명했으므로 정답입니다.",
+          "공격자가 클라이언트에게만 스푸핑된 RST를 보내 클라이언트를 끊거나 DoS 상태로 무력화한 뒤, 서버 측과는 세션을 유지하며 명령을 주입합니다.",
+          "방어를 위해서는 SSH/TLS 같은 암호화 프로토콜을 사용하고, ISN을 예측 불가능한 난수로 생성해야 합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S2-0014",
+      "major_topic": "2. 네트워크 기반 공격기술의 이해 및 대응",
+      "minor_topic": "스니핑 공격",
+      "keyword_tag": "MAC Flooding 및 ICMP Redirect 스니핑",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "스위치 환경에서 수행되는 능동적 스니핑 공격 기법 중 MAC Flooding과 ICMP Redirect 공격에 대한 설명으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "MAC Flooding은 스위치의 라우팅 테이블을 가득 채워 스위치가 L3 라우터 모드로 전환되게 만드는 공격이다.",
+        "MAC Flooding은 스위치의 MAC 주소 테이블(CAM 테이블)을 위조된 다수의 MAC 주소로 채워, 스위치가 허브처럼 모든 포트로 패킷을 플러딩(Fail-Open)하도록 유도한다.",
+        "ICMP Redirect 공격은 피해자 호스트에게 ICMP Type 0 메시지를 보내 기본 게이트웨이의 MAC 주소를 브로드캐스트로 변경한다.",
+        "ICMP Redirect 스니핑에 대응하기 위해서는 스위치 포트에 DHCP Snooping을 설정하는 것만으로 모든 ICMP 리다이렉트 패킷을 차단할 수 있다."
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "MAC Flooding은 스위치의 CAM 테이블 용량을 초과시켜 정상 트래픽을 모든 포트로 플러딩하게 만드는 스니핑 기법입니다.",
+        "correct_reason": "L2 스위치는 출발지 MAC 주소를 CAM 테이블에 저장하는데, 공격자가 무작위 출발지 MAC 주소를 가진 프레임을 대량 전송해 CAM 테이블을 고갈시키면 스위치는 목적지 포트를 찾지 못해 프레임을 모든 포트로 플러딩하므로 공격자가 스니핑할 수 있습니다.",
+        "wrong_reasons": [
+          "MAC Flooding이 가득 채우는 것은 L3 라우팅 테이블이 아니라 L2 CAM(MAC 주소) 테이블입니다.",
+          "MAC Flooding의 CAM 테이블 고갈 및 플러딩 유도 원리를 정확히 설명했으므로 정답입니다.",
+          "ICMP Redirect는 ICMP Type 5를 사용하며, 피해자 호스트의 라우팅 테이블에 특정 목적지로 가는 게이트웨이 IP를 공격자 IP로 변경하도록 유도합니다.",
+          "ICMP Redirect 대응은 호스트 OS 커널에서 ICMP Redirect 수용 비활성화(accept_redirects=0) 또는 방화벽에서 ICMP Type 5 차단입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S2-0015",
+      "major_topic": "3. 네트워크 보안 기술",
+      "minor_topic": "보안 프로토콜 이해",
+      "keyword_tag": "SSH 포트포워딩 및 TLS 1.3 비교",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "보안 프로토콜인 SSH와 TLS 1.2 대비 TLS 1.3의 특징에 대한 설명으로 옳은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "SSH 로컬 포트 포워딩(-L)은 클라이언트의 특정 포트로 들어온 트래픽을 SSH 터널을 통해 SSH 서버 측이 접근할 수 있는 대상 서버 포트로 전달한다.",
+        "SSH 공개키 인증 시 클라이언트는 자신의 개인키를 SSH 서버의 authorized_keys 파일에 미리 복사해 두어야 인증이 성립한다.",
+        "TLS 1.3은 TLS 1.2와 마찬가지로 정적 RSA 키 교환과 CBC 블록 암호 운영 모드를 기본 지원하여 하위 호환성을 유지한다.",
+        "TLS 1.3의 전체 핸드셰이크는 키 교환과 인증을 위해 최소 2-RTT(Round Trip Time)가 소요된다."
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "SSH 로컬 포트 포워딩(-L)은 로컬 포트의 연결을 SSH 서버를 경유해 원격 목적지 포트로 안전하게 터널링합니다.",
+        "correct_reason": "SSH 로컬 포트 포워딩(ssh -L 로컬포트:대상호스트:대상포트 SSH서버)은 클라이언트 로컬 포트에 바인딩하여 트래픽을 암호화된 SSH 터널을 거쳐 SSH 서버가 도달 가능한 내부망 대상 포트로 전달합니다.",
+        "wrong_reasons": [
+          "SSH 로컬 포트 포워딩(-L)의 동작 방향과 구조를 정확히 설명했으므로 정답입니다.",
+          "서버의 authorized_keys에 등록하는 것은 클라이언트의 개인키가 아니라 공개키(Public Key)입니다.",
+          "TLS 1.3(RFC 8446)은 순방향 비밀성을 보장하지 않는 정적 RSA 키 교환과 취약한 CBC 모드, RC4, SHA-1 등을 모두 제거했습니다.",
+          "TLS 1.3은 2-RTT였던 TLS 1.2와 달리 초기 핸드셰이크를 1-RTT로 단축했으며 재연결 시 0-RTT도 지원합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S2-0016",
+      "major_topic": "3. 네트워크 보안 기술",
+      "minor_topic": "보안 프로토콜 이해",
+      "keyword_tag": "IPSec IKE 단계 및 NAT-T UDP 4500",
+      "difficulty": "HARD",
+      "question_type": "CONCEPT",
+      "question_text": "IPSec VPN에서 IKE(Internet Key Exchange) 프로토콜과 NAT-T(NAT Traversal) 동작에 대한 설명으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "IKE 1단계(Phase 1)에서는 실제 사용자 데이터 패킷을 암호화하기 위한 IPSec SA(Child SA)를 생성하고, IKE 2단계(Phase 2)에서 피어 인증을 수행한다.",
+        "IPSec AH 프로토콜은 IP 헤더를 무결성 검증 대상에 포함하지 않으므로 NAT 환경에서도 NAT-T 없이 정상 동작한다.",
+        "NAT-T(RFC 3948)는 표준 ESP(프로토콜 번호 50) 패킷이 포트 번호가 없어 NAT 장비를 통과하지 못하는 문제를 해결하기 위해 TCP 443 포트로 캡슐화한다.",
+        "IKE 협상 과정에서 양단 사이에 NAT 장비가 탐지되면, IKE 메시지와 ESP 데이터 패킷을 UDP 4500 포트로 전환(Port Floating)하여 캡슐화 전송한다."
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "NAT 환경이 탐지되면 RFC 3948에 따라 IKE 및 ESP 패킷을 UDP 4500 포트로 캡슐화(NAT-T)하여 전송합니다.",
+        "correct_reason": "표준 ESP 패킷(IP 프로토콜 50)에는 TCP/UDP 포트 번호가 없어 PAT(NAPT) 장비에서 변환 및 역다중화가 어렵습니다. 따라서 초기 IKE 협상(UDP 500) 중 NAT가 탐지되면 양측이 UDP 4500 포트로 전환(Port Floating)하여 ESP 패킷을 UDP 헤더로 감싸 전송하는 NAT-T를 수행합니다.",
+        "wrong_reasons": [
+          "IKE 1단계가 피어 인증 및 안전한 관리 채널(IKE SA/ISAKMP SA) 수립이고, 2단계가 실제 데이터 전송용 IPSec SA(Child SA) 협상입니다.",
+          "AH는 외부 IP 헤더(가변 필드 제외)까지 무결성을 검증하므로 NAT로 IP 주소가 변경되면 무결성 검증이 실패합니다.",
+          "NAT-T는 TCP 443이 아니라 UDP 4500 포트를 사용하여 ESP 패킷을 캡슐화합니다.",
+          "IKE NAT 탐지 후 UDP 4500 포트 전환 및 ESP UDP 캡슐화 원리를 정확히 설명했으므로 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S2-0017",
+      "major_topic": "3. 네트워크 보안 기술",
+      "minor_topic": "네트워크 보안기술 및 응용",
+      "keyword_tag": "NAC 802.1X EAP 및 UTM SIEM 비교",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "네트워크 보안 솔루션인 NAC, UTM, SIEM(ESM)에 대한 설명으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "UTM은 이기종 보안 장비의 로그만을 수집하여 상관분석하는 전용 관제 시스템으로, 패킷 차단 기능은 수행하지 않는다.",
+        "SIEM은 단말이 스위치에 연결되기 전 백신 설치 여부와 OS 패치 상태를 점검해 네트워크 접근을 통제하는 장비이다.",
+        "NAC는 IEEE 802.1X 및 EAP 등을 활용해 단말의 인증과 보안 무결성(패치, 백신 등)을 검증한 뒤 네트워크 접속 권한을 제어한다.",
+        "IEEE 802.1X 구조에서 실제 인증 여부를 최종 판단하는 서버 역할을 Supplicant라고 부른다."
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "NAC는 IEEE 802.1X/EAP 인증과 단말 보안 상태(무결성) 점검을 결합해 네트워크 접근을 허용하거나 격리합니다.",
+        "correct_reason": "NAC(Network Access Control)는 내부 네트워크에 접속하려는 단말에 대해 사용자·단말 인증(802.1X/EAP 등)뿐 아니라 백신 실행, 보안 업데이트 등 엔드포인트 정책 준수 여부를 점검해 정상 단말만 접근을 허용하고 미준수 단말은 격리(Quarantine) VLAN으로 보냅니다.",
+        "wrong_reasons": [
+          "이기종 장비 로그를 수집·상관분석하는 것은 SIEM(ESM)이며, UTM은 방화벽·IPS·VPN·안티바이러스 등을 하나로 통합한 게이트웨이 보안 장비입니다.",
+          "단말의 보안 상태를 점검해 네트워크 접근을 통제하는 것은 SIEM이 아니라 NAC입니다.",
+          "NAC의 802.1X/EAP 기반 인증 및 보안 상태 검증 역할을 정확히 설명했으므로 정답입니다.",
+          "802.1X에서 사용자 단말은 Supplicant, 스위치/AP는 Authenticator, RADIUS 같은 인증 서버는 Authentication Server입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S2-0018",
+      "major_topic": "3. 네트워크 보안 기술",
+      "minor_topic": "네트워크 보안기술 및 응용",
+      "keyword_tag": "Wireshark 디스플레이 필터",
+      "difficulty": "MEDIUM",
+      "question_type": "CODE_TRACE",
+      "question_text": "패킷 분석 도구 Wireshark에서 출발지 또는 목적지 IP가 10.0.2.15이면서, TCP SYN 플래그가 설정되고 ACK 플래그는 설정되지 않은 패킷(연결 요청 패킷)만 화면에 표시하기 위한 디스플레이 필터(Display Filter)로 옳은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "ip.src == 10.0.2.15 && tcp.flags.syn == 1",
+        "ip.addr == 10.0.2.15 && tcp.flags.syn == 1 && tcp.flags.ack == 0",
+        "host 10.0.2.15 and tcp[tcpflags] == tcp-syn",
+        "ip.addr = 10.0.2.15 || (tcp.flags.syn = 1 && tcp.flags.ack = 0)"
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "Wireshark 디스플레이 필터에서는 ip.addr로 출발지/목적지 모두를 일치시키고, == 비교 연산자와 && 논리곱으로 tcp.flags.syn == 1 && tcp.flags.ack == 0을 지정합니다.",
+        "correct_reason": "Wireshark 디스플레이 필터에서 ip.addr == 10.0.2.15는 출발지 IP(ip.src) 또는 목적지 IP(ip.dst) 중 하나라도 10.0.2.15인 패킷을 선택합니다. 또한 순수 SYN 패킷만 걸러내려면 SYN+ACK 패킷을 제외해야 하므로 tcp.flags.syn == 1 && tcp.flags.ack == 0 조건을 AND(&&)로 결합해야 합니다.",
+        "wrong_reasons": [
+          "ip.src만 검사하므로 목적지가 10.0.2.15인 패킷이 빠지고, tcp.flags.ack == 0 조건이 없어 SYN+ACK 패킷도 함께 표시됩니다.",
+          "출발지/목적지 IP 조건과 순수 TCP SYN 플래그 조건이 Wireshark 문법에 정확히 부합하므로 정답입니다.",
+          "host 10.0.2.15 and tcp[tcpflags] == tcp-syn은 Wireshark 디스플레이 필터가 아니라 tcpdump/BPF 캡처 필터 문법입니다.",
+          "디스플레이 필터 비교 연산자는 =가 아니라 ==이며, 논리합(||)을 쓰면 다른 IP의 SYN 패킷까지 모두 출력됩니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S2-0019",
+      "major_topic": "3. 네트워크 보안 기술",
+      "minor_topic": "네트워크 보안기술 및 응용",
+      "keyword_tag": "IP 역추적 기법 비교",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "공격자가 출발지 IP를 위조(Spoofing)하여 DDoS 공격을 수행할 때 실제 공격 근원지를 추적하기 위한 IP 역추적(Traceback) 기법에 대한 설명으로 옳지 않은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "로깅(Logging) 기법은 라우터가 통과하는 패킷의 해시값 등을 저장해 사후 추적이 가능하지만, 라우터의 저장 공간 및 처리 부하가 크다.",
+        "ICMP 역추적(iTrace) 기법은 라우터가 일정 확률로 패킷을 복사해 출발지 정보 등을 담은 ICMP 역추적 메시지를 목적지로 전송하므로 네트워크 트래픽이 증가한다.",
+        "패킷 마킹(PPM, 확률적 패킷 마킹) 기법은 라우터가 패킷 헤더의 특정 필드에 자신의 경로 정보를 기록해 전달하므로 별도의 역추적 패킷 생성이 필요 없다.",
+        "수신처 기반 필터링(Ingress Filtering)과 상태 기반 역추적은 공격 진행 중에만 동작하므로, 패킷이 모두 지나간 뒤에는 어떠한 로그 분석도 불가능하다."
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "로깅, iTrace, PPM은 대표적인 IP 역추적 기법이며, Ingress Filtering은 역추적이 아닌 사전 차단 기법입니다.",
+        "correct_reason": "로깅 기법은 라우터가 패킷 다이제스트를 저장해 사후 추적이 가능하고, ICMP 역추적(iTrace)은 별도 ICMP 메시지로 트래픽이 증가하며, 패킷 마킹(PPM)은 IP 헤더에 경로 정보를 기록합니다. 반면 Ingress Filtering은 역추적 기법이 아니라 위조 패킷을 사전에 차단하는 필터링 기법이며, 로깅 기반 역추적은 패킷 통과 후에도 로그 분석이 가능합니다.",
+        "wrong_reasons": [
+          "로깅 기법은 SPIE 등에서 패킷 다이제스트를 저장해 사후 추적을 지원하지만 라우터 메모리 및 처리 부하가 큰 것이 특징으로 옳은 설명입니다.",
+          "iTrace(ICMP Traceback)는 낮은 확률로 대역 외(Out-of-Band) ICMP 메시지를 생성해 전송하므로 추가 트래픽이 발생합니다.",
+          "PPM(Probabilistic Packet Marking)은 기존 패킷의 IP 헤더에 경로 정보를 기록하는 대역 내(In-Band) 기법입니다.",
+          "Ingress Filtering은 역추적이 아닌 사전 차단 기법이며, 로깅 기반 역추적은 사후 로그 분석이 가능하므로 이 설명이 옳지 않아 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S2-0020",
+      "major_topic": "3. 네트워크 보안 기술",
+      "minor_topic": "네트워크 보안기술 및 응용",
+      "keyword_tag": "악성코드 정적 동적 분석 도구",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "악성코드 분석 시 사용하는 정적 분석(Static Analysis)과 동적 분석(Dynamic Analysis) 기법 및 도구에 대한 설명으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": { "language": null, "code": null },
+      "options": [
+        "악성코드를 실제 실행하지 않고 strings 명령으로 바이너리 내 문자열(URL, IP, API 이름 등)을 추출하는 작업은 동적 분석에 해당한다.",
+        "PE(Portable Executable) 헤더 구조에서 섹션 정보, 컴파일 시간, 임포트 함수 목록(IAT)을 확인하는 것은 악성코드를 실행해야만 알 수 있다.",
+        "동적 분석에서는 악성코드를 격리된 환경에서 실행할 필요가 없으므로 운영 중인 업무용 서버에서 직접 실행해 레지스트리 변화를 관찰한다.",
+        "Cuckoo Sandbox와 같은 샌드박스 도구는 격리된 가상 환경에서 악성코드를 실행하여 파일·레지스트리·프로세스·네트워크 행위를 자동으로 수집하는 동적 분석 도구이다."
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "샌드박스는 격리 환경에서 악성코드를 실행해 시스템 및 네트워크 행위를 관찰하는 대표적인 동적 분석 도구입니다.",
+        "correct_reason": "악성코드 정적 분석은 파일을 실행하지 않고 해시값, strings, PE 헤더(IAT/EAT, 섹션), 디스어셈블리 코드 등을 분석하는 기법입니다. 반면 동적 분석은 샌드박스나 가상머신 등 격리된 환경에서 악성코드를 직접 실행하여 프로세스 생성, 파일/레지스트리 변경, 네트워크 접속 등 실제 행위를 추적하는 기법입니다.",
+        "wrong_reasons": [
+          "strings 명령으로 실행 없이 바이너리 문자열을 추출하는 것은 정적 분석입니다.",
+          "PE 구조 및 IAT(Import Address Table) 확인은 실행 없이 PEview, CFF Explorer 등으로 수행하는 정적 분석입니다.",
+          "동적 분석은 반드시 네트워크 및 호스트가 격리된 가상 환경이나 샌드박스에서 수행해야 안전합니다.",
+          "샌드박스의 격리 실행 및 행위 자동 수집 특성을 정확히 설명했으므로 정답입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    }
+  ]
+}

@@ -1,0 +1,646 @@
+{
+  "subject_number": 3,
+  "subject_name": "애플리케이션 보안",
+  "questions": [
+    {
+      "question_id": "EIS27-R2-S3-0001",
+      "major_topic": "1. 인터넷 응용 보안",
+      "minor_topic": "FTP 보안",
+      "keyword_tag": "TFTP·SFTP·FTPS 비교",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "파일 전송 프로토콜인 FTP, TFTP, SFTP, FTPS의 보안 특성 및 동작 방식에 대한 비교 설명으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "TFTP는 UDP 69번 포트를 사용하며 사용자 인증 절차와 암호화 기능을 기본으로 제공한다.",
+        "SFTP는 SSH 프로토콜을 기반으로 단일 포트(기본 TCP 22번)를 통해 제어와 데이터 전송을 모두 암호화하여 처리한다.",
+        "FTPS는 SSH 터널링 위에서 동작하는 프로토콜로 방화벽 통과가 항상 단일 포트로만 이루어진다.",
+        "익명 FTP(Anonymous FTP)는 별도의 인증 없이 접속을 허용하므로 모든 디렉터리에 쓰기(PUT) 권한을 기본 부여해야 한다."
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "SFTP는 SSH(TCP 22번) 기반 단일 채널 암호화 전송을 사용하며, FTPS는 FTP에 SSL/TLS를 적용한 방식입니다.",
+        "correct_reason": "SFTP(SSH File Transfer Protocol)는 SSH 프로토콜의 하위 시스템으로 동작하므로 기본 TCP 22번 포트 하나만으로 인증, 제어 명령, 파일 데이터까지 모두 암호화하여 전송합니다.",
+        "wrong_reasons": [
+          "TFTP는 UDP 69번 포트를 사용하는 경량 프로토콜이지만, 인증 절차와 암호화 기능이 전혀 없어 네트워크 부팅 등 제한된 내부 환경에서만 사용해야 합니다.",
+          "SFTP의 SSH 기반 동작 방식과 단일 포트(TCP 22번) 암호화 특성을 정확히 설명한 선지입니다.",
+          "FTPS는 FTP에 SSL/TLS를 결합한 프로토콜(명시적 21번 또는 암묵적 990번 등)로 제어 채널과 데이터 채널이 분리되어 동작합니다.",
+          "익명 FTP를 불가피하게 운영하더라도 읽기 전용으로 제한하고 업로드·쓰기 권한은 비활성화해야 악용을 막을 수 있습니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S3-0002",
+      "major_topic": "1. 인터넷 응용 보안",
+      "minor_topic": "메일 보안",
+      "keyword_tag": "STARTTLS·RBL·그레이리스팅",
+      "difficulty": "MEDIUM",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "어느 기관이 사내 SMTP 메일 서버의 전송 보안 강화와 스팸 메일 차단을 위해 다음 세 가지 기술을 도입하였다. 각 설명에 해당하는 기술이 순서대로 바르게 짝지어진 것은?",
+      "context_box": "(가) 평문 TCP 25번 또는 587번 연결로 통신을 시작한 뒤, 양측이 암호화를 지원하면 동일한 연결을 TLS 암호화 세션으로 전환한다.\n(나) 스팸 발송지로 알려진 IP 주소를 실시간으로 조회해 해당 IP에서 들어오는 메일 연결을 차단한다.\n(다) 처음 접속한 알 수 없는 발신 서버의 메일에 대해 일시적 오류(4xx)를 응답해 보류한 뒤, 정상 메일 서버가 일정 시간 후 재전송할 때만 수신을 허용한다.",
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "SMTPS - 그레이리스팅 - RBL",
+        "STARTTLS - 그레이리스팅 - RBL",
+        "STARTTLS - RBL - 그레이리스팅",
+        "RBL - STARTTLS - 그레이리스팅"
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "평문 연결 후 TLS 전환은 STARTTLS, 실시간 블랙리스트 조회는 RBL, 일시 거부 후 재전송 허용은 그레이리스팅입니다.",
+        "correct_reason": "STARTTLS는 기존 평문 SMTP 연결 위에서 TLS 협상을 수행해 암호화 채널로 업그레이드하는 명령입니다. RBL(Real-time Blackhole List)은 스팸 발송 IP 목록을 실시간 조회해 차단하는 기법이며, 그레이리스팅(Greylisting)은 재전송을 구현하지 않는 대량 스팸 봇을 걸러내기 위해 최초 요청을 4xx 코드로 임시 거부하는 기법입니다.",
+        "wrong_reasons": [
+          "(가)는 연결 직후부터 TLS를 강제하는 암묵적 SMTPS(465번)가 아니라 평문 연결 후 TLS로 전환하는 STARTTLS입니다.",
+          "(나)가 실시간 블랙리스트(RBL)이고 (다)가 임시 거절 기반 그레이리스팅입니다.",
+          "(가) STARTTLS, (나) RBL, (다) 그레이리스팅 순서가 정확합니다.",
+          "(가)와 (나)의 순서가 서로 바뀌었습니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S3-0003",
+      "major_topic": "1. 인터넷 응용 보안",
+      "minor_topic": "Web/App 보안",
+      "keyword_tag": "웹 서버 보안 설정(디렉터리 리스팅·HTTP 메서드)",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "Apache나 Nginx 등 웹 서버의 운영 보안 설정에 대한 설명으로 옳지 않은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "인덱스 파일(index.html 등)이 없는 디렉터리에 접근할 때 폴더 내 파일 목록을 자동으로 출력하도록 디렉터리 리스팅(Directory Listing)을 활성화한다.",
+        "웹 애플리케이션에서 사용하지 않는 PUT, DELETE, TRACE 등의 불필요한 HTTP 메서드는 제한하거나 비활성화한다.",
+        "404, 500 등 오류 발생 시 서버 버전, 스택 트레이스, 내부 경로가 노출되지 않도록 사용자 정의 에러 페이지를 설정한다.",
+        "HTTP 응답 헤더의 Server 정보나 X-Powered-By 헤더를 최소화해 공격자의 웹 서버·프레임워크 버전 식별을 어렵게 한다."
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "디렉터리 리스팅이 활성화되면 백업 파일이나 설정 파일 등 내부 디렉터리 구조가 그대로 노출되므로 비활성화해야 합니다.",
+        "correct_reason": "디렉터리 리스팅(Directory Listing)이 켜져 있으면 인덱스 파일이 없는 경로에 접속했을 때 디렉터리 내 모든 파일 목록이 브라우저에 노출되어 백업 파일(.bak)이나 소스 파일이 유출될 수 있으므로 반드시 비활성화(예: Apache의 Options -Indexes, Nginx의 autoindex off)해야 합니다.",
+        "wrong_reasons": [
+          "디렉터리 리스팅은 활성화가 아니라 비활성화해야 하는 대표적 보안 설정이므로 옳지 않은 설명입니다.",
+          "TRACE 메서드는 XST(Cross-Site Tracing) 등에 악용될 수 있고 PUT/DELETE는 파일 변조 위험이 있어 불필요 시 제한해야 합니다.",
+          "상세한 오류 페이지는 내부 DB 구조나 프레임워크 경로를 노출하므로 별도의 일반화된 에러 페이지를 제공해야 합니다.",
+          "배너 정보(Server, X-Powered-By)를 숨기면 공격자가 특정 버전의 알려진 취약점을 노리는 정보 수집을 늦출 수 있습니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S3-0004",
+      "major_topic": "1. 인터넷 응용 보안",
+      "minor_topic": "Web/App 보안",
+      "keyword_tag": "OWASP Top 10 접근 제어·IDOR",
+      "difficulty": "MEDIUM",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "웹 서비스 보안 점검 중 다음과 같은 두 가지 취약점이 발견되었다. OWASP Top 10(2025 기준) 분류와 대응 방안으로 가장 옳은 것은?",
+      "context_box": "1. 로그인한 일반 사용자가 영수증 조회 URL(/receipt?orderId=2051)의 orderId 값을 2050으로 변경하자 다른 회원의 주문 내역과 주소가 그대로 조회되었다.\n2. 운영 서버에 프레임워크의 디버그 모드가 켜져 있고 관리자 콘솔의 기본 계정이 변경되지 않은 채 외부에 노출되어 있었다.",
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "1번은 암호화 실패(Cryptographic Failures)이며 orderId를 Base64로 인코딩하면 근본적으로 해결된다.",
+        "2번은 인젝션(Injection) 취약점이며 입력값 길이 제한만으로 디버그 모드 노출을 차단할 수 있다.",
+        "1번은 불안전한 역직렬화에 해당하며 클라이언트 자바스크립트에서 orderId 입력란을 hidden 처리하면 안전하다.",
+        "1번은 접근 제어 취약점(Broken Access Control) 중 IDOR에 해당해 서버 측 소유권 검증이 필요하며, 2번은 보안 설정 오류(Security Misconfiguration)에 해당한다."
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "객체 식별자 변경만으로 타인의 자원에 접근하는 것은 IDOR(접근 제어 취약점)이며, 디버그 모드·기본 계정 방치는 보안 설정 오류입니다.",
+        "correct_reason": "1번 사례는 URL이나 파라미터의 직접 객체 참조(orderId)에 대해 현재 로그인한 사용자의 소유권·접근 권한을 서버가 검증하지 않아 발생하는 IDOR(Insecure Direct Object Reference)로, OWASP Top 10 A01(접근 제어 취약점)에 속합니다. 2번 사례는 불필요한 디버그 기능 활성화와 기본 계정 방치로 OWASP Top 10 2025 기준 A02(보안 설정 오류)에 해당합니다.",
+        "wrong_reasons": [
+          "Base64는 인코딩일 뿐 암호화나 권한 검증이 아니므로 디코딩 후 값을 바꾸면 여전히 타인의 데이터를 열람할 수 있습니다.",
+          "운영 환경의 디버그 모드 활성화와 기본 계정 방치는 인젝션이 아니라 보안 설정 오류(Security Misconfiguration)입니다.",
+          "hidden 필드는 사용자가 개발자 도구나 프록시로 쉽게 변조할 수 있어 서버 측 인가 검증이 반드시 필요합니다.",
+          "1번의 IDOR(접근 제어 취약점)과 서버 측 소유권 검증 대책, 2번의 보안 설정 오류 분류를 정확히 설명한 선지입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S3-0005",
+      "major_topic": "1. 인터넷 응용 보안",
+      "minor_topic": "Web/App 보안",
+      "keyword_tag": "OWASP API Security Top 10(BOLA·BOPLA)",
+      "difficulty": "MEDIUM",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "다음은 REST API 서비스 진단에서 확인된 세 가지 문제점이다. OWASP API Security Top 10(2023) 관점에서 각 문제점과 대응 방안의 연결로 가장 옳은 것은?",
+      "context_box": "(가) GET /api/v1/invoices/9012 요청 시 요청자가 해당 청구서의 소유자인지 확인하지 않고 응답한다.\n(나) 사용자 프로필 조회 API가 화면에 필요한 이름 외에 내부 등급, 비밀번호 해시, 주민등록번호 뒤 7자리까지 JSON 객체 전체를 반환하고 프론트엔드에서만 숨긴다.\n(다) 인증번호(SMS) 발송 API에 호출 횟수 제한이 없어 공격자가 초당 수천 건의 요청을 보내 막대한 과금과 서비스 지연을 유발한다.",
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "(가)는 API4 무제한 리소스 소비이며 응답 크기를 줄여 해결한다.",
+        "(가)는 BOLA(객체 수준 인가 미흡), (나)는 과도한 데이터 노출(객체 속성 수준 인가 미흡), (다)는 Rate Limiting 미적용(무제한 리소스 소비)에 해당한다.",
+        "(나)는 서버 측 DTO 필터링 대신 모바일 앱 UI 코드에서 해당 필드를 출력하지 않도록 수정하면 완전히 해결된다.",
+        "(다)는 BOLA 취약점이므로 청구서 번호를 UUID v4로 변경하면 초당 호출 횟수 제한 없이도 과금 공격을 막을 수 있다."
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "객체 ID 권한 검증 누락은 BOLA(API1), 불필요한 민감 필드 반환은 과도한 데이터 노출(API3 BOPLA), 호출량 제한 누락은 무제한 리소스 소비(API4)입니다.",
+        "correct_reason": "OWASP API Security Top 10(2023)에서 (가)는 객체 ID별 권한 검증이 누락된 API1:2023 BOLA(Broken Object Level Authorization), (나)는 과거 과도한 데이터 노출이 통합된 API3:2023 BOPLA(Broken Object Property Level Authorization)로 서버에서 DTO 등으로 응답 속성을 엄격히 필터링해야 하며, (다)는 Rate Limiting·할당량 제한이 빠진 API4:2023 무제한 리소스 소비에 해당합니다.",
+        "wrong_reasons": [
+          "(가)는 리소스 소비 문제가 아니라 다른 사용자의 객체 ID에 접근할 수 있는 BOLA 취약점입니다.",
+          "(가) BOLA, (나) 과도한 데이터 노출(BOPLA), (다) 무제한 리소스 소비(Rate Limiting 미적용)의 매핑이 정확합니다.",
+          "프론트엔드 UI에서 필드를 숨기더라도 HTTP 응답 본문(JSON) 자체에 민감 정보가 포함되어 있으면 프록시나 개발자 도구로 그대로 노출됩니다.",
+          "UUID를 사용해도 SMS 발송 API 자체의 호출 빈도(Rate Limiting)를 제한하지 않으면 반복 호출에 의한 과금·자원 고갈을 막을 수 없습니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S3-0006",
+      "major_topic": "1. 인터넷 응용 보안",
+      "minor_topic": "Web/App 보안",
+      "keyword_tag": "XXE 및 안전하지 않은 역직렬화",
+      "difficulty": "HARD",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 Java 코드에서 발생할 수 있는 두 가지 보안 취약점과 이를 막기 위한 안전한 개선 방안으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": "java",
+        "code": "DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();\nDocument doc = dbf.newDocumentBuilder().parse(userXmlStream);\n\nObjectInputStream ois = new ObjectInputStream(userBinaryStream);\nObject obj = ois.readObject();"
+      },
+      "options": [
+        "상단 코드는 외부 엔티티 처리로 로컬 파일 노출·SSRF를 유발하는 XXE 취약점이 있고, 하단 코드는 신뢰할 수 없는 바이트 스트림을 복원해 원격 코드 실행(RCE)으로 이어질 수 있는 안전하지 않은 역직렬화 취약점이 있다.",
+        "상단 코드는 DTD 선언을 비활성화하면 XML 파싱 자체가 불가능해지므로 항상 외부 엔티티 참조를 허용해야 한다.",
+        "하단 코드의 ObjectInputStream은 역직렬화 전 클래스 서명을 자동으로 화이트리스트 검증하므로 안전하다.",
+        "두 취약점 모두 HTTP 응답 헤더에 X-Content-Type-Options: nosniff만 추가하면 서버 측 실행을 완전히 차단할 수 있다."
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "기본 설정의 DocumentBuilderFactory는 XXE에, 필터 없는 ObjectInputStream.readObject()는 안전하지 않은 역직렬화에 취약합니다.",
+        "correct_reason": "DocumentBuilderFactory는 기본 설정에서 DTD와 외부 엔티티(ENTITY)를 해석할 수 있어 XXE(XML External Entity) 공격에 노출되므로 disallow-doctype-decl 등을 true로 설정해 DTD·외부 엔티티를 비활성화해야 합니다. 또한 ObjectInputStream.readObject()는 임의 클래스의 가젯 체인을 실행할 수 있으므로 JSON 등 데이터 전용 포맷을 사용하거나 ObjectInputFilter로 허용 클래스를 화이트리스트로 제한해야 합니다.",
+        "wrong_reasons": [
+          "XXE와 안전하지 않은 역직렬화 취약점의 원인과 위험성을 정확히 짚어낸 선지입니다.",
+          "일반적인 XML 데이터 교환에는 DTD나 외부 엔티티가 불필요한 경우가 대부분이며, 보안을 위해 DTD 선언 자체를 차단(disallow-doctype-decl=true)하는 것이 권장됩니다.",
+          "ObjectInputStream은 별도의 ObjectInputFilter나 역직렬화 검증 로직을 두지 않으면 화이트리스트 검사를 수행하지 않습니다.",
+          "X-Content-Type-Options: nosniff는 브라우저의 MIME 스니핑을 막는 헤더로, 서버 측 XML 파싱이나 자바 역직렬화 취약점과 무관합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S3-0007",
+      "major_topic": "1. 인터넷 응용 보안",
+      "minor_topic": "Web/App 보안",
+      "keyword_tag": "클릭재킹(X-Frame-Options·CSP)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "투명한 iframe으로 정상 서비스 화면을 감춰 사용자가 의도치 않은 버튼(계좌이체, 권한 변경 등)을 누르게 유도하는 클릭재킹(Clickjacking) 공격과 대응 방안에 대한 설명으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "클릭재킹은 서버 데이터베이스에 스크립트를 저장해 실행하므로 입력값의 HTML 이스케이프만으로 완전히 방어된다.",
+        "X-Frame-Options: ALLOWALL 헤더를 응답에 포함하면 모든 외부 사이트의 iframe 삽입을 차단할 수 있다.",
+        "X-Frame-Options: DENY(또는 SAMEORIGIN)와 Content-Security-Policy의 frame-ancestors 지시어를 설정해 허용되지 않은 출처의 프레임 삽입을 차단한다.",
+        "클릭재킹은 브라우저의 CORS 정책과 동일한 메커니즘이므로 Access-Control-Allow-Origin을 지정하지 않으면 iframe 로딩 자체가 금지된다."
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "클릭재킹은 X-Frame-Options(DENY/SAMEORIGIN)와 CSP frame-ancestors 지시어로 iframe 삽입을 제한해 방어합니다.",
+        "correct_reason": "클릭재킹(UI Redressing)은 피해 사이트를 악성 페이지 내 투명한 iframe에 띄워 클릭을 가로채는 공격입니다. 이를 막기 위해 X-Frame-Options: DENY(모든 프레임 차단) 또는 SAMEORIGIN(동일 출처만 허용)을 사용하며, 현대 브라우저에서는 다중 허용 도메인 지정이 가능한 CSP의 frame-ancestors 지시어를 함께(또는 우선) 적용합니다.",
+        "wrong_reasons": [
+          "DB에 스크립트를 저장해 실행하는 것은 저장형 XSS이며, 클릭재킹은 정상 페이지를 iframe으로 감싸는 UI 위장 공격입니다.",
+          "X-Frame-Options에는 ALLOWALL이라는 표준 지시어가 없으며, 차단하려면 DENY 또는 SAMEORIGIN을 사용해야 합니다.",
+          "X-Frame-Options와 CSP frame-ancestors를 통한 클릭재킹 방어 원리를 정확히 설명한 선지입니다.",
+          "CORS는 자바스크립트의 교차 출처 응답 읽기를 제어하며, HTML의 iframe 렌더링 자체를 막지는 못합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S3-0008",
+      "major_topic": "1. 인터넷 응용 보안",
+      "minor_topic": "Web/App 보안",
+      "keyword_tag": "오픈 리다이렉트(Open Redirect)",
+      "difficulty": "MEDIUM",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 Python 웹 애플리케이션의 로그인 후 리다이렉트 처리 코드에 대한 보안 분석으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": "python",
+        "code": "def after_login(next_url):\n    if next_url.startswith(\"https://example.com\"):\n        return redirect(next_url)\n    return redirect(\"https://example.com/home\")"
+      },
+      "options": [
+        "startswith(\"https://example.com\")로 검사하므로 example.com 도메인 외의 외부 사이트로 절대 리다이렉트될 수 없다.",
+        "next_url에 \"https://attacker.com\"을 전달하면 조건문이 참이 되어 공격자 사이트로 즉시 이동한다.",
+        "이 코드는 SQL 삽입에 취약하므로 prepared statement를 적용하면 리다이렉트 우회가 해결된다.",
+        "next_url에 \"https://example.com.attacker.com/login\"을 전달하면 조건문이 참이 되어 오픈 리다이렉트가 발생하므로, URL 파싱(urlparse) 후 호스트명(netloc)을 화이트리스트와 정확히 대조하거나 상대 경로·ID 매핑을 사용해야 한다."
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "단순 접두사 검사(startswith)는 example.com.attacker.com 같은 도메인으로 우회되므로 URL 파싱 후 호스트명을 정확히 검증해야 합니다.",
+        "correct_reason": "\"https://example.com.attacker.com/login\".startswith(\"https://example.com\")는 True를 반환하므로 공격자 도메인으로 리다이렉트되는 오픈 리다이렉트(Open Redirect) 취약점이 발생합니다. 따라서 urlparse로 파싱한 netloc이 허용된 도메인 화이트리스트와 정확히 일치하는지 검사하거나, 리다이렉트 대상을 사전에 매핑된 코드값으로 제한해야 합니다.",
+        "wrong_reasons": [
+          "접두사만 비교하면 뒤에 .attacker.com이 붙은 서브도메인 형태나 @ 기호 등을 이용한 우회를 막지 못합니다.",
+          "\"https://attacker.com\"은 \"https://example.com\"으로 시작하지 않으므로 조건문이 거짓이 되어 기본 경로(/home)로 이동합니다.",
+          "이 코드는 데이터베이스 질의가 아니라 URL 이동 대상을 검증하는 로직이므로 오픈 리다이렉트 취약점과 관련이 있습니다.",
+          "startswith 검증의 우회 사례(example.com.attacker.com)와 urlparse 기반 호스트명 화이트리스트 검증 대책을 정확히 설명한 선지입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S3-0009",
+      "major_topic": "1. 인터넷 응용 보안",
+      "minor_topic": "Web/App 보안",
+      "keyword_tag": "CORS 설정 오류(Wildcard·Credentials)",
+      "difficulty": "HARD",
+      "question_type": "CODE_TRACE",
+      "question_text": "어느 웹 API 서버가 인증 쿠키가 포함된 교차 출처 요청을 처리하기 위해 요청 헤더의 Origin 값을 그대로 응답에 반영하여 다음과 같이 반환하고 있다. 이 설정의 보안 문제점에 대한 설명으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": "bash",
+        "code": "HTTP/1.1 200 OK\nAccess-Control-Allow-Origin: https://evil-site.example\nAccess-Control-Allow-Credentials: true\nVary: Origin"
+      },
+      "options": [
+        "Access-Control-Allow-Credentials: true와 함께 Access-Control-Allow-Origin: * 를 사용하면 모든 브라우저가 인증 쿠키 전송을 정상 허용한다.",
+        "요청의 Origin 헤더를 화이트리스트 검증 없이 그대로 반사하고 Allow-Credentials: true를 설정하면, 공격자 사이트에서 피해자 브라우저의 쿠키를 실어 보낸 API 응답을 읽어 민감 정보를 탈취할 수 있다.",
+        "Vary: Origin 헤더가 포함되어 있으므로 외부 악성 사이트는 해당 API의 응답 본문을 자바스크립트로 읽을 수 없다.",
+        "CORS 헤더는 서버가 요청을 수신하기 전에 브라우저의 쿠키 전송 자체를 차단하므로 CSRF 공격과 무관하다."
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "검증 없이 Origin을 그대로 반사하면서 Allow-Credentials: true를 허용하면 임의의 외부 출처가 인증된 API 응답을 읽을 수 있습니다.",
+        "correct_reason": "서버가 요청의 Origin 헤더를 신뢰할 수 있는 출처 화이트리스트와 대조하지 않고 그대로 Access-Control-Allow-Origin에 반사하면서 Access-Control-Allow-Credentials: true를 설정하면, 악성 사이트(evil-site.example)가 피해자 브라우저를 통해 인증 쿠키가 포함된 요청을 보내고 응답 데이터까지 탈취할 수 있습니다.",
+        "wrong_reasons": [
+          "CORS 명세상 Access-Control-Allow-Credentials: true일 때는 Access-Control-Allow-Origin에 와일드카드(*)를 사용할 수 없으며 브라우저가 응답을 차단합니다.",
+          "무검증 Origin 반사와 Allow-Credentials: true 조합으로 인한 인증된 데이터 탈취 위험을 정확히 설명한 선지입니다.",
+          "Vary: Origin은 프록시·브라우저 캐시가 Origin별로 응답을 구분하도록 지시하는 캐싱 헤더일 뿐 접근 통제 기능이 없습니다.",
+          "CORS 허용 여부와 별개로 단순 요청(Simple Request) 등은 서버에 도달할 수 있으므로 CSRF 방어(토큰, SameSite 등)가 별도로 필요합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S3-0010",
+      "major_topic": "1. 인터넷 응용 보안",
+      "minor_topic": "DNS 보안",
+      "keyword_tag": "DNS 증폭 공격 및 DoH/DoT",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "DNS 증폭(Amplification) DDoS 공격과 DNS 트래픽 암호화 프로토콜인 DoT(DNS over TLS)·DoH(DNS over HTTPS)에 대한 설명으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "DNS 증폭 공격은 출발지 IP를 피해자 IP로 위조한 60바이트의 짧은 UDP 질의를 개방형 리졸버에 보내 3,000바이트의 응답(50배 증폭)을 유발하는 방식으로 악용된다.",
+        "DoT(DNS over TLS)는 TCP 443번 포트를 사용하고, DoH(DNS over HTTPS)는 UDP 853번 포트를 기본으로 사용한다.",
+        "DoT와 DoH는 DNS 질의·응답의 무결성과 출처만 전자서명할 뿐, 패킷 내용의 암호화(기밀성)는 제공하지 않는다.",
+        "DNS 증폭 공격을 막기 위해 권한 있는 네임서버와 리졸버는 전 세계 모든 IP에 대해 재귀 질의(Open Recursion)를 허용해야 한다."
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "DNS 증폭 공격은 출발지 IP를 위조한 짧은 UDP 질의로 큰 응답을 피해자에게 집중시키며, DoT는 TCP 853, DoH는 TCP 443을 사용합니다.",
+        "correct_reason": "DNS 증폭 공격은 UDP의 비연결성을 악용해 출발지 IP를 피해자 IP로 스푸핑한 소형 질의(예: 60바이트)를 개방형 DNS 리졸버에 보내고, ANY나 DNSSEC 레코드 등이 포함된 대형 응답(예: 3,000바이트, 3000/60=50배 증폭)이 피해자에게 쏟아지게 하는 반사·증폭 공격입니다.",
+        "wrong_reasons": [
+          "IP 스푸핑 기반 UDP 반사·증폭 원리와 50배 증폭 수치(3,000 / 60 = 50)를 정확히 설명한 선지입니다.",
+          "포트가 반대입니다. DoT는 전용 포트인 TCP 853번을 사용하고, DoH는 일반 HTTPS와 동일한 TCP 443번 포트를 사용합니다.",
+          "DoT와 DoH는 DNS 트래픽을 TLS/HTTPS로 암호화해 기밀성을 제공하며, 레코드 전자서명은 DNSSEC의 역할입니다.",
+          "재귀 질의를 외부에 무제한 개방(Open Resolver)하면 반사·증폭 공격의 경유지로 악용되므로 내부 인가 대역으로 제한해야 합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S3-0011",
+      "major_topic": "1. 인터넷 응용 보안",
+      "minor_topic": "DB 보안",
+      "keyword_tag": "DB 접근통제(뷰·저장 프로시저·RBAC)",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "데이터베이스 접근통제 및 감사(Audit) 운영에 대한 설명으로 옳지 않은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "뷰(View)를 활용하면 원본 테이블의 민감한 컬럼(주민등록번호, 급여 등)이나 특정 행을 제외하고 필요한 데이터만 사용자에게 노출할 수 있다.",
+        "저장 프로시저(Stored Procedure)에 대한 실행(EXECUTE) 권한만 부여하면 사용자가 기본 테이블에 직접 SELECT/UPDATE 권한을 갖지 않아도 정해진 업무 로직만 수행하게 통제할 수 있다.",
+        "역할 기반 접근통제(RBAC)는 직무별 역할(Role)에 권한을 할당하지 않고 모든 개별 사용자에게 직접 DBA(최고 관리자) 권한을 부여하는 방식이다.",
+        "DB 감사 로그에는 비인가 접근 시도, 권한 변경(GRANT/REVOKE), 테이블 구조 변경(DDL), 민감 데이터 대량 조회 이력을 기록해 사후 추적성을 확보해야 한다."
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "RBAC는 개별 사용자가 아닌 직무·역할(Role)에 최소 권한을 부여하고 사용자에게 역할을 매핑해 관리하는 접근통제 모델입니다.",
+        "correct_reason": "RBAC(Role-Based Access Control)는 조직 내 역할(예: 인사담당자, 회계조회자)을 정의해 각 역할에 최소 권한을 부여하고, 사용자에게는 해당 역할을 할당함으로써 권한 관리 효율성과 최소 권한 원칙을 달성하는 모델입니다. 모든 사용자에게 DBA 권한을 주는 것은 최소 권한 원칙에 정면으로 위배됩니다.",
+        "wrong_reasons": [
+          "뷰(View)는 가상 테이블을 통해 컬럼·행 단위의 논리적 접근통제와 데이터 마스킹을 구현할 수 있습니다.",
+          "저장 프로시저를 사용하면 테이블 직접 접근 권한 없이도 정해진 절차와 파라미터 검증을 거친 작업만 허용할 수 있습니다.",
+          "모든 사용자에게 DBA 권한을 직접 부여한다는 설명은 RBAC 및 최소 권한 원칙과 반대되므로 옳지 않습니다.",
+          "권한 변경, DDL 수행, 비정상 로그인·대량 조회 등을 감사 로그로 남기는 것은 DB 보안의 기본 요구사항입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S3-0012",
+      "major_topic": "1. 인터넷 응용 보안",
+      "minor_topic": "DB 보안",
+      "keyword_tag": "NoSQL 인젝션 및 ORM SQL 인젝션",
+      "difficulty": "HARD",
+      "question_type": "SQL_QUERY",
+      "question_text": "다음 두 애플리케이션 코드(MongoDB 조회 및 ORM 기반 SQL 조회)에서 발생할 수 있는 인젝션 취약점과 대응 방안에 대한 설명으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": "python",
+        "code": "# (A) MongoDB 로그인 조회\nuser = db.users.find_one({\"username\": req.json[\"username\"], \"password\": req.json[\"password\"]})\n\n# (B) ORM(Django/JPA 등) 동적 질의\nrows = User.objects.raw(f\"SELECT * FROM users WHERE dept = '{dept_input}'\")"
+      },
+      "options": [
+        "(A)는 SQL 문법을 쓰지 않는 NoSQL이므로 연산자 삽입 공격이 원천적으로 불가능하다.",
+        "(B)는 ORM 프레임워크를 사용했으므로 문자열 보간(f-string)을 써도 SQL 삽입이 자동으로 차단된다.",
+        "(A)에서 password 필드에 \"1234\" 문자열을 넣으면 관리자 인증이 우회되고, (B)는 테이블명을 암호화하면 해결된다.",
+        "(A)는 req.json[\"password\"]에 {\"$ne\": null} 같은 연산자 객체가 전달되면 인증이 우회되는 NoSQL 인젝션에 취약하고, (B)는 ORM이라도 raw 질의에 문자열 결합을 써서 SQL 인젝션에 취약하므로 타입 검증(문자열 강제)과 파라미터 바인딩을 각각 적용해야 한다."
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "NoSQL은 연산자 객체($ne 등) 삽입으로, ORM은 raw/네이티브 쿼리의 문자열 결합으로 인젝션이 발생할 수 있습니다.",
+        "correct_reason": "(A)처럼 JSON 입력값을 타입 검증 없이 그대로 MongoDB 질의 객체에 넘기면 공격자가 password에 {\"$ne\": null} 같은 비교 연산자 딕셔너리를 보내 비밀번호가 null이 아닌 계정에 로그인하는 NoSQL 인젝션이 가능합니다. (B)처럼 ORM을 사용하더라도 .raw()나 JPQL/HQL에 문자열을 직접 연결하면 SQL 인젝션이 발생하므로 반드시 파라미터 바인딩(예: raw(sql, [dept_input]))을 사용해야 합니다.",
+        "wrong_reasons": [
+          "NoSQL도 질의 연산자($ne, $gt, $regex 등)나 서버 측 자바스크립트 실행($where)을 악용한 NoSQL 인젝션이 발생할 수 있습니다.",
+          "ORM이 제공하는 안전성은 메서드가 파라미터 바인딩을 수행할 때만 보장되며, f-string이나 문자열 결합으로 raw 쿼리를 만들면 여전히 SQL 삽입에 취약합니다.",
+          "단순 문자열 \"1234\"가 아니라 연산자 객체({\"$ne\": null})가 전달될 때 우회가 발생하며, 테이블명 암호화는 SQL 삽입 대책이 아닙니다.",
+          "(A)의 NoSQL 연산자 인젝션과 타입 검증 대책, (B)의 ORM raw 질의 SQL 인젝션과 파라미터 바인딩 대책을 정확히 설명한 선지입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S3-0013",
+      "major_topic": "2. 전자 상거래 보안",
+      "minor_topic": "전자상거래 보안 기술",
+      "keyword_tag": "전자지불 보안(3D Secure·토큰화·PG/VAN)",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "온라인 및 오프라인 전자지불 환경의 보안 요소인 VAN, PG, 토큰화(Tokenization), 3D Secure에 대한 설명으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "가맹점이 카드번호(PAN)를 평문으로 직접 DB에 저장해 두면 3D Secure 인증이 자동으로 생략되므로 보안성이 높아진다.",
+        "토큰화(Tokenization)는 민감한 실제 카드번호(PAN)를 무작위 대체값(토큰)으로 치환해 가맹점 시스템에 저장·전송함으로써 유출 피해와 PCI-DSS 적용 범위를 축소한다.",
+        "PG(Payment Gateway)는 오프라인 단말기 전용 망만 관리하며, VAN(Value Added Network)은 온라인 쇼핑몰의 에스크로 정산만을 전담한다.",
+        "3D Secure는 카드사와 가맹점 간 2자 구조로만 동작하며 카드 소유자(구매자)의 추가 인증 절차는 포함하지 않는다."
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "토큰화는 실제 카드번호 대신 대체 토큰을 사용해 정보 유출 위험과 PCI-DSS 컴플라이언스 범위를 줄입니다.",
+        "correct_reason": "토큰화(Tokenization)는 실제 카드번호(PAN)를 안전한 토큰 볼트(Vault)에만 보관하고, 가맹점이나 결제 흐름에서는 가치가 없는 대체 토큰만 유통시켜 DB 유출 시에도 실제 카드 정보가 탈취되지 않도록 보호합니다.",
+        "wrong_reasons": [
+          "가맹점이 PAN을 평문 저장하는 것은 PCI-DSS 위반이며 정보 유출 시 대규모 부정 결제로 이어집니다.",
+          "토큰화의 원리(PAN을 대체 토큰으로 치환)와 유출 피해 및 PCI-DSS 범위 축소 효과를 정확히 설명한 선지입니다.",
+          "VAN은 주로 오프라인 가맹점 단말기와 카드사 간 결제 승인 중계망을, PG는 온라인 전자상거래에서 가맹점과 카드사·은행 간 결제 대행 및 정산을 담당합니다.",
+          "3D Secure(3-Domain Secure)는 매입사(Acquirer) 도메인, 발급사(Issuer) 도메인, 상호운용성 도메인의 3자 구조로 카드 소유자 인증을 강화하는 프로토콜입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S3-0014",
+      "major_topic": "2. 전자 상거래 보안",
+      "minor_topic": "전자상거래 보안 기술",
+      "keyword_tag": "모바일 전자상거래 보안(인증서 피닝·난독화)",
+      "difficulty": "MEDIUM",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "금융·쇼핑 모바일 앱에서 전자상거래 결제 통신과 앱 바이너리를 보호하기 위해 적용하는 보안 기술에 대한 설명으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "인증서 피닝(Certificate Pinning)을 적용하면 단말기에 공격자의 사설 루트 인증서가 설치된 환경에서도 앱이 허용한 서버 인증서·공개키 외의 중간자(MITM) 프록시 연결을 거부할 수 있다.",
+        "코드 난독화(Obfuscation)를 적용하면 앱 바이너리가 수학적으로 완벽히 암호화되므로 하드코딩된 API 비밀키를 앱 안에 넣어도 절대 복원할 수 없다.",
+        "모바일 앱 무결성 검증은 클라이언트 메모리에서만 수행되므로 루팅·탈옥 탐지나 서버 측 서명 검증 없이도 위변조를 100% 차단할 수 있다.",
+        "모바일 결제 앱에서는 TLS 1.2 이상 대신 평문 HTTP와 자체 XOR 치환만 사용하는 것이 패킷 감청 방어에 더 유리하다."
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "인증서 피닝은 단말 신뢰 저장소에 악성 CA가 추가되어도 지정된 서버 인증서·공개키만 신뢰해 MITM을 방어합니다.",
+        "correct_reason": "모바일 앱 분석가나 공격자는 단말기에 프록시 도구의 루트 인증서를 설치해 HTTPS 트래픽을 복호화하려 시도합니다. 인증서 피닝(Certificate Pinning)은 앱 내부에 정상 서버의 인증서 또는 공개키 해시를 고정해 두어, 단말에 사설 CA가 등록되어 있더라도 일치하지 않는 인증서는 거부함으로써 중간자 공격을 막습니다.",
+        "wrong_reasons": [
+          "인증서 피닝의 동작 원리와 사설 CA 기반 MITM 프록시 방어 효과를 정확히 설명한 선지입니다.",
+          "코드 난독화는 변수명 변경이나 제어 흐름 복잡화로 역공학 분석 난이도를 높일 뿐 암호화가 아니므로 비밀키를 하드코딩해서는 안 됩니다.",
+          "클라이언트 측 무결성·루팅 탐지 코드는 후킹(Frida 등)으로 우회될 수 있으므로 서버 측 검증·보안 토큰 연계 등 다계층 방어가 필요합니다.",
+          "자체 XOR 치환은 쉽게 해독되므로 검증된 표준 암호화 프로토콜인 TLS 1.2/1.3을 사용해야 합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S3-0015",
+      "major_topic": "3. 어플리케이션 보안 취약점",
+      "minor_topic": "어플리케이션 개발 보안",
+      "keyword_tag": "정수 오버플로(Integer Overflow) 시큐어 코딩",
+      "difficulty": "HARD",
+      "question_type": "CODE_TRACE",
+      "question_text": "다음 C 코드에서 count에 16385, item_size에 4가 전달되었을 때 alloc_size에 저장되는 실제 값과 이로 인해 발생하는 보안 취약점으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": "c",
+        "code": "void copy_items(uint16_t count, uint16_t item_size, void *src) {\n    uint16_t alloc_size = count * item_size;\n    void *buf = malloc(alloc_size);\n    if (buf != NULL) {\n        memcpy(buf, src, (size_t)count * item_size);\n    }\n}"
+      },
+      "options": [
+        "alloc_size는 65540이 되며, 정상적인 크기 할당 후 안전하게 복사된다.",
+        "alloc_size는 0이 되며, malloc(0) 호출로 인해 즉시 컴파일 오류가 발생한다.",
+        "alloc_size는 4가 되며, 4바이트만 할당된 힙 버퍼에 65540바이트를 복사하려 해 힙 버퍼 오버플로가 발생한다.",
+        "alloc_size는 65535로 포화(Saturation)되며, 5바이트가 부족해 스택 오버플로가 발생한다."
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "16385 × 4 = 65540이 16비트 부호 없는 정수(uint16_t) 범위를 초과해 4(65540 mod 65536)로 랩어라운드되며 힙 버퍼 오버플로가 발생합니다.",
+        "correct_reason": "count * item_size의 수학적 결과는 16385 × 4 = 65540입니다. 이를 16비트 부호 없는 정수형인 uint16_t(표현 범위 0~65535) 변수 alloc_size에 대입하면 65540 mod 65536 = 4로 잘려 저장됩니다. 그 결과 malloc(4)로 4바이트만 할당된 힙 영역에 memcpy가 65540바이트를 복사하면서 힙 버퍼 오버플로가 발생합니다. 이를 막으려면 곱셈 전 오버플로 여부(count > SIZE_MAX / item_size)를 검증하고 충분한 크기의 size_t 타입을 사용해야 합니다.",
+        "wrong_reasons": [
+          "uint16_t의 최댓값은 65535이므로 65540을 저장할 수 없고 오버플로(래핑)가 발생합니다.",
+          "65540 mod 65536의 나머지는 0이 아니라 4이며, 오버플로는 런타임 문제이지 컴파일 오류가 아닙니다.",
+          "정수 오버플로 계산 결과(65540 mod 65536 = 4)와 그로 인한 힙 버퍼 오버플로 발생 원인을 정확히 설명한 선지입니다.",
+          "C 언어의 부호 없는 정수는 최댓값에서 포화되지 않고 모듈로 연산(wrap-around)으로 동작하며, malloc 할당 영역은 힙(Heap)입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S3-0016",
+      "major_topic": "3. 어플리케이션 보안 취약점",
+      "minor_topic": "어플리케이션 개발 보안",
+      "keyword_tag": "하드코딩된 중요정보·예외 처리",
+      "difficulty": "EASY",
+      "question_type": "CONCEPT",
+      "question_text": "시큐어 코딩에서 '하드코딩된 중요정보'와 '부적절한 예외 처리'를 예방하기 위한 개발 지침으로 적절하지 않은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "DB 접속 비밀번호, API 비밀키, 암호화 키는 소스 코드에 상수로 직접 기재하지 않고 외부 보안 저장소(KMS, Vault)나 암호화된 설정 파일로 분리 관리한다.",
+        "예외가 발생했을 때 원인을 빠르게 파악할 수 있도록 catch 블록에서 e.printStackTrace() 결과를 웹 응답 화면에 그대로 출력한다.",
+        "catch 블록을 비워 두어 오류를 조용히 무시(오류 상황 대응 부재)하지 말고, 적절한 복구 로직이나 보안 로깅을 수행한다.",
+        "사용자에게는 '요청을 처리할 수 없습니다'와 같은 일반화된 안내 메시지만 반환하고, 상세 스택 정보는 접근이 통제된 서버 로그에만 기록한다."
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "예외 발생 시 스택 트레이스 등 상세 오류 정보를 사용자 응답 화면에 출력하면 내부 구조가 노출되므로 금지해야 합니다.",
+        "correct_reason": "e.printStackTrace()나 상세 예외 메시지를 사용자 화면(HTTP 응답)에 그대로 노출하면 서버 경로, DB 종류, SQL 구문, 사용 라이브러리 버전 등 공격에 악용될 수 있는 내부 정보가 유출됩니다('오류 메시지를 통한 정보 노출' 보안약점).",
+        "wrong_reasons": [
+          "중요정보(비밀번호, API 키 등)를 코드에서 분리해 KMS나 암호화된 설정으로 관리하는 것은 올바른 시큐어 코딩 지침입니다.",
+          "스택 트레이스를 사용자 응답에 직접 출력하는 것은 정보 노출 취약점에 해당하므로 적절하지 않은 지침입니다.",
+          "빈 catch 블록은 보안 예외나 인증 실패를 무시하고 다음 로직을 진행하게 만들 수 있으므로 반드시 적절히 처리해야 합니다.",
+          "외부에는 일반화된 오류 메시지를, 내부 보안 로그에는 상세 원인을 분리 기록하는 것이 표준 예외 처리 원칙입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S3-0017",
+      "major_topic": "3. 어플리케이션 보안 취약점",
+      "minor_topic": "어플리케이션 개발 보안",
+      "keyword_tag": "Secure SDLC와 STRIDE 위협 모델링",
+      "difficulty": "MEDIUM",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "소프트웨어 개발 생명주기(Secure SDLC)의 설계 단계에서 데이터 흐름도(DFD)를 기반으로 STRIDE 위협 모델링을 수행하고 있다. STRIDE의 각 위협 유형과 대응되는 보안 속성(목표)의 연결이 옳은 것끼리만 묶인 것은?",
+      "context_box": "ㄱ. Spoofing(위장) - 인증(Authentication)\nㄴ. Tampering(변조) - 가용성(Availability)\nㄷ. Repudiation(부인) - 부인방지(Non-repudiation)\nㄹ. Information Disclosure(정보 유출) - 기밀성(Confidentiality)\nㅁ. Elevation of Privilege(권한 상승) - 권한 부여(Authorization)",
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "ㄱ, ㄴ, ㄷ",
+        "ㄴ, ㄹ, ㅁ",
+        "ㄱ, ㄷ, ㄹ",
+        "ㄱ, ㄷ, ㄹ, ㅁ"
+      ],
+      "answer_index": 3,
+      "explanation": {
+        "summary": "STRIDE 중 Tampering(변조)은 가용성이 아니라 무결성(Integrity)과 대응되며, ㄱ, ㄷ, ㄹ, ㅁ은 모두 옳게 연결되었습니다.",
+        "correct_reason": "STRIDE 6대 위협과 보안 속성의 매핑은 다음과 같습니다. Spoofing(위장)-인증(Authentication), Tampering(변조)-무결성(Integrity), Repudiation(부인)-부인방지(Non-repudiation), Information Disclosure(정보 유출)-기밀성(Confidentiality), Denial of Service(서비스 거부)-가용성(Availability), Elevation of Privilege(권한 상승)-권한 부여(Authorization). 따라서 ㄴ만 틀리고 ㄱ, ㄷ, ㄹ, ㅁ이 옳습니다.",
+        "wrong_reasons": [
+          "ㄴ의 Tampering(변조)은 무결성(Integrity)과 연결되어야 하며 가용성은 DoS(서비스 거부)의 대응 속성입니다.",
+          "ㄴ은 잘못된 연결이고 ㄱ(Spoofing-인증)도 올바른 연결입니다.",
+          "ㅁ(Elevation of Privilege-Authorization) 역시 올바른 연결이므로 함께 포함되어야 합니다.",
+          "ㄱ, ㄷ, ㄹ, ㅁ이 모두 STRIDE 표준 매핑과 일치합니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S3-0018",
+      "major_topic": "3. 어플리케이션 보안 취약점",
+      "minor_topic": "어플리케이션 개발 보안",
+      "keyword_tag": "퍼징(Fuzzing)과 IAST",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "애플리케이션 보안 테스트 기법인 퍼징(Fuzzing)과 IAST(Interactive Application Security Testing)에 대한 설명으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "IAST는 실행 중인 애플리케이션 내부에 에이전트(센서)를 삽입해 런타임 동작과 코드 흐름을 동시에 관찰하므로, 일반 DAST보다 오탐(False Positive)을 줄이고 취약 코드 위치까지 정확히 식별할 수 있다.",
+        "퍼징은 정상적인 유효 입력값만 한 번씩 순서대로 넣어 UI 디자인의 오탈자를 검수하는 정적 테스트 기법이다.",
+        "변이 기반(Mutation-based) 퍼징은 프로토콜 명세를 처음부터 새로 작성해야 하므로 기존 정상 샘플 파일이 전혀 필요하지 않다.",
+        "IAST는 소스코드를 전혀 실행하지 않고 컴파일 전 단계에서 정규표현식 패턴 매칭만으로 취약점을 탐지한다."
+      ],
+      "answer_index": 0,
+      "explanation": {
+        "summary": "IAST는 실행 중인 앱 내부 에이전트로 SAST와 DAST의 장점을 결합해 정밀한 탐지를 수행하며, 퍼징은 비정상·무작위 입력으로 크래시나 오류를 찾습니다.",
+        "correct_reason": "IAST(대화형 애플리케이션 보안 테스트)는 실행 중인 애플리케이션 런타임(JVM, CLR 등)에 에이전트를 설치해 외부 테스트 요청이 들어올 때 실제 메모리·데이터 흐름과 싱크(Sink) 도달 여부를 실시간 추적합니다. 이를 통해 단순 패턴 기반 DAST보다 오탐을 크게 줄이고 정확한 취약 라인을 제시합니다.",
+        "wrong_reasons": [
+          "IAST의 런타임 에이전트 기반 동작 원리와 SAST+DAST 결합 장점을 정확히 설명한 선지입니다.",
+          "퍼징은 비정상적·무작위·예상치 못한 입력을 대량으로 주입해 예외, 메모리 손상, 크래시 등을 찾아내는 동적 테스트 기법입니다.",
+          "기존 정상 시드(샘플) 입력을 변조해 테스트하는 것이 변이 기반(Mutation-based) 퍼징이며, 명세 기반으로 새 입력을 만드는 방식이 생성 기반(Generation-based) 퍼징입니다.",
+          "실행 없이 컴파일 전 코드를 분석하는 것은 IAST가 아니라 SAST(정적 보안 테스트)입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S3-0019",
+      "major_topic": "3. 어플리케이션 보안 취약점",
+      "minor_topic": "어플리케이션 개발 보안",
+      "keyword_tag": "SAST 오탐 관리 및 보안 코드 리뷰",
+      "difficulty": "MEDIUM",
+      "question_type": "CASE_SCENARIO",
+      "question_text": "개발팀이 정적 분석 도구(SAST)를 도입한 뒤 수백 건의 취약점 경고가 발생했으나, 실제로는 사내 공용 검증 함수를 거쳐 안전한 코드까지 취약점으로 보고되는 오탐(False Positive)이 많아 개발자들이 경고를 무시하기 시작하였다. 이를 개선하기 위한 방안으로 가장 적절한 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "오탐을 없애기 위해 SAST 도구를 CI/CD에서 완전히 제거하고 컴파일러 경고 옵션만 사용한다.",
+        "모든 SAST 경고를 일괄적으로 '무시(Suppress)' 처리하여 빌드 성공 여부만 확인한다.",
+        "사내 커스텀 입력 검증(Sanitizer) 함수를 SAST 도구 규칙에 안전 함수로 등록해 규칙을 튜닝하고, 도구가 놓치기 쉬운 비즈니스 로직 취약점은 보안 코드 리뷰로 보완한다.",
+        "SAST 도구가 모든 비즈니스 로직 결함과 인가 우회를 100% 탐지할 수 있으므로 수동 코드 리뷰는 전면 폐지한다."
+      ],
+      "answer_index": 2,
+      "explanation": {
+        "summary": "SAST 오탐 관리를 위해서는 커스텀 검증 함수 등록 등 규칙 튜닝이 필요하며, 비즈니스 로직 결함은 수동 코드 리뷰로 보완해야 합니다.",
+        "correct_reason": "SAST 도구는 프로젝트 고유의 정화(Sanitizer) 함수를 인식하지 못해 오탐을 내는 경우가 많습니다. 따라서 커스텀 검증 함수를 도구 설정에 등록하고 불필요한 규칙을 튜닝해 정확도를 높여야 하며, SAST가 식별하기 어려운 접근 제어·업무 로직 결함은 동료·보안 코드 리뷰를 병행해 보완해야 합니다.",
+        "wrong_reasons": [
+          "SAST를 완전히 제거하면 소스 수준에서 조기에 잡을 수 있는 명확한 보안약점(SQL 삽입, 하드코딩 키 등)을 놓치게 됩니다.",
+          "모든 경고를 일괄 무시하면 실제 위험한 정탐(True Positive)까지 함께 방치되어 보안 사고로 이어집니다.",
+          "SAST 규칙 튜닝(커스텀 Sanitizer 등록)을 통한 오탐 감소와 수동 보안 코드 리뷰 병행이라는 실무적 해결책을 정확히 제시한 선지입니다.",
+          "SAST는 구문·데이터 흐름 기반 분석에 강점이 있으나, 업무 맥락이 필요한 비즈니스 로직이나 권한 설계 오류는 수동 코드 리뷰가 필수적입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    },
+    {
+      "question_id": "EIS27-R2-S3-0020",
+      "major_topic": "3. 어플리케이션 보안 취약점",
+      "minor_topic": "어플리케이션 보안 취약점 대응",
+      "keyword_tag": "WAF 탐지 방식과 우회 대응",
+      "difficulty": "MEDIUM",
+      "question_type": "CONCEPT",
+      "question_text": "웹 애플리케이션 방화벽(WAF)의 탐지 방식(블랙리스트·화이트리스트·이상 탐지)과 우회 공격 대응에 대한 설명으로 가장 옳은 것은?",
+      "context_box": null,
+      "code_block": {
+        "language": null,
+        "code": null
+      },
+      "options": [
+        "블랙리스트(Negative) 기반 탐지는 허용된 정상 요청만 통과시키므로 알려지지 않은 신규 제로데이(Zero-day) 공격 차단에 가장 강력하다.",
+        "공격자가 이중 URL 인코딩(%2527)이나 대소문자 혼용, HTTP 파라미터 오염 등으로 시그니처 탐지를 우회할 수 있으므로, WAF는 백엔드 웹 서버와 동일한 수준으로 입력값을 정규화(Canonicalization)한 뒤 검사해야 한다.",
+        "화이트리스트(Positive) 기반 탐지는 공격 패턴 시그니처만 등록하면 되므로 서비스 기능 변경 시에도 정책 유지보수 비용이 거의 들지 않는다.",
+        "WAF가 정상 동작 중이라면 백엔드 애플리케이션 코드의 SQL 삽입이나 XSS 취약점은 전혀 수정하지 않아도 안전하다."
+      ],
+      "answer_index": 1,
+      "explanation": {
+        "summary": "WAF 우회를 막으려면 백엔드 WAS와 일관된 디코딩·정규화를 거친 뒤 탐지 규칙을 적용해야 하며, 화이트리스트는 허용 정책 유지 비용이 큽니다.",
+        "correct_reason": "공격자는 이중 인코딩, 주석 삽입(/* */), 파라미터 오염 등 다양한 인코딩·구문 변형으로 WAF의 문자열 패턴 매칭을 우회하려 합니다. 이를 막기 위해 WAF는 백엔드 서버가 해석하는 방식과 일치하도록 다중 디코딩 및 정규화(Canonicalization)를 수행한 후 규칙을 검사해야 합니다.",
+        "wrong_reasons": [
+          "허용된 정상 요청만 통과시켜 제로데이 공격 차단에 강한 방식은 블랙리스트가 아니라 화이트리스트(Positive) 기반 탐지입니다.",
+          "인코딩·파라미터 오염 기반 WAF 우회 원리와 백엔드와 일치하는 정규화 대응 방안을 정확히 설명한 선지입니다.",
+          "화이트리스트 기반은 모든 정상 URI·파라미터·형식을 정의해야 하므로 애플리케이션이 자주 변경되면 관리·유지보수 비용이 매우 큽니다.",
+          "WAF는 앞단의 보완 통제 수단일 뿐이며, 우회 가능성과 내부망 직접 호출에 대비해 애플리케이션 소스 코드 자체의 취약점 제거(시큐어 코딩)가 근본 대책입니다."
+        ]
+      },
+      "source_type": "AI_GENERATED"
+    }
+  ]
+}
