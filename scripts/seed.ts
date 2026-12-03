@@ -15,7 +15,7 @@ import { PAST_EXAM_ID_PREFIX } from "../src/lib/question-filter";
  * 현재 제외 중: 다시 쓰려면 아래 주석을 풀고 src/lib/question-filter.ts 의 SHOW_IMPORTED_QUESTIONS 를 true 로 바꾼다.
  */
 const IMPORTS: Record<string, string> = {
-  // "engineer-information-processing": "scripts/data/<파일 이름>.json",
+  // "자격증 slug": "scripts/data/<파일 이름>.json",
 };
 type ImportRow = {
   externalId: string;
